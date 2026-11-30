@@ -17,6 +17,7 @@ Campos de cada partido en `partidos`:
 | `estado` | `pendiente`, `confirmado` |
 | `alternativo` | `true` si reemplaza a otro partido (no suma al conteo) |
 | `condicional` | `true` si depende de que el equipo avance |
+| `resultado` | solo en partidos terminados: `{"goles_favor": 2, "goles_contra": 1}`; opcional `"penales": "4-3"` (Estudiantes primero) y `"tipo"` (`victoria`, `derrota`, `empate`) si no se quiere calcular por los goles |
 
 Al actualizar, cambiá también `actualizado` (fecha de los datos).
 

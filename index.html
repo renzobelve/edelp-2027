@@ -23,7 +23,7 @@
    COLOUR blanco, tinta casi negra, rojo Pincha para los partidos de local; un color por copa
    TYPE Barlow Condensed (dorsales) + Barlow
    LAYOUT título y competiciones arriba, mapa del año a todo el ancho, un mes por fila (almanaque + partidos) */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--ink:light-dark(#151515,#f1efec);--mute:light-dark(#5f5c58,#aaa59f);--card:light-dark(#f6f4f1,#1e1c1b);--line:light-dark(#e3dfda,#34312e);--vis:light-dark(#1c3d8c,#86a8ff);--neu:light-dark(#1d6b3c,#5fcf8a);--red:light-dark(#d4111b,#ff4a4f);--redsoft:light-dark(#fde3e4,#4a1a1c);--liga:light-dark(#2a2a2a,#d9d6d2);--sud:light-dark(#e07800,#ffa53a);--rec:light-dark(#9c7a12,#e2bf4f);--ca:light-dark(#1f84cf,#5cb4f2)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--ink:light-dark(#151515,#f1efec);--mute:light-dark(#5f5c58,#aaa59f);--card:light-dark(#f6f4f1,#1e1c1b);--line:light-dark(#e3dfda,#34312e);--vis:light-dark(#1c3d8c,#86a8ff);--neu:light-dark(#1d6b3c,#5fcf8a);--win:light-dark(#157a3a,#4cc46f);--loss:light-dark(#b42318,#ff6b5e);--red:light-dark(#d4111b,#ff4a4f);--redsoft:light-dark(#fde3e4,#4a1a1c);--liga:light-dark(#2a2a2a,#d9d6d2);--sud:light-dark(#e07800,#ffa53a);--rec:light-dark(#9c7a12,#e2bf4f);--ca:light-dark(#1f84cf,#5cb4f2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -97,6 +97,13 @@ h3{font-size:26px}
 .fields div{font-size:15px}
 .fields dd{margin:0}
 .fields dt{font-size:13px;color:var(--mute)}
+.fields .full{grid-column:1/-1}
+.rp{display:inline-block;font:700 15px/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.04em;padding:5px 10px;border-radius:6px;border:2px solid currentColor;vertical-align:middle}
+.rp.victoria{color:var(--win);background:color-mix(in srgb,var(--win) 12%,transparent)}
+.rp.derrota{color:var(--loss);background:color-mix(in srgb,var(--loss) 12%,transparent)}
+.rp.empate{color:var(--mute);background:color-mix(in srgb,var(--mute) 12%,transparent)}
+.sc{font:700 24px/1 "Barlow Condensed",Barlow,sans-serif;margin-left:10px;vertical-align:middle;white-space:nowrap}
+.pen{font-size:14px;color:var(--mute);margin-left:8px;white-space:nowrap;display:inline-block}
 .pill{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:12px;border:1px solid var(--line)}
 .pill.L{background:var(--red);color:#fff;border-color:var(--red)}
 .pill.V{background:var(--vis);color:#fff;border-color:var(--vis)}
@@ -182,7 +189,15 @@ let CN={},EV=[],NOTES={},F='all';
 const show=e=>F==='all'||e.k===F;
 const fmt=s=>{const d=P(s);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
 
-const row=(e,dt,ds,rg)=>'<li><div class="dt'+(rg?' rg':'')+'">'+esc(dt)+'<small>'+esc(ds)+'</small></div><div><span class="lab">Rival</span><span class="riv">'+esc(e.rival)+'</span><dl class="fields">'
+const res=r=>{
+ if(!r||r.goles_favor==null||r.goles_contra==null)return '';
+ const gf=+r.goles_favor,gc=+r.goles_contra;
+ const t=['victoria','derrota','empate'].includes(r.tipo)?r.tipo:gf>gc?'victoria':gf<gc?'derrota':'empate';
+ let pen='';
+ if(r.penales){const [a,b]=String(r.penales).split('-').map(Number);pen=' <span class="pen">'+(a>b?'ganó ':a<b?'perdió ':'')+esc(r.penales)+' en penales</span>'}
+ return '<div class="full"><dt>Resultado</dt><dd><span class="rp '+t+'">'+t.toUpperCase()+'</span><span class="sc">'+gf+'-'+gc+'</span>'+pen+'</dd></div>';
+};
+const row=(e,dt,ds,rg)=>'<li><div class="dt'+(rg?' rg':'')+'">'+esc(dt)+'<small>'+esc(ds)+'</small></div><div><span class="lab">Rival</span><span class="riv">'+esc(e.rival)+'</span><dl class="fields">'+res(e.resultado)
  +'<div><dt>Competición</dt><dd><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+'</dd></div>'
  +'<div><dt>Estadio</dt><dd>'+esc(e.estadio)+'</dd></div>'
  +'<div><dt>Condición</dt><dd><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span></dd></div>'
