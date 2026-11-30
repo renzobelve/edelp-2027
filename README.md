@@ -12,7 +12,8 @@ Campos de cada partido en `partidos`:
 |---|---|
 | `fecha` / `hasta` | `AAAA-MM-DD`; `hasta` solo si es una ventana de varios días |
 | `comp` | `rec` (Recopa), `liga`, `sud` (Sudamericana), `ca` (Copa Argentina) |
-| `rival`, `estadio`, `nota` | texto libre |
+| `rival`, `estadio` | texto libre |
+| `nota` | referencia interna; no se muestra en la página |
 | `condicion` | `local`, `visitante`, `neutral`, `a_definir` |
 | `estado` | `pendiente`, `confirmado` |
 | `alternativo` | `true` si reemplaza a otro partido (no suma al conteo) |

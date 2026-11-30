@@ -110,7 +110,6 @@ h3{font-size:26px}
 .pill.N{background:var(--neu);color:#fff;border-color:var(--neu)}
 .pill.pend{border-style:dashed;color:var(--mute)}
 .pill.conf{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.nt{font-size:14px;color:var(--mute);margin-top:6px}
 .note{font-size:14px;background:var(--card);border-radius:6px;padding:8px 10px;margin-top:8px}
 .note .sq{margin-right:6px}
 .empty{font-size:14px;color:var(--mute);display:block!important}
@@ -203,7 +202,7 @@ const row=(e,dt,ds,rg)=>'<li><div class="dt'+(rg?' rg':'')+'">'+esc(dt)+'<small>
  +'<div class="w"><dt>Estadio</dt><dd>'+esc(e.estadio)+'</dd></div>'
  +'<div><dt>Condición</dt><dd><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span></dd></div>'
  +'<div><dt>Estado</dt><dd><span class="pill '+(e.estado==='confirmado'?'conf':'pend')+'">'+(EST[e.estado]||'Pendiente')+'</span></dd></div>'+res(e.resultado)
- +'</dl>'+(e.nota?'<div class="nt">'+esc(e.nota)+'</div>':'')+'</div></li>';
+ +'</dl></div></li>';
 
 function render(){
  const map={};
