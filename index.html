@@ -32,6 +32,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
 h1{font-size:clamp(44px,7vw,64px)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.crest{height:clamp(64px,9vw,96px);width:auto;flex:none;display:block}
 h2{font-size:30px;margin-bottom:12px}
 h3{font-size:26px}
 .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
@@ -65,9 +67,6 @@ h3{font-size:26px}
 #f-neutral[aria-pressed=true]{background:var(--neu);border-color:var(--neu);color:#fff}
 .chips button[aria-pressed=true] .cd{background:#fff!important}
 .chips button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
-.legend i{display:inline-block;width:16px;height:16px;border-radius:3px;vertical-align:-3px;margin-right:5px}
-.lg-l{background:var(--red)}.lg-v{background:var(--vis)}.lg-n{background:var(--neu)}.lg-p{border:2px dashed var(--mute)}
 .summary{font-size:15px;margin:0 0 16px;color:var(--mute)}
 .summary b{color:var(--ink)}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
@@ -119,9 +118,12 @@ footer{font-size:14px;color:var(--mute)}
 
 <header class="band">
  <div class="wrap">
+  <div class="head">
+   <h1>EdeLP 2027</h1>
+   <img class="crest" src="icons/escudo.png" width="146" height="240" alt="Escudo de Estudiantes de La Plata">
+  </div>
   <div class="top">
    <div>
-    <h1>EdeLP 2027</h1>
     <p class="lede">Fixture de todas las competiciones del club Estudiantes de La Plata para el año 2027. Se detallan fechas, rivales y condiciones.</p>
    </div>
    <div class="comps" id="comps" aria-label="Competiciones 2027"></div>
@@ -143,7 +145,6 @@ footer{font-size:14px;color:var(--mute)}
    <button type="button" id="f-visit" data-f="V" aria-pressed="false"><i class="cd" style="background:var(--vis)"></i>Visitante</button>
    <button type="button" id="f-neutral" data-f="N" aria-pressed="false"><i class="cd" style="background:var(--neu)"></i>Neutral</button>
   </div>
-  <div class="legend"><span><i class="lg-l"></i>Local</span><span><i class="lg-v"></i>Visitante</span><span><i class="lg-n"></i>Neutral</span><span><i class="lg-p"></i>Pendiente</span></div>
  </div>
 </nav>
 
