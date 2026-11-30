@@ -1,0 +1,25 @@
+# EdeLP 2027
+
+Fixture de todas las competiciones del club Estudiantes de La Plata para el año 2027, publicado con GitHub Pages.
+
+## Cómo actualizar
+
+Todos los datos están en `fixture.json`. La página (`index.html`) solo los muestra, así que para actualizar el fixture alcanza con editar ese archivo y subir el cambio a `main`. GitHub Pages publica solo en uno o dos minutos.
+
+Campos de cada partido en `partidos`:
+
+| Campo | Valores |
+|---|---|
+| `fecha` / `hasta` | `AAAA-MM-DD`; `hasta` solo si es una ventana de varios días |
+| `comp` | `rec` (Recopa), `liga`, `sud` (Sudamericana), `ca` (Copa Argentina) |
+| `rival`, `estadio`, `nota` | texto libre |
+| `condicion` | `local`, `visitante`, `neutral`, `a_definir` |
+| `estado` | `pendiente`, `confirmado` |
+| `alternativo` | `true` si reemplaza a otro partido (no suma al conteo) |
+| `condicional` | `true` si depende de que el equipo avance |
+
+Al actualizar, cambiá también `actualizado` (fecha de los datos).
+
+## En el iPhone
+
+Abrí el sitio en Safari, tocá Compartir y elegí "Agregar a pantalla de inicio". Se abre a pantalla completa con el escudo como ícono.
