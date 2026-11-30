@@ -23,7 +23,7 @@
    COLOUR blanco, tinta casi negra, rojo Pincha para los partidos de local; un color por copa
    TYPE Barlow Condensed (dorsales) + Barlow
    LAYOUT título y competiciones arriba, mapa del año a todo el ancho, un mes por fila (almanaque + partidos) */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--ink:light-dark(#151515,#f1efec);--mute:light-dark(#5f5c58,#aaa59f);--card:light-dark(#f6f4f1,#1e1c1b);--line:light-dark(#e3dfda,#34312e);--vis:light-dark(#1c3d8c,#86a8ff);--neu:light-dark(#1d6b3c,#5fcf8a);--win:light-dark(#157a3a,#4cc46f);--loss:light-dark(#b42318,#ff6b5e);--red:light-dark(#d4111b,#ff4a4f);--redsoft:light-dark(#fde3e4,#4a1a1c);--liga:light-dark(#2a2a2a,#d9d6d2);--sud:light-dark(#e07800,#ffa53a);--rec:light-dark(#9c7a12,#e2bf4f);--ca:light-dark(#1f84cf,#5cb4f2)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--ink:light-dark(#151515,#f1efec);--mute:light-dark(#5f5c58,#aaa59f);--card:light-dark(#f6f4f1,#1e1c1b);--line:light-dark(#e3dfda,#34312e);--vis:light-dark(#1c3d8c,#2c56b8);--neu:light-dark(#1d6b3c,#1f7f47);--win:light-dark(#157a3a,#4cc46f);--loss:light-dark(#b42318,#ff6b5e);--red:#d4111b;--redsoft:light-dark(#fde3e4,#4a1a1c);--liga:light-dark(#2a2a2a,#d9d6d2);--sud:light-dark(#e07800,#ffa53a);--rec:light-dark(#9c7a12,#e2bf4f);--ca:light-dark(#1f84cf,#5cb4f2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -36,6 +36,16 @@ h1{font-size:clamp(44px,7vw,64px)}
 .crest{height:clamp(64px,9vw,96px);width:auto;flex:none;display:block}
 h2{font-size:30px;margin-bottom:12px}
 h3{font-size:26px}
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:18px;padding:16px 18px;border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;border:1px solid var(--line)}
+.next:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.nx-r{display:block;font:700 clamp(26px,5vw,34px)/1.05 "Barlow Condensed",Barlow,sans-serif;margin:2px 0 6px}
+.nx-m,.nx-s{display:block;font-size:15px}
+.nx-s{color:var(--mute)}
+.nx-p{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.nx-c{text-align:center;min-width:84px}
+.nx-c small{display:block;font-size:13px;color:var(--mute)}
+.nx-c b{display:block;font:700 52px/1 "Barlow Condensed",Barlow,sans-serif}
+.nx-c span{display:block;font-size:14px;color:var(--mute)}
 .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
 .lede{font-size:17px;max-width:56ch;margin:12px 0 0}
 .comps{border-top:2px solid var(--ink)}
@@ -82,6 +92,19 @@ h3{font-size:26px}
 .d.v{background:var(--vis);color:#fff;outline:0}
 .d.n{background:var(--neu);color:#fff;outline:0}
 .d.l.pd,.d.v.pd,.d.n.pd{outline:2px dashed rgba(255,255,255,.85);outline-offset:-4px}
+.d.go{cursor:pointer}
+.d.go:focus-visible{box-shadow:0 0 0 3px var(--red)}
+.d.hoy{box-shadow:0 0 0 2px var(--ink);color:var(--ink)}
+.d.hoy::after{content:"hoy";position:absolute;right:4px;top:3px;font:600 10px/1 Barlow,sans-serif;color:inherit}
+.tog{font:600 14px Barlow,sans-serif;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.month.closed{gap:0}
+.month.closed>.cal,.month.closed>.body{display:none}
+.month.closed h3{margin-bottom:0}
+.month h3 .hx{display:flex;gap:12px;align-items:center}
+.list>li{scroll-margin-top:84px}
+.list>li.flash{animation:fl 1.6s ease-out}
+@keyframes fl{0%,40%{background:color-mix(in srgb,var(--red) 14%,transparent)}100%{background:transparent}}
+@media(prefers-reduced-motion:reduce){.list>li.flash{animation:none;background:color-mix(in srgb,var(--red) 10%,transparent)}}
 .dots{position:absolute;left:5px;right:5px;bottom:4px;display:flex;gap:3px}
 .dots span{flex:1;height:4px;border-radius:2px}
 .d.l .dots span,.d.v .dots span,.d.n .dots span{outline:1px solid #fff}
@@ -130,6 +153,7 @@ footer{font-size:14px;color:var(--mute)}
    <h1>EdeLP 2027</h1>
    <img class="crest" src="icons/escudo.png" width="146" height="240" alt="Escudo de Estudiantes de La Plata">
   </div>
+  <div id="next"></div>
   <div class="top">
    <div>
     <p class="lede">Fixture de todas las competiciones del club Estudiantes de La Plata para el año 2027. Se detallan fechas, rivales y condiciones.</p>
@@ -178,6 +202,11 @@ footer{font-size:14px;color:var(--mute)}
 {
 const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const DOW=['dom','lun','mar','mié','jue','vie','sáb'];
+const DOWL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const TODAY=(()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
+const TY=TODAY.getFullYear(),TM=TODAY.getMonth();
+const pastMonth=m=>TY>2027||(TY===2027&&m<TM);
+const OPEN=new Set();
 const KC={local:'L',visitante:'V',neutral:'N',a_definir:'?'};
 const COND={L:'Local',V:'Visitante',N:'Neutral','?':'A definir'};
 const EST={pendiente:'Pendiente',confirmado:'Confirmado'};
@@ -198,7 +227,7 @@ const res=r=>{
  if(r.penales){const [a,b]=String(r.penales).split('-').map(Number);pen=' <span class="pen">'+(a>b?'ganó ':a<b?'perdió ':'')+esc(r.penales)+' en penales</span>'}
  return '<div class="full"><dt>Resultado</dt><dd><span class="rp '+t+'">'+t.toUpperCase()+'</span><span class="sc">'+gf+'-'+gc+'</span>'+pen+'</dd></div>';
 };
-const row=(e,dt,ds,rg)=>'<li><div class="dt'+(rg?' rg':'')+'">'+esc(dt)+'<small>'+esc(ds)+'</small>'+(/^\d{1,2}:\d{2}$/.test(e.hora||'')?'<span class="hr">'+esc(e.hora)+' h</span>':'')+'</div><div><span class="lab">Rival</span><span class="riv">'+esc(e.rival)+'</span><dl class="fields">'
+const row=(e,dt,ds,rg)=>'<li'+(e.id?' id="'+e.id+'"':'')+'><div class="dt'+(rg?' rg':'')+'">'+esc(dt)+'<small>'+esc(ds)+'</small>'+(/^\d{1,2}:\d{2}$/.test(e.hora||'')?'<span class="hr">'+esc(e.hora)+' h</span>':'')+'</div><div><span class="lab">Rival</span><span class="riv">'+esc(e.rival)+'</span><dl class="fields">'
  +'<div class="w"><dt>Competición</dt><dd><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+'</dd></div>'
  +'<div class="w"><dt>Estadio</dt><dd>'+esc(e.estadio)+'</dd></div>'
  +'<div><dt>Condición</dt><dd><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span></dd></div>'
@@ -220,8 +249,9 @@ function render(){
   for(let d=1;d<=n;d++){
    const es=map[m+'-'+d]||[];
    let cls='d';
-   if(es.length){cls+=' ev';if(es.some(e=>e.k==='L'))cls+=' l';else if(es.some(e=>e.k==='V'))cls+=' v';else if(es.some(e=>e.k==='N'))cls+=' n';if(es.every(e=>e.estado!=='confirmado'))cls+=' pd'}
-   cells+='<div class="'+cls+'" title="'+esc(es.map(e=>(CN[e.comp]||'')+': '+e.rival).join(' / '))+'"><b>'+d+'</b><i class="dots">'+es.map(e=>'<span style="background:'+col(e.comp)+'"></span>').join('')+'</i></div>';
+   if(TY===2027&&m===TM&&d===TODAY.getDate())cls+=' hoy';
+   if(es.length){cls+=' ev go';if(es.some(e=>e.k==='L'))cls+=' l';else if(es.some(e=>e.k==='V'))cls+=' v';else if(es.some(e=>e.k==='N'))cls+=' n';if(es.every(e=>e.estado!=='confirmado'))cls+=' pd'}
+   cells+='<div class="'+cls+'"'+(es.length?' data-go="'+es[0].id+'" role="button" tabindex="0" aria-label="Ver partido del '+d+' de '+MES[m].toLowerCase()+'"':'')+' title="'+esc(es.map(e=>(CN[e.comp]||'')+': '+e.rival).join(' / '))+'"><b>'+d+'</b><i class="dots">'+es.map(e=>'<span style="background:'+col(e.comp)+'"></span>').join('')+'</i></div>';
   }
   const items=EV.filter(e=>show(e)&&P(e.fecha).getMonth()===m).map(e=>{
    const a=P(e.fecha),b=e.hasta?P(e.hasta):null;
@@ -229,20 +259,53 @@ function render(){
   const notes=F==='all'?(NOTES[m]||[]).map(x=>'<div class="note"><i class="sq" style="background:'+col(x.comp)+'"></i>'+esc(x.texto)+'</div>').join(''):'';
   const count=EV.filter(e=>show(e)&&!e.alternativo&&P(e.fecha).getMonth()===m).length;
   const none=F==='all'?'Sin partidos con día fijado.':'Sin partidos '+{L:'de local',V:'de visitante',N:'en cancha neutral'}[F]+' definidos.';
-  html+='<section class="month" id="m'+(m+1)+'"><h3>'+MES[m]+' <small>'+(count?count+(count>1?' partidos con día':' partido con día'):'sin partidos con día')+'</small></h3><div class="cal">'+cells+'</div><div><ul class="list">'+(items||'<li class="empty">'+none+'</li>')+'</ul>'+notes+'</div></section>';
+  const pm=pastMonth(m),closed=pm&&!OPEN.has(m);
+  const info='<small>'+(count?count+(count>1?' partidos con día':' partido con día'):'sin partidos con día')+'</small>';
+  html+='<section class="month'+(closed?' closed':'')+'" id="m'+(m+1)+'"><h3>'+MES[m]+' <span class="hx">'+info+(pm?'<button type="button" class="tog" data-m="'+m+'" aria-expanded="'+!closed+'">'+(closed?'Mostrar':'Ocultar')+'</button>':'')+'</span></h3><div class="cal">'+cells+'</div><div class="body"><ul class="list">'+(items||'<li class="empty">'+none+'</li>')+'</ul>'+notes+'</div></section>';
  }
  document.getElementById('cal').innerHTML=html;
 }
+
+function nextCard(){
+ const box=document.getElementById('next');
+ const e=EV.find(x=>!x.alternativo&&!x.resultado&&P(x.hasta||x.fecha)>=TODAY);
+ if(!e){box.innerHTML='';return}
+ const a=P(e.fecha),b=e.hasta?P(e.hasta):null;
+ const mes=MES[(b||a).getMonth()].toLowerCase();
+ const fecha=b?DOWL[a.getDay()]+' '+a.getDate()+(a.getMonth()!==b.getMonth()?' de '+MES[a.getMonth()].toLowerCase():'')+' al '+DOWL[b.getDay()]+' '+b.getDate()+' de '+mes:DOWL[a.getDay()]+' '+a.getDate()+' de '+mes;
+ const hora=/^\d{1,2}:\d{2}$/.test(e.hora||'')?' · '+e.hora+' h':'';
+ const dd=Math.round((a-TODAY)/864e5);
+ const cnt=dd>1?'<small>Faltan</small><b>'+dd+'</b><span>días</span>':dd===1?'<b>Mañana</b>':dd===0?'<b>Hoy</b>':'<b>En juego</b><span>esta fecha</span>';
+ box.innerHTML='<a class="next" href="#'+e.id+'" data-go="'+e.id+'"><div><span class="lab">Próximo partido</span><span class="nx-r">'+esc(e.rival)+'</span><span class="nx-m"><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+' · '+fecha+hora+'</span><span class="nx-s">'+esc(e.estadio)+'</span><span class="nx-p"><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span><span class="pill '+(e.estado==='confirmado'?'conf':'pend')+'">'+(EST[e.estado]||'Pendiente')+'</span>'+(e.condicional?'<span class="pill pend">Si avanza</span>':'')+'</span></div><div class="nx-c">'+cnt+'</div></a>';
+}
+
+function goTo(id){
+ const e=EV.find(x=>x.id===id);if(!e)return;
+ if(!show(e)){F='all';for(const x of document.querySelectorAll('#chips button'))x.setAttribute('aria-pressed',x.dataset.f==='all')}
+ OPEN.add(P(e.fecha).getMonth());render();
+ const el=document.getElementById(id);if(!el)return;
+ el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+}
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('[data-go]');
+ if(t){ev.preventDefault();goTo(t.dataset.go);return}
+ const g=ev.target.closest('.tog');
+ if(g){const m=+g.dataset.m;OPEN.has(m)?OPEN.delete(m):OPEN.add(m);render()}
+});
+document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('.d[data-go]')){ev.preventDefault();goTo(ev.target.dataset.go)}});
 
 function load(D,offline){
  CN={};(D.competiciones||[]).forEach(c=>CN[c.id]=c.nombre);
  document.getElementById('comps').innerHTML=(D.competiciones||[]).map(c=>'<div class="comp"><i class="sq" style="background:'+col(c.id)+'"></i><b>'+esc(c.detalle||c.nombre)+'</b><span>'+esc(c.resumen)+'</span></div>').join('');
  EV=(D.partidos||[]).map(e=>Object.assign({},e,{k:KC[e.condicion]||'?'})).sort((a,b)=>a.fecha<b.fecha?-1:1);
+ EV.forEach((e,i)=>e.id='p'+(i+1));
  NOTES={};(D.notas||[]).forEach(x=>(NOTES[x.mes-1]=NOTES[x.mes-1]||[]).push(x));
  document.getElementById('lanes').innerHTML=(D.temporada||[]).map(l=>'<div class="lane"><div><i class="sq" style="background:'+col(l.comp)+'"></i> '+esc(CN[l.comp]||l.comp)+'</div><div class="track">'+l.tramos.map(t=>{const k=TT[t.tipo]||'pend',L=doy(t.desde)/365*100,W=Math.max((doy(t.hasta)-doy(t.desde)+1)/365*100,1.6);return '<div class="seg '+k+'" style="left:'+L+'%;width:'+W+'%;background:'+col(l.comp)+';color:'+(k==='pend'?col(l.comp):'')+'" title="'+esc(t.etiqueta)+'">'+(W>6?esc(t.etiqueta):'')+'</div>'+(t.cond?'<span class="pin" style="left:'+(L+W/2)+'%;background:'+({local:'var(--red)',visitante:'var(--vis)',neutral:'var(--neu)'}[t.cond]||'var(--mute)')+'"></span>':'')}).join('')+'</div></div>').join('');
  document.getElementById('nod').innerHTML=(D.sin_fecha||[]).map(e=>row(Object.assign({},e,{k:KC[e.condicion]||'?'}),e.fecha_texto||'Sin fecha',e.instancia||'',true)).join('');
  document.getElementById('upd').textContent='Datos al '+(D.actualizado?fmt(D.actualizado):'—')+'.'+(offline?' Sin conexión: se muestran los últimos datos guardados.':'');
  render();
+ nextCard();
 }
 
 document.getElementById('chips').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;F=b.dataset.f;for(const x of document.querySelectorAll('#chips button'))x.setAttribute('aria-pressed',x===b);render()});
