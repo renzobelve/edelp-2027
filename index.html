@@ -141,12 +141,18 @@ h3{font-size:26px}
 .empty{font-size:14px;color:var(--mute);display:block!important}
 .nod{max-width:760px}
 footer{font-size:14px;color:var(--mute)}
+.ptr{position:fixed;left:50%;top:0;z-index:20;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--bg);border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.18);display:grid;place-items:center;transform:translateY(-60px);opacity:0;pointer-events:none}
+.ptr svg{width:24px;height:24px;display:block}
+.ptr.spin svg{animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ptr.spin svg{animation-duration:2.4s}}
 @media(max-width:760px){.month{grid-template-columns:minmax(0,1fr)}.list>li:first-child{border-top:1px solid var(--line);padding-top:12px}.top{grid-template-columns:minmax(0,1fr)}.lane{grid-template-columns:minmax(0,1fr);gap:4px}.months{grid-template-columns:repeat(12,minmax(0,1fr))}.months .sp{display:none}.season{padding:14px 12px 10px}}
 @media(max-width:600px){.fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fields .w{grid-column:1/-1}}
 @media(max-width:420px){.month{padding:14px}.month.closed{padding-block:8px}.month h3{font-size:24px}.next{padding:14px}.chips button{padding:0 11px;font-size:14px}.chips .cd{margin-right:5px}.seg{font-size:12px;padding:0 4px}.list>li{grid-template-columns:62px minmax(0,1fr);gap:8px}.dt.rg{font-size:19px}}
 </style>
 </head>
 <body>
+<div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--line)" stroke-width="3"/><circle id="ptr-arc" cx="12" cy="12" r="9" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-dasharray="56.5" stroke-dashoffset="56.5" transform="rotate(-90 12 12)"/></svg></div>
 <div class="stripes" aria-hidden="true"></div>
 
 <header class="band">
@@ -318,6 +324,18 @@ function load(D,offline){
 }
 
 document.getElementById('chips').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;F=b.dataset.f;for(const x of document.querySelectorAll('#chips button'))x.setAttribute('aria-pressed',x===b);render()});
+
+// Deslizar hacia abajo desde arriba de todo para recargar (solo como app de pantalla de inicio;
+// en Safari ya existe el gesto nativo).
+if((matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)&&'ontouchstart' in window){
+ const ptr=document.getElementById('ptr'),arc=document.getElementById('ptr-arc'),TH=70,MAX=110;
+ let y0=null,dist=0,busy=false;
+ const set=p=>{ptr.style.transform='translateY('+(p-48)+'px)';ptr.style.opacity=Math.min(p/40,1);arc.style.strokeDashoffset=56.5*(1-Math.min(p/TH,1))};
+ addEventListener('touchstart',e=>{if(busy||window.scrollY>0||e.touches.length!==1){y0=null;return}y0=e.touches[0].clientY;dist=0;ptr.style.transition='none'},{passive:true});
+ addEventListener('touchmove',e=>{if(y0===null)return;const d=e.touches[0].clientY-y0;if(d<=0||window.scrollY>0){if(dist){dist=0;set(0)}return}e.preventDefault();dist=Math.min(d*.5,MAX);set(dist)},{passive:false});
+ const end=()=>{if(y0===null)return;y0=null;ptr.style.transition='transform .2s,opacity .2s';if(dist>=TH){busy=true;set(TH);arc.style.strokeDashoffset=40;ptr.classList.add('spin');setTimeout(()=>location.reload(),350)}else set(0);dist=0};
+ addEventListener('touchend',end);addEventListener('touchcancel',end);
+}
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 fetch('fixture.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(D=>{try{localStorage.setItem('edelp2027',JSON.stringify(D))}catch(e){}load(D,false)}).catch(()=>{let D=null;try{D=JSON.parse(localStorage.getItem('edelp2027'))}catch(e){}if(D)load(D,true);else{document.getElementById('sum').textContent='No se pudieron cargar los datos. Revisá la conexión y volvé a abrir.';document.getElementById('upd').textContent=''}});
