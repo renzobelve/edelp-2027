@@ -23,7 +23,7 @@
    COLOUR blanco, tinta casi negra, rojo Pincha para los partidos de local; un color por copa
    TYPE Barlow Condensed (dorsales) + Barlow
    LAYOUT título y competiciones arriba, mapa del año a todo el ancho, un mes por fila (almanaque + partidos) */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--ink:light-dark(#151515,#f1efec);--mute:light-dark(#5f5c58,#aaa59f);--card:light-dark(#f6f4f1,#1e1c1b);--line:light-dark(#e3dfda,#34312e);--vis:light-dark(#1c3d8c,#2c56b8);--neu:light-dark(#1d6b3c,#1f7f47);--win:light-dark(#157a3a,#4cc46f);--loss:light-dark(#b42318,#ff6b5e);--red:#d4111b;--redsoft:light-dark(#fde3e4,#4a1a1c);--liga:light-dark(#2a2a2a,#d9d6d2);--sud:light-dark(#e07800,#ffa53a);--rec:light-dark(#9c7a12,#e2bf4f);--ca:light-dark(#1f84cf,#5cb4f2)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--ink:light-dark(#151515,#f1efec);--mute:light-dark(#5f5c58,#aaa59f);--card:light-dark(#f6f4f1,#1e1c1b);--line:light-dark(#e3dfda,#34312e);--vis:light-dark(#1c3d8c,#2c56b8);--neu:light-dark(#1d6b3c,#1f7f47);--pend:light-dark(#9a5b00,#f0b35a);--conf:light-dark(#5b3fb5,#7c62e0);--term:light-dark(#57534e,#6e6a65);--win:light-dark(#157a3a,#4cc46f);--loss:light-dark(#b42318,#ff6b5e);--red:#d4111b;--redsoft:light-dark(#fde3e4,#4a1a1c);--liga:light-dark(#2a2a2a,#d9d6d2);--sud:light-dark(#e07800,#ffa53a);--rec:light-dark(#9c7a12,#e2bf4f);--ca:light-dark(#1f84cf,#5cb4f2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -39,6 +39,7 @@ h3{font-size:26px}
 .next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:18px;padding:16px 18px;border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;border:1px solid var(--line)}
 .next:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .nx-r{display:block;font:700 clamp(26px,5vw,34px)/1.05 "Barlow Condensed",Barlow,sans-serif;margin:2px 0 4px}
+.nx-h{display:block}
 .nx-d{display:block;font:600 18px/1.25 Barlow,sans-serif;margin:0 0 8px}
 .nx-m,.nx-s{display:block;font-size:15px}
 .nx-s{color:var(--mute)}
@@ -135,8 +136,9 @@ h3{font-size:26px}
 .pill.L{background:var(--red);color:#fff;border-color:var(--red)}
 .pill.V{background:var(--vis);color:#fff;border-color:var(--vis)}
 .pill.N{background:var(--neu);color:#fff;border-color:var(--neu)}
-.pill.pend{border-style:dashed;color:var(--mute)}
-.pill.conf{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill.pend{border:1px dashed var(--pend);color:var(--pend);background:color-mix(in srgb,var(--pend) 10%,transparent)}
+.pill.conf{background:var(--conf);color:#fff;border-color:var(--conf)}
+.pill.term{background:var(--term);color:#fff;border-color:var(--term)}
 .note{font-size:14px;background:var(--card);border-radius:6px;padding:8px 10px;margin-top:8px}
 .note .sq{margin-right:6px}
 .empty{font-size:14px;color:var(--mute);display:block!important}
@@ -220,7 +222,10 @@ const foldable=m=>m!==CUR;
 const OPEN=new Set();
 const KC={local:'L',visitante:'V',neutral:'N',a_definir:'?'};
 const COND={L:'Local',V:'Visitante',N:'Neutral','?':'A definir'};
-const EST={pendiente:'Pendiente',confirmado:'Confirmado'};
+const EST={pendiente:'Pendiente',confirmado:'Confirmado',terminado:'Terminado'};
+const STC={pendiente:'pend',confirmado:'conf',terminado:'term'};
+// Con resultado cargado el partido figura como terminado aunque el dato diga otra cosa.
+const stOf=e=>e.resultado||e.estado==='terminado'?'terminado':e.estado==='confirmado'?'confirmado':'pendiente';
 const TT={oficial:'ofi',borrador:'bor',pendiente:'pend',condicional:'cond',sin_fecha:'none'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -242,7 +247,7 @@ const row=(e,dt,ds,rg)=>'<li'+(e.id?' id="'+e.id+'"':'')+'><div class="dt'+(rg?'
  +'<div class="w"><dt>Competición</dt><dd><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+'</dd></div>'
  +'<div class="w"><dt>Estadio</dt><dd class="est">'+esc(e.estadio)+'</dd></div>'
  +'<div><dt>Condición</dt><dd><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span></dd></div>'
- +'<div><dt>Estado</dt><dd><span class="pill '+(e.estado==='confirmado'?'conf':'pend')+'">'+(EST[e.estado]||'Pendiente')+'</span></dd></div>'+res(e.resultado)
+ +'<div><dt>Estado</dt><dd><span class="pill '+STC[stOf(e)]+'">'+EST[stOf(e)]+'</span></dd></div>'+res(e.resultado)
  +'</dl></div></li>';
 
 const fit=()=>{for(const el of document.querySelectorAll('.est')){if(!el.offsetParent)continue;el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&f>12){f-=.5;el.style.fontSize=f+'px'}el.title=el.scrollWidth>el.clientWidth+1?el.textContent:''}};
@@ -253,7 +258,7 @@ function render(){
  EV.filter(show).forEach(e=>{const a=P(e.fecha),b=P(e.hasta||e.fecha);for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){const k=d.getMonth()+'-'+d.getDate();(map[k]=map[k]||[]).push(e)}});
  const tot=EV.filter(e=>show(e)&&!e.alternativo).length;
  const seg=EV.filter(e=>!e.alternativo&&!e.condicional).length;
- const pend=EV.some(e=>e.estado!=='confirmado');
+ const pend=EV.some(e=>stOf(e)==='pendiente');
  document.getElementById('sum').innerHTML=F==='all'?'<b>'+seg+' partidos con día</b>'+(tot>seg?' y hasta '+(tot-seg)+' más de Sudamericana si avanza':'')+(pend?'. Lo que no está confirmado figura como pendiente.':'.')
   :(()=>{const W={L:'de local',V:'de visitante',N:'en cancha neutral'}[F],c=EV.filter(e=>show(e)&&!e.alternativo&&e.condicional).length;return tot?'<b>'+tot+(tot>1?' partidos ':' partido ')+W+' con día</b>'+(c?' ('+c+' depende'+(c>1?'n':'')+' de que avance)':'')+'.':'<b>Todavía no hay partidos '+W+' definidos.</b> Se conocen con el sorteo del fixture de Liga y el de grupos de la Sudamericana.'})();
  let html='';
@@ -264,7 +269,7 @@ function render(){
    const es=map[m+'-'+d]||[];
    let cls='d';
    if(TY===2027&&m===TM&&d===TODAY.getDate())cls+=' hoy';
-   if(es.length){cls+=' ev go';if(es.some(e=>e.k==='L'))cls+=' l';else if(es.some(e=>e.k==='V'))cls+=' v';else if(es.some(e=>e.k==='N'))cls+=' n';if(es.every(e=>e.estado!=='confirmado'))cls+=' pd'}
+   if(es.length){cls+=' ev go';if(es.some(e=>e.k==='L'))cls+=' l';else if(es.some(e=>e.k==='V'))cls+=' v';else if(es.some(e=>e.k==='N'))cls+=' n';if(es.every(e=>stOf(e)==='pendiente'))cls+=' pd'}
    cells+='<div class="'+cls+'"'+(es.length?' data-go="'+es[0].id+'" role="button" tabindex="0" aria-label="Ver partido del '+d+' de '+MES[m].toLowerCase()+'"':'')+' title="'+esc(es.map(e=>(CN[e.comp]||'')+': '+e.rival).join(' / '))+'"><b>'+d+'</b><i class="dots">'+es.map(e=>'<span style="background:'+col(e.comp)+'"></span>').join('')+'</i></div>';
   }
   const items=EV.filter(e=>show(e)&&P(e.fecha).getMonth()===m).map(e=>{
@@ -288,10 +293,10 @@ function nextCard(){
  const a=P(e.fecha),b=e.hasta?P(e.hasta):null;
  const mes=MES[(b||a).getMonth()].toLowerCase();
  const fecha=b?DOWL[a.getDay()]+' '+a.getDate()+(a.getMonth()!==b.getMonth()?' de '+MES[a.getMonth()].toLowerCase():'')+' al '+DOWL[b.getDay()]+' '+b.getDate()+' de '+mes:DOWL[a.getDay()]+' '+a.getDate()+' de '+mes;
- const hora=/^\d{1,2}:\d{2}$/.test(e.hora||'')?' · '+e.hora+' h':'';
+ const hora=/^\d{1,2}:\d{2}$/.test(e.hora||'')?'<span class="nx-h">'+esc(e.hora)+' h</span>':'';
  const dd=Math.round((a-TODAY)/864e5);
  const cnt=dd>1?'<small>Faltan</small><b>'+dd+'</b><span>días</span>':dd===1?'<b>Mañana</b>':dd===0?'<b>Hoy</b>':'<b>En juego</b><span>esta fecha</span>';
- box.innerHTML='<a class="next" href="#'+e.id+'" data-go="'+e.id+'"><div><span class="lab">Próximo partido</span><span class="nx-r">'+esc(e.rival)+'</span><span class="nx-d">'+fecha.charAt(0).toUpperCase()+fecha.slice(1)+hora+'</span><span class="nx-m"><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+'</span><span class="nx-s est">'+esc(e.estadio)+'</span><span class="nx-p"><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span><span class="pill '+(e.estado==='confirmado'?'conf':'pend')+'">'+(EST[e.estado]||'Pendiente')+'</span>'+(e.condicional?'<span class="pill pend">Si avanza</span>':'')+'</span></div><div class="nx-c">'+cnt+'</div></a>';
+ box.innerHTML='<a class="next" href="#'+e.id+'" data-go="'+e.id+'"><div><span class="lab">Próximo partido</span><span class="nx-r">'+esc(e.rival)+'</span><span class="nx-d">'+fecha.charAt(0).toUpperCase()+fecha.slice(1)+hora+'</span><span class="nx-m"><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+'</span><span class="nx-s est">'+esc(e.estadio)+'</span><span class="nx-p"><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span><span class="pill '+STC[stOf(e)]+'">'+EST[stOf(e)]+'</span>'+(e.condicional?'<span class="pill pend">Si avanza</span>':'')+'</span></div><div class="nx-c">'+cnt+'</div></a>';
  fit();
 }
 

@@ -17,7 +17,7 @@ Campos de cada partido en `partidos`:
 | `estadio` | `Nombre corto, Ciudad` (ej. `Estadio UNO, La Plata`); tiene que entrar en una línea en el celular, si no la página achica la letra |
 | `nota` | referencia interna; no se muestra en la página |
 | `condicion` | `local`, `visitante`, `neutral`, `a_definir` |
-| `estado` | `pendiente`, `confirmado` |
+| `estado` | `pendiente` (falta confirmar), `confirmado` (día, rival y estadio oficiales), `terminado` (ya se jugó; va junto con `resultado`) |
 | `alternativo` | `true` si reemplaza a otro partido (no suma al conteo) |
 | `condicional` | `true` si depende de que el equipo avance |
 | `resultado` | solo en partidos terminados: `{"goles_favor": 2, "goles_contra": 1}`; opcional `"penales": "4-3"` (Estudiantes primero) y `"tipo"` (`victoria`, `derrota`, `empate`) si no se quiere calcular por los goles |
