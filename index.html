@@ -91,6 +91,7 @@ h3{font-size:26px}
 .dt{font:700 26px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
 .dt.rg{font-size:21px}
 .dt small{display:block;font:500 13px Barlow,sans-serif;color:var(--mute);margin-top:4px;white-space:normal}
+.hr{display:block;font:700 18px/1 "Barlow Condensed",Barlow,sans-serif;margin-top:6px;white-space:nowrap}
 .lab{display:block;font-size:13px;color:var(--mute)}
 .riv{font-weight:600;font-size:18px;line-height:1.25;display:block;margin-bottom:6px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 16px;margin:0}
@@ -197,7 +198,7 @@ const res=r=>{
  if(r.penales){const [a,b]=String(r.penales).split('-').map(Number);pen=' <span class="pen">'+(a>b?'ganó ':a<b?'perdió ':'')+esc(r.penales)+' en penales</span>'}
  return '<div class="full"><dt>Resultado</dt><dd><span class="rp '+t+'">'+t.toUpperCase()+'</span><span class="sc">'+gf+'-'+gc+'</span>'+pen+'</dd></div>';
 };
-const row=(e,dt,ds,rg)=>'<li><div class="dt'+(rg?' rg':'')+'">'+esc(dt)+'<small>'+esc(ds)+'</small></div><div><span class="lab">Rival</span><span class="riv">'+esc(e.rival)+'</span><dl class="fields">'
+const row=(e,dt,ds,rg)=>'<li><div class="dt'+(rg?' rg':'')+'">'+esc(dt)+'<small>'+esc(ds)+'</small>'+(/^\d{1,2}:\d{2}$/.test(e.hora||'')?'<span class="hr">'+esc(e.hora)+' h</span>':'')+'</div><div><span class="lab">Rival</span><span class="riv">'+esc(e.rival)+'</span><dl class="fields">'
  +'<div class="w"><dt>Competición</dt><dd><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+'</dd></div>'
  +'<div class="w"><dt>Estadio</dt><dd>'+esc(e.estadio)+'</dd></div>'
  +'<div><dt>Condición</dt><dd><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span></dd></div>'

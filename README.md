@@ -11,6 +11,7 @@ Campos de cada partido en `partidos`:
 | Campo | Valores |
 |---|---|
 | `fecha` / `hasta` | `AAAA-MM-DD`; `hasta` solo si es una ventana de varios días |
+| `hora` | `HH:MM` en hora argentina; solo si está confirmada (si no, se omite) |
 | `comp` | `rec` (Recopa), `liga`, `sud` (Sudamericana), `ca` (Copa Argentina) |
 | `rival`, `estadio` | texto libre |
 | `nota` | referencia interna; no se muestra en la página |
