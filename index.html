@@ -38,7 +38,8 @@ h2{font-size:30px;margin-bottom:12px}
 h3{font-size:26px}
 .next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:18px;padding:16px 18px;border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;border:1px solid var(--line)}
 .next:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.nx-r{display:block;font:700 clamp(26px,5vw,34px)/1.05 "Barlow Condensed",Barlow,sans-serif;margin:2px 0 6px}
+.nx-r{display:block;font:700 clamp(26px,5vw,34px)/1.05 "Barlow Condensed",Barlow,sans-serif;margin:2px 0 4px}
+.nx-d{display:block;font:600 18px/1.25 Barlow,sans-serif;margin:0 0 8px}
 .nx-m,.nx-s{display:block;font-size:15px}
 .nx-s{color:var(--mute)}
 .nx-p{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -290,7 +291,7 @@ function nextCard(){
  const hora=/^\d{1,2}:\d{2}$/.test(e.hora||'')?' · '+e.hora+' h':'';
  const dd=Math.round((a-TODAY)/864e5);
  const cnt=dd>1?'<small>Faltan</small><b>'+dd+'</b><span>días</span>':dd===1?'<b>Mañana</b>':dd===0?'<b>Hoy</b>':'<b>En juego</b><span>esta fecha</span>';
- box.innerHTML='<a class="next" href="#'+e.id+'" data-go="'+e.id+'"><div><span class="lab">Próximo partido</span><span class="nx-r">'+esc(e.rival)+'</span><span class="nx-m"><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+' · '+fecha+hora+'</span><span class="nx-s est">'+esc(e.estadio)+'</span><span class="nx-p"><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span><span class="pill '+(e.estado==='confirmado'?'conf':'pend')+'">'+(EST[e.estado]||'Pendiente')+'</span>'+(e.condicional?'<span class="pill pend">Si avanza</span>':'')+'</span></div><div class="nx-c">'+cnt+'</div></a>';
+ box.innerHTML='<a class="next" href="#'+e.id+'" data-go="'+e.id+'"><div><span class="lab">Próximo partido</span><span class="nx-r">'+esc(e.rival)+'</span><span class="nx-d">'+fecha.charAt(0).toUpperCase()+fecha.slice(1)+hora+'</span><span class="nx-m"><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+'</span><span class="nx-s est">'+esc(e.estadio)+'</span><span class="nx-p"><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span><span class="pill '+(e.estado==='confirmado'?'conf':'pend')+'">'+(EST[e.estado]||'Pendiente')+'</span>'+(e.condicional?'<span class="pill pend">Si avanza</span>':'')+'</span></div><div class="nx-c">'+cnt+'</div></a>';
  fit();
 }
 
