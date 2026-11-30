@@ -13,7 +13,8 @@ Campos de cada partido en `partidos`:
 | `fecha` / `hasta` | `AAAA-MM-DD`; `hasta` solo si es una ventana de varios días |
 | `hora` | `HH:MM` en hora argentina; solo si está confirmada (si no, se omite) |
 | `comp` | `rec` (Recopa), `liga`, `sud` (Sudamericana), `ca` (Copa Argentina) |
-| `rival`, `estadio` | texto libre |
+| `rival` | texto libre |
+| `estadio` | `Nombre corto, Ciudad` (ej. `Estadio UNO, La Plata`); tiene que entrar en una línea en el celular, si no la página achica la letra |
 | `nota` | referencia interna; no se muestra en la página |
 | `condicion` | `local`, `visitante`, `neutral`, `a_definir` |
 | `estado` | `pendiente`, `confirmado` |

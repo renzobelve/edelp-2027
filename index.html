@@ -122,6 +122,7 @@ h3{font-size:26px}
 .fields dd{margin:0}
 .fields dt{font-size:13px;color:var(--mute)}
 .fields .full{grid-column:1/-1}
+.est{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rp{display:inline-block;font:700 15px/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.04em;padding:5px 10px;border-radius:6px;border:2px solid currentColor;vertical-align:middle}
 .rp.victoria{color:var(--win);background:color-mix(in srgb,var(--win) 12%,transparent)}
 .rp.derrota{color:var(--loss);background:color-mix(in srgb,var(--loss) 12%,transparent)}
@@ -141,7 +142,7 @@ h3{font-size:26px}
 footer{font-size:14px;color:var(--mute)}
 @media(max-width:760px){.month{grid-template-columns:minmax(0,1fr)}.list>li:first-child{border-top:1px solid var(--line);padding-top:12px}.top{grid-template-columns:minmax(0,1fr)}.lane{grid-template-columns:minmax(0,1fr);gap:4px}.months{grid-template-columns:repeat(12,minmax(0,1fr))}.months .sp{display:none}.season{padding:14px 12px 10px}}
 @media(max-width:600px){.fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fields .w{grid-column:1/-1}}
-@media(max-width:420px){.chips button{padding:0 11px;font-size:14px}.chips .cd{margin-right:5px}.seg{font-size:12px;padding:0 4px}.list>li{grid-template-columns:62px minmax(0,1fr);gap:8px}.dt.rg{font-size:19px}}
+@media(max-width:420px){.month{padding:14px}.next{padding:14px}.chips button{padding:0 11px;font-size:14px}.chips .cd{margin-right:5px}.seg{font-size:12px;padding:0 4px}.list>li{grid-template-columns:62px minmax(0,1fr);gap:8px}.dt.rg{font-size:19px}}
 </style>
 </head>
 <body>
@@ -229,10 +230,13 @@ const res=r=>{
 };
 const row=(e,dt,ds,rg)=>'<li'+(e.id?' id="'+e.id+'"':'')+'><div class="dt'+(rg?' rg':'')+'">'+esc(dt)+'<small>'+esc(ds)+'</small>'+(/^\d{1,2}:\d{2}$/.test(e.hora||'')?'<span class="hr">'+esc(e.hora)+' h</span>':'')+'</div><div><span class="lab">Rival</span><span class="riv">'+esc(e.rival)+'</span><dl class="fields">'
  +'<div class="w"><dt>Competición</dt><dd><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+'</dd></div>'
- +'<div class="w"><dt>Estadio</dt><dd>'+esc(e.estadio)+'</dd></div>'
+ +'<div class="w"><dt>Estadio</dt><dd class="est">'+esc(e.estadio)+'</dd></div>'
  +'<div><dt>Condición</dt><dd><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span></dd></div>'
  +'<div><dt>Estado</dt><dd><span class="pill '+(e.estado==='confirmado'?'conf':'pend')+'">'+(EST[e.estado]||'Pendiente')+'</span></dd></div>'+res(e.resultado)
  +'</dl></div></li>';
+
+const fit=()=>{for(const el of document.querySelectorAll('.est')){if(!el.offsetParent)continue;el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&f>12){f-=.5;el.style.fontSize=f+'px'}el.title=el.scrollWidth>el.clientWidth+1?el.textContent:''}};
+addEventListener('resize',fit);
 
 function render(){
  const map={};
@@ -264,6 +268,7 @@ function render(){
   html+='<section class="month'+(closed?' closed':'')+'" id="m'+(m+1)+'"><h3>'+MES[m]+' <span class="hx">'+info+(pm?'<button type="button" class="tog" data-m="'+m+'" aria-expanded="'+!closed+'">'+(closed?'Mostrar':'Ocultar')+'</button>':'')+'</span></h3><div class="cal">'+cells+'</div><div class="body"><ul class="list">'+(items||'<li class="empty">'+none+'</li>')+'</ul>'+notes+'</div></section>';
  }
  document.getElementById('cal').innerHTML=html;
+ fit();
 }
 
 function nextCard(){
@@ -276,7 +281,8 @@ function nextCard(){
  const hora=/^\d{1,2}:\d{2}$/.test(e.hora||'')?' · '+e.hora+' h':'';
  const dd=Math.round((a-TODAY)/864e5);
  const cnt=dd>1?'<small>Faltan</small><b>'+dd+'</b><span>días</span>':dd===1?'<b>Mañana</b>':dd===0?'<b>Hoy</b>':'<b>En juego</b><span>esta fecha</span>';
- box.innerHTML='<a class="next" href="#'+e.id+'" data-go="'+e.id+'"><div><span class="lab">Próximo partido</span><span class="nx-r">'+esc(e.rival)+'</span><span class="nx-m"><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+' · '+fecha+hora+'</span><span class="nx-s">'+esc(e.estadio)+'</span><span class="nx-p"><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span><span class="pill '+(e.estado==='confirmado'?'conf':'pend')+'">'+(EST[e.estado]||'Pendiente')+'</span>'+(e.condicional?'<span class="pill pend">Si avanza</span>':'')+'</span></div><div class="nx-c">'+cnt+'</div></a>';
+ box.innerHTML='<a class="next" href="#'+e.id+'" data-go="'+e.id+'"><div><span class="lab">Próximo partido</span><span class="nx-r">'+esc(e.rival)+'</span><span class="nx-m"><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+' · '+fecha+hora+'</span><span class="nx-s est">'+esc(e.estadio)+'</span><span class="nx-p"><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span><span class="pill '+(e.estado==='confirmado'?'conf':'pend')+'">'+(EST[e.estado]||'Pendiente')+'</span>'+(e.condicional?'<span class="pill pend">Si avanza</span>':'')+'</span></div><div class="nx-c">'+cnt+'</div></a>';
+ fit();
 }
 
 function goTo(id){
