@@ -34,8 +34,8 @@
    "fecha": "2027-01-10",
    "comp": "rec",
    "rival": "Rosario Central",
-   "estadio": "Estadio Único, La Plata (sede neutral)",
-   "condicion": "local"
+   "estadio": "Estadio Único Diego A. Maradona, La Plata",
+   "condicion": "neutral"
   },
   {
    "hasta": null,
@@ -46,8 +46,8 @@
    "fecha": "2027-01-13",
    "comp": "rec",
    "rival": "Boca o Platense",
-   "estadio": "Estadio Único, La Plata (sede neutral)",
-   "condicion": "local"
+   "estadio": "Estadio Único Diego A. Maradona, La Plata",
+   "condicion": "neutral"
   },
   {
    "hasta": null,
@@ -58,8 +58,8 @@
    "fecha": "2027-01-16",
    "comp": "rec",
    "rival": "Boca o Platense",
-   "estadio": "Estadio Único, La Plata (sede neutral)",
-   "condicion": "local"
+   "estadio": "Estadio Único Diego A. Maradona, La Plata",
+   "condicion": "neutral"
   },
   {
    "hasta": "2027-01-24",
@@ -371,7 +371,7 @@
      "hasta": "01-16",
      "tipo": "borrador",
      "etiqueta": "Recopa",
-     "local": true
+     "cond": "neutral"
     }
    ]
   },
