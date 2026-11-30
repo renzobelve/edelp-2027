@@ -79,10 +79,11 @@ h3{font-size:26px}
 .chips button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .summary{font-size:15px;margin:0 0 16px;color:var(--mute)}
 .summary b{color:var(--ink)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .month{border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:8px 32px;align-items:start}
-.month h3{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.month h3 small{font:500 14px Barlow,sans-serif;color:var(--mute)}
+.month h3{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.month h3[data-m]{cursor:pointer}
+.month h3 small{font:500 14px Barlow,sans-serif;color:var(--mute);white-space:nowrap}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:12px}
 .cal .h{font-size:13px;color:var(--mute);text-align:center}
 .d{position:relative;aspect-ratio:1/.82;border-radius:5px;background:var(--card);font:600 15px "Barlow Condensed",sans-serif;padding:3px 5px;color:var(--mute)}
@@ -97,7 +98,7 @@ h3{font-size:26px}
 .d.hoy{box-shadow:0 0 0 2px var(--ink);color:var(--ink)}
 .d.hoy::after{content:"hoy";position:absolute;right:4px;top:3px;font:600 10px/1 Barlow,sans-serif;color:inherit}
 .tog{font:600 14px Barlow,sans-serif;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.month.closed{gap:0}
+.month.closed{gap:0;padding-block:10px}
 .month.closed>.cal,.month.closed>.body{display:none}
 .month.closed h3{margin-bottom:0}
 .month h3 .hx{display:flex;gap:12px;align-items:center}
@@ -142,7 +143,7 @@ h3{font-size:26px}
 footer{font-size:14px;color:var(--mute)}
 @media(max-width:760px){.month{grid-template-columns:minmax(0,1fr)}.list>li:first-child{border-top:1px solid var(--line);padding-top:12px}.top{grid-template-columns:minmax(0,1fr)}.lane{grid-template-columns:minmax(0,1fr);gap:4px}.months{grid-template-columns:repeat(12,minmax(0,1fr))}.months .sp{display:none}.season{padding:14px 12px 10px}}
 @media(max-width:600px){.fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fields .w{grid-column:1/-1}}
-@media(max-width:420px){.month{padding:14px}.next{padding:14px}.chips button{padding:0 11px;font-size:14px}.chips .cd{margin-right:5px}.seg{font-size:12px;padding:0 4px}.list>li{grid-template-columns:62px minmax(0,1fr);gap:8px}.dt.rg{font-size:19px}}
+@media(max-width:420px){.month{padding:14px}.month.closed{padding-block:8px}.month h3{font-size:24px}.next{padding:14px}.chips button{padding:0 11px;font-size:14px}.chips .cd{margin-right:5px}.seg{font-size:12px;padding:0 4px}.list>li{grid-template-columns:62px minmax(0,1fr);gap:8px}.dt.rg{font-size:19px}}
 </style>
 </head>
 <body>
@@ -206,7 +207,9 @@ const DOW=['dom','lun','mar','mié','jue','vie','sáb'];
 const DOWL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const TODAY=(()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
 const TY=TODAY.getFullYear(),TM=TODAY.getMonth();
-const pastMonth=m=>TY>2027||(TY===2027&&m<TM);
+// Solo el mes en curso queda abierto (antes de 2027: enero). El resto, plegado hasta que se abra a mano.
+const CUR=TY<2027?0:TY===2027?TM:-1;
+const foldable=m=>m!==CUR;
 const OPEN=new Set();
 const KC={local:'L',visitante:'V',neutral:'N',a_definir:'?'};
 const COND={L:'Local',V:'Visitante',N:'Neutral','?':'A definir'};
@@ -263,9 +266,9 @@ function render(){
   const notes=F==='all'?(NOTES[m]||[]).map(x=>'<div class="note"><i class="sq" style="background:'+col(x.comp)+'"></i>'+esc(x.texto)+'</div>').join(''):'';
   const count=EV.filter(e=>show(e)&&!e.alternativo&&P(e.fecha).getMonth()===m).length;
   const none=F==='all'?'Sin partidos con día fijado.':'Sin partidos '+{L:'de local',V:'de visitante',N:'en cancha neutral'}[F]+' definidos.';
-  const pm=pastMonth(m),closed=pm&&!OPEN.has(m);
-  const info='<small>'+(count?count+(count>1?' partidos con día':' partido con día'):'sin partidos con día')+'</small>';
-  html+='<section class="month'+(closed?' closed':'')+'" id="m'+(m+1)+'"><h3>'+MES[m]+' <span class="hx">'+info+(pm?'<button type="button" class="tog" data-m="'+m+'" aria-expanded="'+!closed+'">'+(closed?'Mostrar':'Ocultar')+'</button>':'')+'</span></h3><div class="cal">'+cells+'</div><div class="body"><ul class="list">'+(items||'<li class="empty">'+none+'</li>')+'</ul>'+notes+'</div></section>';
+  const pm=foldable(m),closed=pm&&!OPEN.has(m);
+  const info='<small>'+(count?count+(count>1?' partidos':' partido'):'Sin partidos')+'</small>';
+  html+='<section class="month'+(closed?' closed':'')+'" id="m'+(m+1)+'"><h3'+(pm?' data-m="'+m+'"':'')+'>'+MES[m]+' <span class="hx">'+info+(pm?'<button type="button" class="tog" data-m="'+m+'" aria-expanded="'+!closed+'">'+(closed?'Mostrar':'Ocultar')+'</button>':'')+'</span></h3><div class="cal">'+cells+'</div><div class="body"><ul class="list">'+(items||'<li class="empty">'+none+'</li>')+'</ul>'+notes+'</div></section>';
  }
  document.getElementById('cal').innerHTML=html;
  fit();
@@ -296,7 +299,7 @@ function goTo(id){
 document.addEventListener('click',ev=>{
  const t=ev.target.closest('[data-go]');
  if(t){ev.preventDefault();goTo(t.dataset.go);return}
- const g=ev.target.closest('.tog');
+ const g=ev.target.closest('.tog,h3[data-m]');
  if(g){const m=+g.dataset.m;OPEN.has(m)?OPEN.delete(m):OPEN.add(m);render()}
 });
 document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('.d[data-go]')){ev.preventDefault();goTo(ev.target.dataset.go)}});
