@@ -20,6 +20,10 @@ Campos de cada partido en `partidos`:
 
 Al actualizar, cambiá también `actualizado` (fecha de los datos).
 
+## Caché y modo sin conexión
+
+`sw.js` es un service worker: con conexión trae siempre la última versión de la página y de los datos (sin esperar el caché de GitHub Pages) y sin conexión muestra la última versión guardada. No hace falta tocarlo al actualizar el fixture.
+
 ## En el iPhone
 
 Abrí el sitio en Safari, tocá Compartir y elegí "Agregar a pantalla de inicio". Se abre a pantalla completa con el escudo como ícono.
