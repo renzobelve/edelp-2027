@@ -15,6 +15,8 @@ const EST={pendiente:'Pendiente',confirmado:'Confirmado',terminado:'Terminado'};
 const STC={pendiente:'pend',confirmado:'conf',terminado:'term'};
 // Con resultado cargado el partido figura como terminado aunque el dato diga otra cosa.
 const stOf=e=>e.resultado||e.estado==='terminado'?'terminado':e.estado==='confirmado'?'confirmado':'pendiente';
+// "Todavía sin fecha": una entrada se oculta sola cuando su competición ya tiene algún partido confirmado o jugado; sin entradas, la sección desaparece.
+const sinFecha=D=>(D.sin_fecha||[]).filter(e=>!(D.partidos||[]).some(p=>p.comp===e.comp&&stOf(p)!=='pendiente'));
 const TT={oficial:'ofi',borrador:'bor',pendiente:'pend',condicional:'cond',sin_fecha:'none'};
 const PIN={local:'var(--loc)',visitante:'var(--vis)',neutral:'var(--neu)'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -85,7 +87,7 @@ const shell=(C,D)=>'<div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0
  +'<button type="button" id="f-neutral" data-f="N" aria-pressed="false"><i class="cd" style="background:var(--neu)"></i>Neutral</button>'
  +'</div></div></nav>'
  +'<main class="band"><div class="wrap"><p class="summary" id="sum"></p><div class="grid" id="cal"></div></div></main>'
- +((D.sin_fecha||[]).length?'<section class="band" style="background:var(--card)"><div class="wrap nod"><h2>Todavía sin fecha</h2><ul class="list" id="nod"></ul></div></section>':'')
+ +(sinFecha(D).length?'<section class="band" style="background:var(--card)"><div class="wrap nod"><h2>Todavía sin fecha</h2><ul class="list" id="nod"></ul></div></section>':'')
  +'<footer class="band"><div class="wrap" id="upd"></div></footer>';
 
 // ---------- Partidos ----------
@@ -200,7 +202,7 @@ function start(C,D,offline){
  EV.forEach((e,i)=>e.id='p'+(i+1));
  NOTES={};(D.notas||[]).forEach(x=>(NOTES[x.mes-1]=NOTES[x.mes-1]||[]).push(x));
  $('lanes').innerHTML=(D.temporada||[]).map(l=>'<div class="lane"><div><i class="sq" style="background:'+col(l.comp)+'"></i> '+esc(CN[l.comp]||l.comp)+'</div><div class="track">'+l.tramos.map(t=>{const k=TT[t.tipo]||'pend',L=doy(t.desde)/365*100,W=Math.max((doy(t.hasta)-doy(t.desde)+1)/365*100,1.6);return '<div class="seg '+k+'" style="left:'+L+'%;width:'+W+'%;background:'+col(l.comp)+';color:'+(k==='pend'?col(l.comp):'')+'" title="'+esc(t.etiqueta)+'">'+(W>6?esc(t.etiqueta):'')+'</div>'+(PIN[t.cond]?'<span class="pin" style="left:'+(L+W/2)+'%;background:'+PIN[t.cond]+'"></span>':'')}).join('')+'</div></div>').join('');
- if($('nod'))$('nod').innerHTML=(D.sin_fecha||[]).map(e=>row(Object.assign({},e,{k:KC[e.condicion]||'?'}),e.fecha_texto||'Sin fecha',e.instancia||'',true)).join('');
+ if($('nod'))$('nod').innerHTML=sinFecha(D).map(e=>row(Object.assign({},e,{k:KC[e.condicion]||'?'}),e.fecha_texto||'Sin fecha',e.instancia||'',true)).join('');
  $('upd').textContent='Datos al '+(D.actualizado?fmt(D.actualizado):'—')+'.'+(offline?' Sin conexión: se muestran los últimos datos guardados.':'');
  render();
  nextCard();
