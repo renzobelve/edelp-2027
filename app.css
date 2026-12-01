@@ -72,8 +72,6 @@ h3{font-size:26px}
 #f-neutral[aria-pressed=true]{background:var(--neu);border-color:var(--neu);color:var(--on-neu)}
 .chips button[aria-pressed=true] .cd{background:currentColor!important}
 .chips button:focus-visible{outline:3px solid var(--loc);outline-offset:2px}
-.summary{font-size:15px;margin:0 0 16px;color:var(--mute)}
-.summary b{color:var(--ink)}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .month{border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:8px 32px;align-items:start}
 .month h3{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}

@@ -86,7 +86,7 @@ const shell=(C,D)=>'<div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0
  +'<button type="button" id="f-visit" data-f="V" aria-pressed="false"><i class="cd" style="background:var(--vis)"></i>Visitante</button>'
  +'<button type="button" id="f-neutral" data-f="N" aria-pressed="false"><i class="cd" style="background:var(--neu)"></i>Neutral</button>'
  +'</div></div></nav>'
- +'<main class="band"><div class="wrap"><p class="summary" id="sum"></p><div class="grid" id="cal"></div></div></main>'
+ +'<main class="band"><div class="wrap"><div class="grid" id="cal"></div></div></main>'
  +(sinFecha(D).length?'<section class="band" style="background:var(--card)"><div class="wrap nod"><h2>Todavía sin fecha</h2><ul class="list" id="nod"></ul></div></section>':'')
  +'<footer class="band"><div class="wrap" id="upd"></div></footer>';
 
@@ -113,11 +113,6 @@ addEventListener('resize',fit);
 function render(){
  const map={};
  EV.filter(show).forEach(e=>{const a=P(e.fecha),b=P(e.hasta||e.fecha);for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){if(d.getFullYear()!==Y)continue;const k=d.getMonth()+'-'+d.getDate();(map[k]=map[k]||[]).push(e)}});
- const tot=EV.filter(e=>show(e)&&!e.alternativo).length;
- const seg=EV.filter(e=>!e.alternativo&&!e.condicional).length;
- const pend=EV.some(e=>stOf(e)==='pendiente');
- $('sum').innerHTML=F==='all'?'<b>'+seg+(seg===1?' partido con día':' partidos con día')+'</b>'+(tot>seg?' y hasta '+(tot-seg)+' más si avanza en las copas':'')+(pend?'. Lo que no está confirmado figura como pendiente.':'.')
-  :(()=>{const W=WHERE[F],c=EV.filter(e=>show(e)&&!e.alternativo&&e.condicional).length;return tot?'<b>'+tot+(tot>1?' partidos ':' partido ')+W+' con día</b>'+(c?' ('+c+' depende'+(c>1?'n':'')+' de que avance)':'')+'.':'<b>Todavía no hay partidos '+W+' definidos.</b> Se conocen con los sorteos de cada competición.'})();
  let html='';
  for(let m=0;m<12;m++){
   const first=(new Date(Y,m,1).getDay()+6)%7,n=new Date(Y,m+1,0).getDate();
