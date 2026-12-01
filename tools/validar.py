@@ -166,9 +166,9 @@ def validar_club(slug):
             err(f"{tag}: etiqueta vacía")
         # detalle: tercer renglón de la línea, con formatos fijos (ver tools/actualizar.md)
         det = x.get("detalle")
-        torneo = x.get("comp") == "liga" and x.get("etiqueta") in ("Apertura", "Clausura")
+        torneo = x.get("comp") == "liga" and x.get("etiqueta") in ("Torneo Apertura", "Torneo Clausura")
         if det is None:
-            if x.get("comp") == "liga" and x.get("etiqueta") in ("Apertura", "Clausura", "Anual") and "pos" in x:
+            if x.get("comp") == "liga" and x.get("etiqueta") in ("Torneo Apertura", "Torneo Clausura", "Tabla Anual") and "pos" in x:
                 av(f"{tag}: falta 'detalle' (ej. \"Clasificando a los Playoffs\")")
         else:
             det = str(det)
