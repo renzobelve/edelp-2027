@@ -62,8 +62,8 @@ h3{font-size:26px}
 .months{display:grid;grid-template-columns:150px repeat(12,minmax(0,1fr));font-size:13px;color:var(--mute);margin-top:2px}
 .months span{text-align:center}
 .cap{font-size:13px;color:var(--mute);margin:8px 0 0}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar .in{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px max(5vw,16px)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.bar .in{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-block:10px;max-width:1240px;margin:0 auto}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{font:600 15px Barlow,sans-serif;min-height:42px;padding:0 16px;border-radius:21px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
