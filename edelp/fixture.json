@@ -1,5 +1,5 @@
 {
- "_ayuda": "Editá solo este archivo para actualizar el fixture. anio: año de la temporada (arma el calendario). condicion: local | visitante | neutral | a_definir. estado: pendiente | confirmado | terminado (terminado = ya se jugó; se pone al cargar el resultado). hora: \"HH:MM\" (hora argentina), solo si está confirmada; si no, no se pone. estadio: \"Nombre corto, Ciudad\" (ej. \"Estadio UNO, La Plata\"; tiene que entrar en una línea en el celular). nota: referencia interna, no se muestra en la página. alternativo: true si el partido reemplaza a otro (no suma al conteo). condicional: true si depende de que avance. resultado (solo en partidos terminados): {\"goles_favor\": goles de Estudiantes, \"goles_contra\": goles del rival, \"penales\": \"4-3\" opcional (Estudiantes primero), \"tipo\": victoria | derrota | empate opcional; si falta se calcula por los goles}. sin_fecha: competiciones que todavía no tienen fecha definida (\"Todavía sin fecha\"); cada entrada se oculta sola cuando su competición tiene algún partido confirmado o terminado, y la sección desaparece cuando no queda ninguna. posiciones: una línea por cada tabla o instancia en la que está el club (sección \"Posiciones\"; sin entradas no aparece). Tabla: {\"comp\", \"etiqueta\" (Torneo Apertura, Torneo Clausura, Tabla Anual, Copa Triangular, Copa Internacional, Copa Nacional), \"pos\", \"de\" (cantidad de equipos), \"pts\", \"pj\"}. Eliminación directa: {\"comp\", \"etiqueta\" opcional, \"instancia\" (16avos, Octavos…), \"estado\": en_carrera | eliminado | campeon}. Una línea lleva pos o instancia, no las dos; sin ninguna de las dos se muestra \"Sin definir\" (la competición todavía no arrancó para el club). chance_victoria: entero de 0 a 100, chance de victoria del club según las cuotas previas; solo en partidos sin resultado; sin el campo, la card \"Próximo partido\" dice \"Sin definir\". detalle (opcional): tercer renglón de la línea. Liga, torneo: \"Clasificando a los Playoffs\" (16 primeros) o \"A X puntos de clasificar a los Playoffs\"; Liga, anual: \"Clasificando a Libertadores <año+1>\", \"Clasificando a Sudamericana <año+1>\" o \"A X puntos de clasificar a Sudamericana\"; copas: \"En fase de grupos\", \"En 32avos de final\"…, \"Eliminado en …\" o \"Campeón\". Formatos completos en tools/actualizar.md.",
+ "_ayuda": "Editá solo este archivo para actualizar el fixture. anio: año de la temporada (arma el calendario). condicion: local | visitante | neutral | a_definir. estado: pendiente | confirmado | terminado (terminado = ya se jugó; se pone al cargar el resultado). hora: \"HH:MM\" (hora argentina), solo si está confirmada; si no, no se pone. estadio: \"Nombre corto, Ciudad\" (ej. \"Estadio UNO, La Plata\"; tiene que entrar en una línea en el celular). nota: referencia interna, no se muestra en la página. alternativo: true si el partido reemplaza a otro (no suma al conteo). condicional: true si depende de que avance. resultado (solo en partidos terminados): {\"goles_favor\": goles de Estudiantes, \"goles_contra\": goles del rival, \"penales\": \"4-3\" opcional (Estudiantes primero), \"tipo\": victoria | derrota | empate opcional; si falta se calcula por los goles}. sin_fecha: competiciones que todavía no tienen fecha definida (\"Todavía sin fecha\"); cada entrada se oculta sola cuando su competición tiene algún partido confirmado o terminado, y la sección desaparece cuando no queda ninguna. posiciones: una línea por cada tabla o instancia en la que está el club (sección \"Posiciones\"; sin entradas no aparece). Tabla: {\"comp\", \"etiqueta\" (Torneo Apertura, Torneo Clausura, Tabla Anual, Copa Triangular, Copa Internacional, Copa Nacional), \"pos\", \"de\" (cantidad de equipos), \"pts\", \"pj\"}. Eliminación directa: {\"comp\", \"etiqueta\" opcional, \"instancia\" (16avos, Octavos…), \"estado\": en_carrera | eliminado | campeon}. Una línea lleva pos o instancia, no las dos; sin ninguna de las dos se muestra \"Sin definir\" (la competición todavía no arrancó para el club). chance_victoria: entero de 0 a 100, chance de victoria del club según las cuotas previas; solo en partidos sin resultado; sin el campo, la card \"Próximo partido\" dice \"Sin definir\". detalle (opcional): tercer renglón de la línea. Liga, torneo: \"Clasificando a los Playoffs\" (16 primeros) o \"A X puntos de clasificar a los Playoffs\"; Liga, anual: \"Clasificando a Libertadores <año+1>\", \"Clasificando a Sudamericana <año+1>\" o \"A X puntos de clasificar a Sudamericana\"; copas: \"En fase de grupos\", \"En 32avos de final\"…, \"Eliminado en …\" o \"Campeón\". Formatos completos en tools/actualizar.md. ronda: a qué fecha o instancia pertenece el partido (\"Fecha 3\", \"Octavos de final\"); se ve en la card debajo de la competición.",
  "anio": 2027,
  "actualizado": "2026-12-01",
  "competiciones": [
@@ -29,6 +29,7 @@
    "nota": "Partido 1 del triangular. Fecha y sede del borrador AFA. El segundo partido (13 o 16/1) depende de este resultado.",
    "fecha": "2027-01-10",
    "comp": "rec",
+   "ronda": "Fecha 1",
    "rival": "Rosario Central",
    "estadio": "Estadio Único, La Plata",
    "condicion": "neutral"
@@ -41,6 +42,7 @@
    "nota": "Fecha 1 del Apertura (viernes a domingo). Días del borrador AFA.",
    "fecha": "2027-01-22",
    "comp": "liga",
+   "ronda": "Fecha 1",
    "rival": "A sortear",
    "estadio": "A definir",
    "condicion": "a_definir"
@@ -53,6 +55,7 @@
    "nota": "Fecha 2 del Apertura (martes a jueves). Días del borrador AFA.",
    "fecha": "2027-01-26",
    "comp": "liga",
+   "ronda": "Fecha 2",
    "rival": "A sortear",
    "estadio": "A definir",
    "condicion": "a_definir"
@@ -65,6 +68,7 @@
    "nota": "Fecha 3 del Apertura (viernes a domingo). Días del borrador AFA.",
    "fecha": "2027-01-29",
    "comp": "liga",
+   "ronda": "Fecha 3",
    "rival": "A sortear",
    "estadio": "A definir",
    "condicion": "a_definir"
@@ -77,6 +81,7 @@
    "nota": "Grupos, fecha 1. Semana oficial CONMEBOL.",
    "fecha": "2027-04-06",
    "comp": "sud",
+   "ronda": "Fecha 1",
    "rival": "A sortear (17/3)",
    "estadio": "A definir",
    "condicion": "a_definir"
@@ -89,6 +94,7 @@
    "nota": "Grupos, fecha 2. Semana oficial CONMEBOL.",
    "fecha": "2027-04-13",
    "comp": "sud",
+   "ronda": "Fecha 2",
    "rival": "A sortear (17/3)",
    "estadio": "A definir",
    "condicion": "a_definir"
@@ -101,6 +107,7 @@
    "nota": "Grupos, fecha 3. Semana oficial CONMEBOL.",
    "fecha": "2027-04-27",
    "comp": "sud",
+   "ronda": "Fecha 3",
    "rival": "A sortear (17/3)",
    "estadio": "A definir",
    "condicion": "a_definir"
@@ -113,6 +120,7 @@
    "nota": "Grupos, fecha 4. Semana oficial CONMEBOL.",
    "fecha": "2027-05-04",
    "comp": "sud",
+   "ronda": "Fecha 4",
    "rival": "A sortear (17/3)",
    "estadio": "A definir",
    "condicion": "a_definir"
@@ -125,6 +133,7 @@
    "nota": "Grupos, fecha 5. Semana oficial CONMEBOL.",
    "fecha": "2027-05-18",
    "comp": "sud",
+   "ronda": "Fecha 5",
    "rival": "A sortear (17/3)",
    "estadio": "A definir",
    "condicion": "a_definir"
@@ -137,6 +146,7 @@
    "nota": "Grupos, fecha 6. Semana oficial CONMEBOL. Tres de los seis partidos de grupo son de local.",
    "fecha": "2027-05-25",
    "comp": "sud",
+   "ronda": "Fecha 6",
    "rival": "A sortear (17/3)",
    "estadio": "A definir",
    "condicion": "a_definir"

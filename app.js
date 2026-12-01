@@ -100,7 +100,7 @@ const res=r=>{
  return '<div class="full"><dt>Resultado</dt><dd><span class="rp '+t+'">'+t.toUpperCase()+'</span><span class="sc">'+gf+'-'+gc+'</span>'+pen+'</dd></div>';
 };
 const row=(e,dt,ds,rg)=>'<li'+(e.id?' id="'+e.id+'"':'')+'><div class="dt'+(rg?' rg':'')+'">'+esc(dt)+'<small>'+esc(ds)+'</small>'+(/^\d{1,2}:\d{2}$/.test(e.hora||'')?'<span class="hr">'+esc(e.hora)+' h</span>':'')+'</div><div><span class="lab">Rival</span><span class="riv">'+esc(e.rival)+'</span><dl class="fields">'
- +'<div class="w"><dt>Competición</dt><dd><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+'</dd></div>'
+ +'<div class="w"><dt>Competición</dt><dd><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+(e.ronda?'<span class="ronda">'+esc(e.ronda)+'</span>':'')+'</dd></div>'
  +'<div class="w"><dt>Estadio</dt><dd class="est">'+esc(e.estadio)+'</dd></div>'
  +'<div><dt>Condición</dt><dd><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span></dd></div>'
  +'<div><dt>Estado</dt><dd><span class="pill '+STC[stOf(e)]+'">'+EST[stOf(e)]+'</span></dd></div>'+res(e.resultado)

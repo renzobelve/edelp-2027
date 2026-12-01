@@ -61,6 +61,7 @@ Colores de condición: **Local** usa el color primario del club (o el secundario
 | `condicion` | `local`, `visitante`, `neutral`, `a_definir` |
 | `estado` | `pendiente` (falta confirmar), `confirmado` (día, rival y estadio oficiales), `terminado` (ya se jugó; va junto con `resultado`) |
 | `alternativo` | `true` si reemplaza a otro partido (no suma al conteo) |
+| `ronda` | a qué fecha o instancia pertenece: `Fecha 3` (Liga y fases de grupos), `Octavos de final`, `Cuartos de final`, `Semifinal`, `Final`, `32avos de final`, `Playoff de octavos`… Se ve en la card, debajo de la competición |
 | `condicional` | no se usa: las fases que el club todavía no aseguró no se cargan (se cargan cuando clasifica). El validador lo rechaza |
 | `chance_victoria` | entero de 0 a 100: chance de victoria del club según las cuotas previas al partido. Solo en partidos sin resultado. Se ve en "Próximo partido"; sin el campo, ahí dice "Sin definir" |
 | `resultado` | solo en partidos terminados: `{"goles_favor": 2, "goles_contra": 1}`; opcional `"penales": "4-3"` (el club primero) y `"tipo"` (`victoria`, `derrota`, `empate`) si no se quiere calcular por los goles |

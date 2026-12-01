@@ -47,6 +47,7 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
   - `terminado`: siempre con `resultado`.
 - `hora`: solo si está confirmada, en hora argentina, `HH:MM`.
 - `resultado`: `{"goles_favor": N, "goles_contra": N}` con los goles del club primero. Si hubo penales, `"penales": "4-3"` (el club primero) y `"tipo"` según quién pasó. Los goles son los de los 90/120 minutos.
+- `ronda` (pedido de Renzo): a qué fecha o instancia pertenece el partido. Liga y fases de grupos o triangular: "Fecha N", con el número que publica la organización o Promiedos. Eliminación directa: "32avos de final", "16avos de final", "Playoff de octavos", "Octavos de final", "Cuartos de final", "Semifinal" o "Final". Todo partido nuevo la lleva.
 - `condicion`: `local`, `visitante`, `neutral` o `a_definir`. El Estadio Único de La Plata cuenta siempre como `neutral`, también para Estudiantes y Gimnasia. Copa Argentina: `neutral`.
 - `estadio`: "Nombre corto, Ciudad" (tiene que entrar en una línea en el celular).
   - Ejemplos: "Estadio UNO, La Plata" (cancha de Estudiantes), "El Bosque, La Plata" (cancha de Gimnasia), "La Bombonera, Buenos Aires", "Estadio Único, La Plata".

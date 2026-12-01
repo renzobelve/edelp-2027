@@ -31,6 +31,7 @@ h3{font-size:26px}
 .nx-bar{grid-column:1/-1;display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .nx-bar i{display:block;height:100%;background:var(--loc);border-radius:4px}
 .nx-w.nd b{font-size:22px;color:var(--mute)}
+.ronda{display:block;font-size:14px;color:var(--mute);padding-left:17px;margin-top:2px}
 .pos{margin-top:12px;padding:14px 18px 6px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
 .pos ul{list-style:none;margin:2px 0 0;padding:0}
 .pos li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}

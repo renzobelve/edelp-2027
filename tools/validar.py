@@ -21,6 +21,7 @@ CONDICIONES = {"local", "visitante", "neutral", "a_definir"}
 ESTADOS = {"pendiente", "confirmado", "terminado"}
 TIPOS_RES = {"victoria", "derrota", "empate"}
 ESTADOS_POS = {"en_carrera", "eliminado", "campeon"}
+RONDAS = {"64avos de final", "32avos de final", "16avos de final", "Playoff de octavos", "Octavos de final", "Cuartos de final", "Semifinal", "Final"}
 CORTE_PLAYOFFS = 16  # Liga Profesional 2027: los 16 primeros de la tabla de cada torneo van a playoffs
 TIPOS_TRAMO = {"oficial", "borrador", "pendiente", "condicional", "sin_fecha"}
 SIN_DEFINIR = re.compile(r"a sortear|a definir|por definir", re.I)
@@ -86,6 +87,12 @@ def validar_club(slug):
             err(f"{tag}: estado tiene que ser {sorted(ESTADOS)}")
         if "hora" in p and not HORA.match(str(p["hora"])):
             err(f"{tag}: hora tiene que ser HH:MM")
+        ronda = p.get("ronda")
+        if not sin_fecha:
+            if ronda is None:
+                av(f"{tag}: falta 'ronda' (ej. \"Fecha 3\" u \"Octavos de final\")")
+            elif not (re.match(r"^Fecha \d+$", str(ronda)) or ronda in RONDAS):
+                av(f"{tag}: ronda '{ronda}' no sigue ningún formato conocido")
         if p.get("condicional"):
             err(f"{tag}: no se cargan fases que el club todavía no aseguró ('condicional'); se cargan cuando clasifica")
         if "chance_victoria" in p:
