@@ -14,7 +14,7 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
    - Partidos de los próximos 14 días (programación: día, hora, estadio).
    - Los disparadores de abajo cuya fecha ya llegó o está por llegar.
    - Sorteos pendientes de las competiciones que juega (entradas de `sin_fecha`, rivales "A sortear").
-4. Buscá novedades en la web (búsquedas cortas, en castellano, con el año). Tope orientativo: 25 búsquedas por corrida. Si no encontrás nada nuevo, terminá sin commit.
+4. Buscá novedades. Para competiciones argentinas y sudamericanas, mirá primero Promiedos (ver **Fuentes**). Después buscá en la web (búsquedas cortas, en castellano, con el año). Tope orientativo: 25 búsquedas por corrida. Si no encontrás nada nuevo, terminá sin commit.
 5. Editá los `fixture.json` según las reglas de abajo y poné `actualizado` con la fecha de hoy en cada club que cambió.
 6. `python3 tools/validar.py` tiene que terminar sin errores. Si no podés arreglar un error, descartá ese cambio (`git checkout -- <archivo>`) y avisalo en el resumen. Nunca publiques con errores.
 7. Commit y push:
@@ -26,7 +26,14 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
 ## Fuentes
 - Oficiales: AFA (afa.com.ar), Liga Profesional (ligaprofesional.ar), CONMEBOL (conmebol.com), Copa Argentina (copaargentina.org), sitios y redes oficiales de los clubes.
 - Medios grandes: TyC Sports, Olé, ESPN, Infobae, Clarín, La Nación, TNT Sports; de La Plata: El Día, 0221, Diario Hoy.
-- Un dato entra si lo publica una fuente oficial o dos medios grandes que coinciden. Con una sola fuente no oficial, no lo cargues: anotalo en el resumen.
+- Promiedos (promiedos.com.ar): para competiciones argentinas y sudamericanas (Liga Profesional, Primera Nacional, Copa Argentina, Libertadores, Sudamericana). Usa datos de Opta (Stats Perform). Es lo primero que se mira para resultados, programación y cuadros.
+  - Equipos: Estudiantes https://www.promiedos.com.ar/team/estudiantes-de-la-plata/igh, Gimnasia https://www.promiedos.com.ar/team/gimnasia-la-plata/iia.
+  - Competiciones: Liga Profesional https://www.promiedos.com.ar/league/liga-profesional/hc, Primera Nacional https://www.promiedos.com.ar/league/primera-nacional/ebj, Copa Argentina https://www.promiedos.com.ar/league/copa-argentina/gea, Libertadores https://www.promiedos.com.ar/league/libertadores/bac, Sudamericana https://www.promiedos.com.ar/league/conmebol-sudamericana/dij. Cada partido tiene su página (`/game/...`), enlazada desde la portada y desde la competición.
+  - La página carga los datos con JavaScript. Si tenés navegador (herramientas `mcp__remote-browser__*`), usalo. Con WebFetch suelen salir los marcadores, pero faltan fecha, hora y estadio, y queda texto "Loading...". Si no sale nada útil, seguí con las demás fuentes.
+  - Homónimos: "Estudiantes" a secas es Estudiantes de Río Cuarto, y "Gimnasia y Esgrima" a secas es otro Gimnasia (Mendoza o Jujuy). Los nuestros figuran como "Estudiantes de La Plata" y "Gimnasia y Esgrima La Plata".
+  - En la tabla "Resultados" de la página de un equipo, el marcador va local–visitante, no el club primero (el color indica victoria, empate o derrota). L/V es la localía nominal: la `condicion` sale de las reglas de abajo (por ejemplo, el Estadio Único y las finales en cancha neutral son `neutral` aunque Promiedos diga L o V).
+  - Si una competición no aparece en Promiedos (por ejemplo, la Recopa de Campeones de AFA), usá las demás fuentes.
+- Un dato entra si lo publica una fuente oficial o dos medios grandes que coinciden. Promiedos cuenta como un medio grande, no como fuente oficial: para `confirmado` sigue haciendo falta la organización. Con una sola fuente no oficial, no lo cargues: anotalo en el resumen.
 - Con dudas, no toques nada. Un dato que falta es mejor que uno falso.
 
 ## Reglas de datos
