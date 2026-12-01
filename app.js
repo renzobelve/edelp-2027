@@ -160,11 +160,14 @@ function nextCard(){
 }
 
 // ---------- Posiciones ----------
-// Una línea por tabla (posición del club) o por instancia (copas por eliminación). Sin datos, no se muestra.
+// Una línea por tabla (posición del club) o por instancia (copas por eliminación). Una línea sin posición ni
+// instancia dice "Sin definir", y cada competición sin líneas suma una así: la sección se ve antes de que arranquen los torneos.
 const EP={en_carrera:'En carrera',eliminado:'Eliminado',campeon:'Campeón'};
 function posCard(D){
  const box=$('pos'),ord=Object.keys(CN);
- const L=(D.posiciones||[]).filter(x=>CN[x.comp]).sort((a,b)=>ord.indexOf(a.comp)-ord.indexOf(b.comp));
+ const L=(D.posiciones||[]).filter(x=>CN[x.comp]);
+ for(const c of ord)if(!L.some(x=>x.comp===c))L.push({comp:c});
+ L.sort((a,b)=>ord.indexOf(a.comp)-ord.indexOf(b.comp));
  if(!L.length){box.innerHTML='';return}
  const n=v=>Number.isInteger(v)&&v>=0;
  box.innerHTML='<section class="pos" aria-label="Posiciones"><span class="lab">Posiciones</span><ul>'+L.map(x=>{
@@ -173,6 +176,8 @@ function posCard(D){
   if(n(x.pos)){
    const st=[n(x.de)?'de '+x.de:'',n(x.pts)?x.pts+(x.pts===1?' pt':' pts'):'',n(x.pj)?x.pj+' PJ':''].filter(Boolean).join(' · ');
    r='<b class="ps-p">'+x.pos+'°</b>'+(st?'<small>'+st+'</small>':'');
+  }else if(!x.instancia&&!EP[x.estado]){
+   r='<b class="ps-i out">Sin definir</b>';
   }else{
    const s=EP[x.estado]?x.estado:'en_carrera';
    r=s==='campeon'?'<b class="ps-i win">Campeón</b>':'<b class="ps-i'+(s==='eliminado'?' out':'')+'">'+esc(x.instancia)+'</b><small>'+EP[s]+'</small>';

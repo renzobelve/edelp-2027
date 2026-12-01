@@ -158,8 +158,14 @@ def validar_club(slug):
         if "etiqueta" in x and not str(x["etiqueta"]).strip():
             err(f"{tag}: etiqueta vacía")
         tabla, inst = "pos" in x, "instancia" in x or "estado" in x
-        if tabla == inst:
-            err(f"{tag}: tiene que llevar 'pos' (tabla) o 'instancia'/'estado' (eliminación directa), no las dos ni ninguna")
+        if tabla and inst:
+            err(f"{tag}: lleva 'pos' (tabla) o 'instancia'/'estado' (eliminación directa), no las dos")
+            continue
+        if not tabla and not inst:
+            # "Sin definir": la competición todavía no arrancó para el club.
+            sobran = [k for k in ("de", "pts", "pj") if k in x]
+            if sobran:
+                err(f"{tag}: tiene {sobran} sin 'pos' (una línea 'Sin definir' lleva solo comp y etiqueta)")
             continue
         if tabla:
             for k in ("pos", "de", "pts", "pj"):

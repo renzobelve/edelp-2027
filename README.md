@@ -65,7 +65,7 @@ Colores de condición: **Local** usa el color primario del club (o el secundario
 
 `sin_fecha` lista las competiciones que todavía no tienen fecha definida (sección "Todavía sin fecha"), con los mismos campos que un partido más `fecha_texto` e `instancia`. Cada entrada se oculta sola cuando su competición (`comp`) tiene algún partido `confirmado` o `terminado` en `partidos`; cuando no queda ninguna, la sección desaparece.
 
-`posiciones` arma la sección "Posiciones" (debajo de "Próximo partido"): una línea por cada tabla o instancia en la que está el club. Sin entradas, la sección no aparece. Las líneas se muestran en el orden de `competiciones`.
+`posiciones` arma la sección "Posiciones" (debajo de "Próximo partido"): una línea por cada tabla o instancia en la que está el club. La sección se ve siempre, también antes de que arranquen los torneos: una línea sin `pos` ni `instancia` dice "Sin definir", y cada competición de `competiciones` que no tenga ninguna línea suma una así. Las líneas se muestran en el orden de `competiciones`.
 
 | Campo | Valores |
 |---|---|
@@ -74,7 +74,7 @@ Colores de condición: **Local** usa el color primario del club (o el secundario
 | `pos`, `de`, `pts`, `pj` | tablas: posición del club, cantidad de equipos, puntos y partidos jugados. Se ve "12°" y "de 30 · 16 pts · 8 PJ" |
 | `instancia`, `estado` | eliminación directa: instancia en la que está (`32avos`, `Octavos`, `Final`…) y `en_carrera`, `eliminado` o `campeon` (con `campeon` no hace falta `instancia`) |
 
-Una línea lleva `pos` o `instancia`, no las dos.
+Una línea lleva `pos` o `instancia`, no las dos. Sin ninguna de las dos (solo `comp` y, si hace falta, `etiqueta`) es una línea "Sin definir": la competición todavía no arrancó para el club.
 
 Para probar el diseño con datos ficticios en la app publicada, cada partido, nota o línea de posiciones inventada lleva `"ejemplo": true`. El validador los acepta (aunque tengan resultados con fecha futura) y avisa cuántos hay; la actualización automática no toca un club que los tenga. Se borran revirtiendo el commit que los cargó.
 
