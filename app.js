@@ -153,7 +153,7 @@ function nextCard(){
  const cv=e.chance_victoria,okCv=Number.isInteger(cv)&&cv>=0&&cv<=100;
  const win=okCv?'<span class="nx-w"><span class="nx-wl">Chance de victoria</span><b>'+cv+'%</b><i class="nx-bar" aria-hidden="true"><i style="width:'+cv+'%"></i></i></span>'
   :'<span class="nx-w nd"><span class="nx-wl">Chance de victoria</span><b>Sin definir</b></span>';
- box.innerHTML='<a class="next" href="#'+e.id+'" data-go="'+e.id+'"><div><span class="lab">Próximo partido</span><span class="nx-r">'+esc(e.rival)+'</span><span class="nx-d">'+fecha.charAt(0).toUpperCase()+fecha.slice(1)+hora+'</span><span class="nx-m"><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+'</span><span class="nx-s est">'+esc(e.estadio)+'</span><span class="nx-p"><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span><span class="pill '+STC[stOf(e)]+'">'+EST[stOf(e)]+'</span>'+(e.condicional?'<span class="pill pend">Si avanza</span>':'')+'</span></div><div class="nx-c">'+cnt+'</div>'+win+'</a>';
+ box.innerHTML='<a class="next" href="#'+e.id+'" data-go="'+e.id+'"><div><span class="lab">Próximo partido</span><span class="nx-r">'+esc(e.rival)+'</span><span class="nx-d">'+fecha.charAt(0).toUpperCase()+fecha.slice(1)+hora+'</span><span class="nx-m"><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+(e.ronda?'<span class="ronda">'+esc(e.ronda)+'</span>':'')+'</span><span class="nx-s est">'+esc(e.estadio)+'</span><span class="nx-p"><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span><span class="pill '+STC[stOf(e)]+'">'+EST[stOf(e)]+'</span>'+(e.condicional?'<span class="pill pend">Si avanza</span>':'')+'</span></div><div class="nx-c">'+cnt+'</div>'+win+'</a>';
  fit();
 }
 
