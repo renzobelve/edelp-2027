@@ -53,10 +53,10 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
   - Sin dato: "A definir".
 - `rival`: nombre corto habitual ("Boca Juniors", "River Plate", "Rosario Central", "Gimnasia LP" o "Estudiantes LP" en el clásico). Sin sorteo: "A sortear".
 - Ventanas: mientras no haya día, un partido de liga va con `fecha` y `hasta` (ventana de la fecha) y estado `pendiente`. Cuando se publique la programación, se deja un solo día.
-- Copas por eliminación:
-  - Cada ronda futura va con `"condicional": true`.
-  - Si el club avanza, a la ronda siguiente se le quita `condicional` cuando se conozca el cruce.
-  - Si queda eliminado, borrá las rondas que ya no juega y actualizá la nota del mes.
+- Fases no aseguradas (pedido de Renzo): en el calendario solo van los partidos de fases que el club ya tiene aseguradas. En las copas, hoy, la fase de grupos de la Sudamericana; en la Liga, la fase regular.
+  - Las rondas siguientes (playoffs de octavos, octavos, cuartos… y los playoffs de la Liga) no se cargan. Cuando el club clasifica, se carga esa ronda con lo que se sepa (ventana o día, rival, estadio).
+  - No uses `condicional`: el validador lo rechaza.
+  - Si queda eliminado, actualizá la nota del mes y su línea de `posiciones`.
 - No se cargan partidos alternativos (que dependen de un resultado todavía no jugado). Ejemplo: el 2º partido de la Recopa se carga recién con el resultado del 1º.
 - `sin_fecha`:
   - Cuando se sortea una competición, actualizá el rival y la instancia de su entrada.

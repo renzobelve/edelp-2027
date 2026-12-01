@@ -86,6 +86,8 @@ def validar_club(slug):
             err(f"{tag}: estado tiene que ser {sorted(ESTADOS)}")
         if "hora" in p and not HORA.match(str(p["hora"])):
             err(f"{tag}: hora tiene que ser HH:MM")
+        if p.get("condicional"):
+            err(f"{tag}: no se cargan fases que el club todavía no aseguró ('condicional'); se cargan cuando clasifica")
         if "chance_victoria" in p:
             cv = p["chance_victoria"]
             if not (isinstance(cv, int) and not isinstance(cv, bool) and 0 <= cv <= 100):
