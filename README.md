@@ -70,3 +70,7 @@ Cada competición en `competiciones` puede llevar `color` (`#RRGGBB`); si no, us
 ## En el iPhone
 
 Abrir el club en Safari, tocar Compartir y elegir "Agregar a pantalla de inicio". Se abre a pantalla completa con el escudo del club como ícono. Dentro de la app, deslizar hacia abajo desde arriba de todo recarga.
+
+## Actualización automática
+
+Una tarea programada corre todos los días a la 01:13 (hora argentina), busca novedades de cada club y publica directo en `main`. Sigue `tools/actualizar.md` (reglas, fuentes y disparadores) y antes de publicar corre `python3 tools/validar.py`, que frena cualquier dato inválido.

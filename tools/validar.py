@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Valida los datos de todos los clubes de Mi Club antes de publicar.
+
+Uso: python3 tools/validar.py            (todos los clubes)
+     python3 tools/validar.py edelp gelp (solo esos)
+
+Sale con código 1 si hay errores. Las advertencias no bloquean.
+"""
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
+HORA = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+PEN = re.compile(r"^\d{1,2}-\d{1,2}$")
+MMDD = re.compile(r"^\d{2}-\d{2}$")
+CONDICIONES = {"local", "visitante", "neutral", "a_definir"}
+ESTADOS = {"pendiente", "confirmado", "terminado"}
+TIPOS_RES = {"victoria", "derrota", "empate"}
+TIPOS_TRAMO = {"oficial", "borrador", "pendiente", "condicional", "sin_fecha"}
+SIN_DEFINIR = re.compile(r"a sortear|a definir|por definir", re.I)
+
+
+def fecha(s):
+    try:
+        return date.fromisoformat(s)
+    except (TypeError, ValueError):
+        return None
+
+
+def validar_club(slug):
+    errores, avisos = [], []
+    err = lambda m: errores.append(f"{slug}: {m}")
+    av = lambda m: avisos.append(f"{slug}: {m}")
+    carpeta = RAIZ / slug
+    try:
+        club = json.loads((carpeta / "club.json").read_text(encoding="utf-8"))
+        fx = json.loads((carpeta / "fixture.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        return [f"{slug}: no se pudo leer club.json o fixture.json ({e})"], []
+
+    # club.json
+    for k in ("nombre", "app", "titulo", "descripcion"):
+        if not str(club.get(k, "")).strip():
+            err(f"club.json sin '{k}'")
+    if not HEX.match(str((club.get("colores") or {}).get("primario", ""))):
+        err("club.json: colores.primario tiene que ser #RRGGBB")
+
+    # fixture.json
+    anio = fx.get("anio")
+    if not isinstance(anio, int):
+        err("fixture.json: 'anio' tiene que ser un número")
+        anio = None
+    if not fecha(fx.get("actualizado")):
+        err("fixture.json: 'actualizado' tiene que ser AAAA-MM-DD")
+
+    comps = fx.get("competiciones") or []
+    ids = [c.get("id") for c in comps]
+    if len(ids) != len(set(ids)):
+        err("competiciones: hay ids repetidos")
+    for c in comps:
+        if not c.get("id") or not c.get("nombre"):
+            err(f"competición sin id o nombre: {c}")
+        if "color" in c and not HEX.match(str(c["color"])):
+            err(f"competición {c.get('id')}: color tiene que ser #RRGGBB")
+    ids = set(ids)
+
+    def partido(p, donde, sin_fecha=False):
+        tag = f"{donde} {p.get('comp')} {p.get('fecha') or p.get('fecha_texto') or ''} {p.get('rival', '')}".strip()
+        if p.get("comp") not in ids:
+            err(f"{tag}: competición '{p.get('comp')}' no está en 'competiciones'")
+        for k in ("rival", "estadio"):
+            if not str(p.get(k, "")).strip():
+                err(f"{tag}: falta '{k}'")
+        if len(str(p.get("estadio", ""))) > 40:
+            av(f"{tag}: estadio largo, puede achicarse mucho en el celular (formato 'Nombre corto, Ciudad')")
+        if p.get("condicion") not in CONDICIONES:
+            err(f"{tag}: condicion tiene que ser {sorted(CONDICIONES)}")
+        est = p.get("estado")
+        if est not in ESTADOS:
+            err(f"{tag}: estado tiene que ser {sorted(ESTADOS)}")
+        if "hora" in p and not HORA.match(str(p["hora"])):
+            err(f"{tag}: hora tiene que ser HH:MM")
+        if sin_fecha:
+            return
+        f1 = fecha(p.get("fecha"))
+        if not f1:
+            err(f"{tag}: fecha inválida (AAAA-MM-DD)")
+            return
+        if anio and f1.year != anio:
+            err(f"{tag}: la fecha no es del año {anio}")
+        if p.get("hasta"):
+            f2 = fecha(p["hasta"])
+            if not f2 or f2 < f1 or (anio and f2.year != anio):
+                err(f"{tag}: 'hasta' inválido (tiene que ser del mismo año y no antes que 'fecha')")
+        res = p.get("resultado")
+        if res is not None:
+            gf, gc = res.get("goles_favor"), res.get("goles_contra")
+            if not (isinstance(gf, int) and isinstance(gc, int) and gf >= 0 and gc >= 0):
+                err(f"{tag}: resultado necesita goles_favor y goles_contra enteros")
+            if "penales" in res and not PEN.match(str(res["penales"])):
+                err(f"{tag}: penales tiene que ser 'N-N'")
+            if "tipo" in res and res["tipo"] not in TIPOS_RES:
+                err(f"{tag}: resultado.tipo tiene que ser {sorted(TIPOS_RES)}")
+            if est != "terminado":
+                err(f"{tag}: tiene resultado pero estado no es 'terminado'")
+            if f1 > date.today():
+                err(f"{tag}: tiene resultado pero la fecha todavía no llegó")
+        elif est == "terminado":
+            err(f"{tag}: estado 'terminado' sin resultado")
+        if est in ("confirmado", "terminado"):
+            if p.get("hasta"):
+                err(f"{tag}: un partido {est} tiene que tener un solo día (sin 'hasta')")
+            if SIN_DEFINIR.search(str(p.get("rival", ""))) or SIN_DEFINIR.search(str(p.get("estadio", ""))):
+                err(f"{tag}: un partido {est} no puede tener rival o estadio sin definir")
+            if p.get("condicion") == "a_definir":
+                err(f"{tag}: un partido {est} no puede tener condición a_definir")
+        if est == "pendiente" and "hora" in p:
+            av(f"{tag}: tiene hora pero sigue pendiente (la hora va solo si está confirmada)")
+        if f1 < date.today() and est != "terminado" and not p.get("hasta") and not p.get("alternativo"):
+            av(f"{tag}: la fecha ya pasó y no tiene resultado")
+
+    vistos = set()
+    for p in fx.get("partidos") or []:
+        partido(p, "partido")
+        clave = (p.get("comp"), p.get("fecha"), p.get("rival"))
+        if clave in vistos and not SIN_DEFINIR.search(str(p.get("rival", ""))):
+            av(f"partido repetido: {clave}")
+        vistos.add(clave)
+    for p in fx.get("sin_fecha") or []:
+        partido(p, "sin_fecha", sin_fecha=True)
+        if not p.get("instancia"):
+            av(f"sin_fecha {p.get('comp')}: sin 'instancia'")
+    for n in fx.get("notas") or []:
+        if not (isinstance(n.get("mes"), int) and 1 <= n["mes"] <= 12):
+            err(f"nota con mes inválido: {n}")
+        if n.get("comp") and n["comp"] not in ids:
+            err(f"nota con competición desconocida: {n.get('comp')}")
+        if not str(n.get("texto", "")).strip():
+            err(f"nota sin texto (mes {n.get('mes')})")
+    for l in fx.get("temporada") or []:
+        if l.get("comp") not in ids:
+            err(f"temporada: competición desconocida '{l.get('comp')}'")
+        for t in l.get("tramos") or []:
+            if not (MMDD.match(str(t.get("desde", ""))) and MMDD.match(str(t.get("hasta", "")))):
+                err(f"temporada {l.get('comp')}: tramo con desde/hasta que no es MM-DD: {t}")
+            elif anio and (fecha(f"{anio}-{t['desde']}") is None or fecha(f"{anio}-{t['hasta']}") is None):
+                err(f"temporada {l.get('comp')}: tramo con fecha imposible: {t}")
+            elif t["hasta"] < t["desde"]:
+                err(f"temporada {l.get('comp')}: tramo con hasta antes que desde: {t}")
+            if t.get("tipo") not in TIPOS_TRAMO:
+                err(f"temporada {l.get('comp')}: tipo de tramo '{t.get('tipo')}' desconocido")
+    return errores, avisos
+
+
+def main(args):
+    slugs = args or sorted(p.parent.name for p in RAIZ.glob("*/club.json"))
+    errores, avisos = [], []
+    for s in slugs:
+        e, a = validar_club(s)
+        errores += e
+        avisos += a
+    # clubes.json tiene que listar todos los clubes
+    try:
+        listados = {c["slug"] for c in json.loads((RAIZ / "clubes.json").read_text(encoding="utf-8"))}
+        faltan = {p.parent.name for p in RAIZ.glob("*/club.json")} - listados
+        if faltan:
+            errores.append(f"clubes.json no lista: {sorted(faltan)} (correr tools/generar_club.py)")
+    except (OSError, json.JSONDecodeError, KeyError) as e:
+        errores.append(f"clubes.json ilegible ({e})")
+    for a in avisos:
+        print("AVISO  ", a)
+    for e in errores:
+        print("ERROR  ", e)
+    print(f"{len(slugs)} club(es) revisados: {len(errores)} error(es), {len(avisos)} aviso(s).")
+    return 1 if errores else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
