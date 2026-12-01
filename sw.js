@@ -1,7 +1,7 @@
-// Service worker de EdeLP 2027.
+// Service worker de Mi Club (cubre la portada y todas las carpetas de clubes).
 // Con conexión: siempre trae la última versión de la red, sin pasar por el caché del navegador.
 // Sin conexión: muestra la última versión guardada.
-const CACHE = 'edelp-2027';
+const CACHE = 'mi-club';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));

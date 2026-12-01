@@ -1,18 +1,59 @@
-# EdeLP 2027
+# Mi Club
 
-Fixture de todas las competiciones del club Estudiantes de La Plata para el año 2027, publicado con GitHub Pages.
+Fixture del año de cada club, mes por mes, para instalar como app en el celular. Publicado con GitHub Pages en https://renzobelve.github.io/mi-club/.
 
-## Cómo actualizar
+Cada club tiene su propia app en su carpeta (por ejemplo `edelp/` → https://renzobelve.github.io/mi-club/edelp/). El código es uno solo y lo comparten todos: una mejora o un arreglo llega a todos los clubes a la vez.
 
-Todos los datos están en `fixture.json`. La página (`index.html`) solo los muestra, así que para actualizar el fixture alcanza con editar ese archivo y subir el cambio a `main`. GitHub Pages publica solo en uno o dos minutos.
+## Estructura
 
-Campos de cada partido en `partidos`:
+```
+index.html          portada: lista de clubes (lee clubes.json)
+clubes.json         lista de clubes (la genera tools/generar_club.py)
+app.js, app.css     la app, común a todos los clubes
+sw.js               service worker: siempre trae la última versión; sin conexión usa la última guardada
+tools/
+  generar_club.py   genera index.html, manifest e íconos de un club
+  plantilla-club.html
+edelp/              un club
+  club.json         nombre de la app, título, descripción, colores, camiseta
+  fixture.json      partidos y temporada
+  escudo-fuente.png escudo original (PNG, ideal con fondo transparente)
+  index.html, manifest.webmanifest, icons/   generados: no editar a mano
+```
+
+## Sumar un club
+
+1. Crear la carpeta del club, por ejemplo `gelp/`.
+2. Poner el escudo como `gelp/escudo-fuente.png`.
+3. Crear `gelp/club.json` (ver campos abajo) y `gelp/fixture.json` (mismo formato que el de `edelp/`).
+4. Correr `python3 tools/generar_club.py gelp` (necesita Pillow). Genera la página, el manifest, los íconos y actualiza la portada.
+5. Subir los cambios a `main`. GitHub Pages publica en uno o dos minutos.
+
+Si después se cambia el nombre de la app, la descripción o el escudo, hay que volver a correr el paso 4.
+
+## club.json
+
+| Campo | Valores |
+|---|---|
+| `nombre` | nombre completo del club |
+| `app` | nombre de la app en la pantalla de inicio (corto) |
+| `titulo` | título grande de la página |
+| `descripcion` | texto debajo del título |
+| `colores.primario`, `colores.secundario` | `#RRGGBB` |
+| `camiseta` | `bastones`, `banda-horizontal`, `banda-diagonal`, `mitades` o `liso` (la franja de arriba). También puede ser `{"patron": "...", "colores": ["#base", "#detalle"]}` |
+| `condiciones` | opcional: `{"local": "#...", "visitante": "#...", "neutral": "#..."}` para forzar colores |
+
+Colores de condición: **Local** usa el color primario del club (o el secundario si el primario es casi blanco). **Visitante** (azul oscuro) y **Neutral** (verde oscuro) cambian solos a otro color si se parecen al del club. El texto de cada etiqueta se pone blanco o negro según el fondo.
+
+## fixture.json
+
+`anio` es el año de la temporada. Todos los datos de partidos están en `partidos`:
 
 | Campo | Valores |
 |---|---|
 | `fecha` / `hasta` | `AAAA-MM-DD`; `hasta` solo si es una ventana de varios días |
 | `hora` | `HH:MM` en hora argentina; solo si está confirmada (si no, se omite) |
-| `comp` | `rec` (Recopa), `liga`, `sud` (Sudamericana), `ca` (Copa Argentina) |
+| `comp` | id de una competición de `competiciones` (por ejemplo `rec`, `liga`, `sud`, `lib`, `ca`) |
 | `rival` | texto libre |
 | `estadio` | `Nombre corto, Ciudad` (ej. `Estadio UNO, La Plata`); tiene que entrar en una línea en el celular, si no la página achica la letra |
 | `nota` | referencia interna; no se muestra en la página |
@@ -20,14 +61,10 @@ Campos de cada partido en `partidos`:
 | `estado` | `pendiente` (falta confirmar), `confirmado` (día, rival y estadio oficiales), `terminado` (ya se jugó; va junto con `resultado`) |
 | `alternativo` | `true` si reemplaza a otro partido (no suma al conteo) |
 | `condicional` | `true` si depende de que el equipo avance |
-| `resultado` | solo en partidos terminados: `{"goles_favor": 2, "goles_contra": 1}`; opcional `"penales": "4-3"` (Estudiantes primero) y `"tipo"` (`victoria`, `derrota`, `empate`) si no se quiere calcular por los goles |
+| `resultado` | solo en partidos terminados: `{"goles_favor": 2, "goles_contra": 1}`; opcional `"penales": "4-3"` (el club primero) y `"tipo"` (`victoria`, `derrota`, `empate`) si no se quiere calcular por los goles |
 
-Al actualizar, cambiá también `actualizado` (fecha de los datos).
-
-## Caché y modo sin conexión
-
-`sw.js` es un service worker: con conexión trae siempre la última versión de la página y de los datos (sin esperar el caché de GitHub Pages) y sin conexión muestra la última versión guardada. No hace falta tocarlo al actualizar el fixture.
+Cada competición en `competiciones` puede llevar `color` (`#RRGGBB`); si no, usa el color por defecto de su id. Al actualizar, cambiar también `actualizado` (fecha de los datos).
 
 ## En el iPhone
 
-Abrí el sitio en Safari, tocá Compartir y elegí "Agregar a pantalla de inicio". Se abre a pantalla completa con el escudo como ícono.
+Abrir el club en Safari, tocar Compartir y elegir "Agregar a pantalla de inicio". Se abre a pantalla completa con el escudo del club como ícono. Dentro de la app, deslizar hacia abajo desde arriba de todo recarga.
