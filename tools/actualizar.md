@@ -9,6 +9,7 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
 ## Pasos
 1. Fecha de hoy en Argentina: `TZ=America/Argentina/Buenos_Aires date +%F`. Usala en las búsquedas y en `actualizado`.
 2. `git pull`. Clubes = carpetas con `club.json` (hoy `edelp` = Estudiantes de La Plata, `gelp` = Gimnasia y Esgrima La Plata). Leé `README.md` (campos) y el `_ayuda` de cada `fixture.json` (convenciones).
+   - Si el `fixture.json` de un club tiene algún dato con `"ejemplo": true`, Renzo está probando el diseño con datos ficticios: no toques ese club en esta corrida (ni sus datos ni sus disparadores) y avisalo en el resumen. Los demás clubes se actualizan normalmente.
 3. Para cada club, armá la lista de cosas a revisar:
    - Partidos con fecha anterior a hoy sin resultado.
    - Partidos de los próximos 14 días (programación: día, hora, estadio).

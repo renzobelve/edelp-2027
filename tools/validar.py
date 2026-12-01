@@ -108,7 +108,7 @@ def validar_club(slug):
                 err(f"{tag}: resultado.tipo tiene que ser {sorted(TIPOS_RES)}")
             if est != "terminado":
                 err(f"{tag}: tiene resultado pero estado no es 'terminado'")
-            if f1 > date.today():
+            if f1 > date.today() and not p.get("ejemplo"):
                 err(f"{tag}: tiene resultado pero la fecha todavía no llegó")
         elif est == "terminado":
             err(f"{tag}: estado 'terminado' sin resultado")
@@ -123,6 +123,11 @@ def validar_club(slug):
             av(f"{tag}: tiene hora pero sigue pendiente (la hora va solo si está confirmada)")
         if f1 < date.today() and est != "terminado" and not p.get("hasta") and not p.get("alternativo"):
             av(f"{tag}: la fecha ya pasó y no tiene resultado")
+
+    # Datos de ejemplo ("ejemplo": true): sirven para probar el diseño en la app y se borran después.
+    ejemplos = sum(1 for k in ("partidos", "sin_fecha", "notas", "posiciones") for x in fx.get(k) or [] if x.get("ejemplo"))
+    if ejemplos:
+        av(f"hay {ejemplos} dato(s) de ejemplo (\"ejemplo\": true). Son de prueba: borrarlos antes de volver a cargar datos reales")
 
     vistos = set()
     for p in fx.get("partidos") or []:

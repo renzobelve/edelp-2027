@@ -76,6 +76,8 @@ Colores de condición: **Local** usa el color primario del club (o el secundario
 
 Una línea lleva `pos` o `instancia`, no las dos.
 
+Para probar el diseño con datos ficticios en la app publicada, cada partido, nota o línea de posiciones inventada lleva `"ejemplo": true`. El validador los acepta (aunque tengan resultados con fecha futura) y avisa cuántos hay; la actualización automática no toca un club que los tenga. Se borran revirtiendo el commit que los cargó.
+
 Cada competición en `competiciones` puede llevar `color` (`#RRGGBB`); si no, usa el color por defecto de su id. Al actualizar, cambiar también `actualizado` (fecha de los datos).
 
 ## En el iPhone
