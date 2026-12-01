@@ -75,6 +75,7 @@ const shell=(C,D)=>'<div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0
  +'<header class="band"><div class="wrap">'
  +'<div class="head"><h1>'+esc(C.titulo||C.app||C.nombre)+'</h1><img class="crest" src="icons/escudo.png" alt="Escudo de '+esc(C.nombre)+'"></div>'
  +'<div id="next"></div>'
+ +'<div id="pos"></div>'
  +'<div class="top"><div><p class="lede">'+esc(C.descripcion)+'</p></div><div class="comps" id="comps" aria-label="Competiciones '+Y+'"></div></div>'
  +'<div class="season" role="img" aria-label="Mapa de la temporada '+Y+' por competición"><div id="lanes"></div>'
  +'<div class="months"><span class="sp"></span>'+MES.map(m=>'<span>'+m[0]+'</span>').join('')+'</div>'
@@ -158,6 +159,27 @@ function nextCard(){
  fit();
 }
 
+// ---------- Posiciones ----------
+// Una línea por tabla (posición del club) o por instancia (copas por eliminación). Sin datos, no se muestra.
+const EP={en_carrera:'En carrera',eliminado:'Eliminado',campeon:'Campeón'};
+function posCard(D){
+ const box=$('pos'),ord=Object.keys(CN);
+ const L=(D.posiciones||[]).filter(x=>CN[x.comp]).sort((a,b)=>ord.indexOf(a.comp)-ord.indexOf(b.comp));
+ if(!L.length){box.innerHTML='';return}
+ const n=v=>Number.isInteger(v)&&v>=0;
+ box.innerHTML='<section class="pos" aria-label="Posiciones"><span class="lab">Posiciones</span><ul>'+L.map(x=>{
+  const name='<span class="ps-n"><i class="sq" style="background:'+col(x.comp)+'"></i> '+esc(CN[x.comp])+'</span>'+(x.etiqueta?'<span class="ps-e">'+esc(x.etiqueta)+'</span>':'');
+  let r;
+  if(n(x.pos)){
+   const st=[n(x.de)?'de '+x.de:'',n(x.pts)?x.pts+(x.pts===1?' pt':' pts'):'',n(x.pj)?x.pj+' PJ':''].filter(Boolean).join(' · ');
+   r='<b class="ps-p">'+x.pos+'°</b>'+(st?'<small>'+st+'</small>':'');
+  }else{
+   const s=EP[x.estado]?x.estado:'en_carrera';
+   r=s==='campeon'?'<b class="ps-i win">Campeón</b>':'<b class="ps-i'+(s==='eliminado'?' out':'')+'">'+esc(x.instancia)+'</b><small>'+EP[s]+'</small>';
+  }
+  return '<li><div>'+name+'</div><div class="ps-r">'+r+'</div></li>'}).join('')+'</ul></section>';
+}
+
 function goTo(id){
  const e=EV.find(x=>x.id===id);if(!e)return;
  if(!show(e)){F='all';for(const x of document.querySelectorAll('#chips button'))x.setAttribute('aria-pressed',x.dataset.f==='all')}
@@ -206,6 +228,7 @@ function start(C,D,offline){
  $('upd').textContent='Datos al '+(D.actualizado?fmt(D.actualizado):'—')+'.'+(offline?' Sin conexión: se muestran los últimos datos guardados.':'');
  render();
  nextCard();
+ posCard(D);
  pullToRefresh();
 }
 

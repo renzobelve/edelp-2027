@@ -14,6 +14,7 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
    - Partidos de los próximos 14 días (programación: día, hora, estadio).
    - Los disparadores de abajo cuya fecha ya llegó o está por llegar.
    - Sorteos pendientes de las competiciones que juega (entradas de `sin_fecha`, rivales "A sortear").
+   - `posiciones` de las competiciones en curso (ver la regla de abajo). Cambian aunque el club no haya jugado: revisalas en cada corrida en la que se jugaron partidos de esa competición.
 4. Buscá novedades. Para competiciones argentinas y sudamericanas, mirá primero Promiedos (ver **Fuentes**). Después buscá en la web (búsquedas cortas, en castellano, con el año). Tope orientativo: 25 búsquedas por corrida. Si no encontrás nada nuevo, terminá sin commit.
 5. Editá los `fixture.json` según las reglas de abajo y poné `actualizado` con la fecha de hoy en cada club que cambió.
 6. `python3 tools/validar.py` tiene que terminar sin errores. Si no podés arreglar un error, descartá ese cambio (`git checkout -- <archivo>`) y avisalo en el resumen. Nunca publiques con errores.
@@ -61,6 +62,13 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
 - `notas` (recuadros por mes): mantenelas al día. Borrá las que dejaron de ser ciertas, como las que dicen "puede cambiar" cuando ya se definió. Cada nota con su `mes` y `comp`.
 - `temporada` (mapa del año): cuando un tramo pasa de borrador a oficial, cambiá su `tipo` a `oficial`. Ajustá `desde`/`hasta` si cambian.
 - `competiciones[].resumen`: frase corta de cuándo se juega (ej. "desde el 22 de enero").
+- `posiciones` (sección "Posiciones"): una línea por tabla o instancia en la que está el club, solo de competiciones de `competiciones`. Campos en el README.
+  - Liga: dos líneas, el torneo en curso (`etiqueta` "Apertura" o "Clausura") y "Anual", las dos con `de: 30`. Aparecen después del primer partido jugado de la Liga. Cuando arranca el Clausura, la línea del Apertura pasa a ser la del Clausura.
+  - Playoffs de la Liga: si el club entra, agregá `{"comp": "liga", "etiqueta": "Playoffs del Apertura", "instancia": "Octavos", "estado": "en_carrera"}` y actualizala ronda a ronda. Si queda afuera, `eliminado` con la instancia en la que perdió; si gana la final, `campeon`. Sacala cuando arranque el Clausura.
+  - Grupos (Sudamericana, Libertadores) y triangulares (Recopa): línea de tabla con `etiqueta` "Grupo X" o "Triangular" y `de` igual a la cantidad de equipos del grupo. Al terminar esa fase, reemplazala por una línea de instancia sin `etiqueta`.
+  - Eliminación directa (Copa Argentina y rondas de las copas): línea con `instancia` y `estado`. Aparece cuando el club juega su primer partido de esa competición. Si queda eliminado, `eliminado` con la instancia en la que perdió; si sale campeón, `campeon`. Las líneas de competiciones terminadas quedan hasta fin de año.
+  - Cargá primero los resultados: `pj` tiene que cerrar con los partidos terminados del club en esa tabla (el validador avisa si hay más PJ que partidos terminados cargados).
+  - Fuente: la tabla de Promiedos (página de la competición) o la oficial de la organización alcanza sola, siempre que cierre con los resultados ya cargados. Es la única excepción a la regla de dos fuentes.
 - Liga: cuando se sortee el fixture 2027, cargá todas las fechas que tengan día o ventana publicada, con rival y condición.
   - Si se conoce el orden de rivales pero no las fechas, agregá una nota en el mes en que empieza cada torneo con la lista ("F4 Boca (L), F5 …").
   - El clásico Estudiantes–Gimnasia se juega una vez por semestre: cargalo en los dos clubes con la condición correcta para cada uno.

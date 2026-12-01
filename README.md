@@ -65,6 +65,17 @@ Colores de condición: **Local** usa el color primario del club (o el secundario
 
 `sin_fecha` lista las competiciones que todavía no tienen fecha definida (sección "Todavía sin fecha"), con los mismos campos que un partido más `fecha_texto` e `instancia`. Cada entrada se oculta sola cuando su competición (`comp`) tiene algún partido `confirmado` o `terminado` en `partidos`; cuando no queda ninguna, la sección desaparece.
 
+`posiciones` arma la sección "Posiciones" (debajo de "Próximo partido"): una línea por cada tabla o instancia en la que está el club. Sin entradas, la sección no aparece. Las líneas se muestran en el orden de `competiciones`.
+
+| Campo | Valores |
+|---|---|
+| `comp` | id de una competición de `competiciones` |
+| `etiqueta` | qué tabla o fase es: `Apertura`, `Clausura`, `Anual`, `Grupo C`, `Triangular`, `Playoffs del Apertura`… Opcional si la competición tiene una sola línea |
+| `pos`, `de`, `pts`, `pj` | tablas: posición del club, cantidad de equipos, puntos y partidos jugados. Se ve "12°" y "de 30 · 16 pts · 8 PJ" |
+| `instancia`, `estado` | eliminación directa: instancia en la que está (`32avos`, `Octavos`, `Final`…) y `en_carrera`, `eliminado` o `campeon` (con `campeon` no hace falta `instancia`) |
+
+Una línea lleva `pos` o `instancia`, no las dos.
+
 Cada competición en `competiciones` puede llevar `color` (`#RRGGBB`); si no, usa el color por defecto de su id. Al actualizar, cambiar también `actualizado` (fecha de los datos).
 
 ## En el iPhone

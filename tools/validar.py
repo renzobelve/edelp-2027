@@ -20,6 +20,7 @@ MMDD = re.compile(r"^\d{2}-\d{2}$")
 CONDICIONES = {"local", "visitante", "neutral", "a_definir"}
 ESTADOS = {"pendiente", "confirmado", "terminado"}
 TIPOS_RES = {"victoria", "derrota", "empate"}
+ESTADOS_POS = {"en_carrera", "eliminado", "campeon"}
 TIPOS_TRAMO = {"oficial", "borrador", "pendiente", "condicional", "sin_fecha"}
 SIN_DEFINIR = re.compile(r"a sortear|a definir|por definir", re.I)
 
@@ -134,6 +135,43 @@ def validar_club(slug):
         partido(p, "sin_fecha", sin_fecha=True)
         if not p.get("instancia"):
             av(f"sin_fecha {p.get('comp')}: sin 'instancia'")
+    # posiciones: una línea por tabla (pos/de/pts/pj) o por instancia (instancia/estado)
+    terminados = {}
+    for p in fx.get("partidos") or []:
+        if p.get("estado") == "terminado":
+            terminados[p.get("comp")] = terminados.get(p.get("comp"), 0) + 1
+    entero = lambda v: isinstance(v, int) and not isinstance(v, bool) and v >= 0
+    lineas = set()
+    for x in fx.get("posiciones") or []:
+        tag = f"posiciones {x.get('comp')} {x.get('etiqueta', '')}".strip()
+        if x.get("comp") not in ids:
+            err(f"{tag}: competición '{x.get('comp')}' no está en 'competiciones'")
+        clave = (x.get("comp"), x.get("etiqueta"))
+        if clave in lineas:
+            err(f"{tag}: línea repetida (misma competición y etiqueta)")
+        lineas.add(clave)
+        if "etiqueta" in x and not str(x["etiqueta"]).strip():
+            err(f"{tag}: etiqueta vacía")
+        tabla, inst = "pos" in x, "instancia" in x or "estado" in x
+        if tabla == inst:
+            err(f"{tag}: tiene que llevar 'pos' (tabla) o 'instancia'/'estado' (eliminación directa), no las dos ni ninguna")
+            continue
+        if tabla:
+            for k in ("pos", "de", "pts", "pj"):
+                if not entero(x.get(k)):
+                    err(f"{tag}: '{k}' tiene que ser un entero mayor o igual a 0")
+            if all(entero(x.get(k)) for k in ("pos", "de", "pts", "pj")):
+                if not 1 <= x["pos"] <= x["de"]:
+                    err(f"{tag}: pos tiene que estar entre 1 y {x['de']}")
+                if x["pts"] > 3 * x["pj"]:
+                    err(f"{tag}: {x['pts']} puntos en {x['pj']} partidos es imposible")
+                if x["pj"] > terminados.get(x.get("comp"), 0):
+                    av(f"{tag}: {x['pj']} PJ pero hay {terminados.get(x.get('comp'), 0)} partido(s) terminado(s) cargado(s) en esa competición")
+        else:
+            if x.get("estado") not in ESTADOS_POS:
+                err(f"{tag}: estado tiene que ser {sorted(ESTADOS_POS)}")
+            if x.get("estado") != "campeon" and not str(x.get("instancia", "")).strip():
+                err(f"{tag}: falta 'instancia'")
     for n in fx.get("notas") or []:
         if not (isinstance(n.get("mes"), int) and 1 <= n["mes"] <= 12):
             err(f"nota con mes inválido: {n}")
