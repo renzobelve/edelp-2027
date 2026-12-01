@@ -1,8 +1,9 @@
 {
- "_ayuda": "Configuración del club. Después de cambiar app, nombre, descripcion o el escudo, correr: python3 tools/generar_club.py gelp",
+ "_ayuda": "Configuración del club. titulo y subtitulo se ven arriba de todo en la página; descripcion no se muestra en la página (va en los datos de la app para la pantalla de inicio y buscadores). Después de cambiar app, nombre, descripcion o el escudo, correr: python3 tools/generar_club.py gelp",
  "nombre": "Gimnasia",
  "app": "GELP 2027",
- "titulo": "GELP 2027",
+ "titulo": "Gimnasia y Esgrima La Plata",
+ "subtitulo": "Fixture de competencias 2027",
  "descripcion": "Fixture de todas las competiciones del club Gimnasia y Esgrima La Plata para el año 2027. Se detallan fechas, rivales y condiciones.",
  "colores": {
   "primario": "#12155f",

@@ -37,8 +37,9 @@ Si después se cambia el nombre de la app, la descripción o el escudo, hay que 
 |---|---|
 | `nombre` | nombre completo del club |
 | `app` | nombre de la app en la pantalla de inicio (corto) |
-| `titulo` | título grande de la página |
-| `descripcion` | texto debajo del título |
+| `titulo` | título grande de la página (ej. `Estudiantes de La Plata`) |
+| `subtitulo` | opcional: línea debajo del título (ej. `Fixture de competencias 2027`) |
+| `descripcion` | no se muestra en la página: va en los datos de la app (pantalla de inicio, buscadores) |
 | `colores.primario`, `colores.secundario` | `#RRGGBB` |
 | `camiseta` | `bastones`, `banda-horizontal`, `banda-diagonal`, `mitades` o `liso` (la franja de arriba). También puede ser `{"patron": "...", "colores": ["#base", "#detalle"]}` |
 | `condiciones` | opcional: `{"local": "#...", "visitante": "#...", "neutral": "#..."}` para forzar colores |
