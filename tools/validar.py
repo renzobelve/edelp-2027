@@ -175,14 +175,14 @@ def validar_club(slug):
             m_pts = re.match(r"^A (\d+) (punto|puntos) de clasificar a (los Playoffs|Sudamericana)$", det)
             m_copa = re.match(r"^Clasificando a (Libertadores|Sudamericana) (\d{4})$", det)
             conocido = (det in ("Clasificando a los Playoffs", "Campeón") or m_pts or m_copa
-                        or re.match(r"^Igualado en puntos con el último clasificado a (los Playoffs|Sudamericana)$", det)
+                        or det in ("Igualado con el 16°", "Igualado con el último de Sudamericana")
                         or re.match(r"^(En|Eliminado en) \S", det))
             if not conocido:
                 av(f"{tag}: detalle '{det}' no sigue ningún formato conocido")
             if m_pts:
                 n = int(m_pts.group(1))
                 if n == 0:
-                    err(f"{tag}: con 0 puntos de distancia el detalle es 'Igualado en puntos con el último clasificado a …'")
+                    err(f"{tag}: con 0 puntos de distancia el detalle es 'Igualado con el 16°' o 'Igualado con el último de Sudamericana'")
                 elif (n == 1) != (m_pts.group(2) == "punto"):
                     err(f"{tag}: '{det}': es 'A 1 punto' y 'A N puntos'")
             if m_copa and isinstance(fx.get("anio"), int) and int(m_copa.group(2)) != fx["anio"] + 1:

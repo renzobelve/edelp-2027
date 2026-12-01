@@ -177,7 +177,7 @@ function posCard(D){
  box.innerHTML='<section class="pos" aria-label="Posiciones"><span class="lab">Posiciones</span><ul>'+L.map(x=>{
   // detalle: "Clasificando a los Playoffs", "A 3 puntos de clasificar a Sudamericana", "En fase de grupos"… (lo escribe la tarea diaria)
   const det=x.detalle?'<span class="ps-x'+(/^(Clasificando|Campeón)/.test(x.detalle)?' ok':'')+'">'+esc(x.detalle)+'</span>':'';
-  const name='<span class="ps-n"><i class="sq" style="background:'+col(x.comp)+'"></i> '+esc(CN[x.comp])+'</span>'+(x.etiqueta?'<span class="ps-e">'+esc(x.etiqueta)+'</span>':'')+det;
+  const name='<span class="ps-n"><i class="sq" style="background:'+col(x.comp)+'"></i> '+esc(CN[x.comp])+'</span>'+(x.etiqueta?'<span class="ps-e">'+esc(x.etiqueta)+'</span>':'');
   let r;
   if(n(x.pos)){
    const st=[n(x.de)?'de '+x.de:'',n(x.pts)?x.pts+(x.pts===1?' pt':' pts'):'',n(x.pj)?x.pj+' PJ':''].filter(Boolean).join(' · ');
@@ -188,7 +188,7 @@ function posCard(D){
    const s=EP[x.estado]?x.estado:'en_carrera';
    r=s==='campeon'?'<b class="ps-i win">Campeón</b>':'<b class="ps-i'+(s==='eliminado'?' out':'')+'">'+esc(x.instancia)+'</b><small>'+EP[s]+'</small>';
   }
-  return '<li><div>'+name+'</div><div class="ps-r">'+r+'</div></li>'}).join('')+'</ul></section>';
+  return '<li><div>'+name+'</div><div class="ps-r">'+r+'</div>'+det+'</li>'}).join('')+'</ul></section>';
 }
 
 function goTo(id){
