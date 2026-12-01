@@ -175,7 +175,9 @@ function posCard(D){
  if(!L.length){box.innerHTML='';return}
  const n=v=>Number.isInteger(v)&&v>=0;
  box.innerHTML='<section class="pos" aria-label="Posiciones"><span class="lab">Posiciones</span><ul>'+L.map(x=>{
-  const name='<span class="ps-n"><i class="sq" style="background:'+col(x.comp)+'"></i> '+esc(CN[x.comp])+'</span>'+(x.etiqueta?'<span class="ps-e">'+esc(x.etiqueta)+'</span>':'');
+  // detalle: "Clasificando a los Playoffs", "A 3 puntos de clasificar a Sudamericana", "En fase de grupos"… (lo escribe la tarea diaria)
+  const det=x.detalle?'<span class="ps-x'+(/^(Clasificando|Campeón)/.test(x.detalle)?' ok':'')+'">'+esc(x.detalle)+'</span>':'';
+  const name='<span class="ps-n"><i class="sq" style="background:'+col(x.comp)+'"></i> '+esc(CN[x.comp])+'</span>'+(x.etiqueta?'<span class="ps-e">'+esc(x.etiqueta)+'</span>':'')+det;
   let r;
   if(n(x.pos)){
    const st=[n(x.de)?'de '+x.de:'',n(x.pts)?x.pts+(x.pts===1?' pt':' pts'):'',n(x.pj)?x.pj+' PJ':''].filter(Boolean).join(' · ');

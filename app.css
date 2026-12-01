@@ -37,6 +37,8 @@ h3{font-size:26px}
 .pos li:first-child{border-top:0}
 .ps-n{display:block;font-weight:600;font-size:16px;line-height:1.25}
 .ps-e{display:block;font-size:14px;color:var(--mute);padding-left:17px}
+.ps-x{display:block;font-size:14px;font-weight:600;padding-left:17px;margin-top:2px}
+.ps-x.ok{color:var(--win)}
 .ps-r{text-align:right}
 .ps-p{display:block;font:700 32px/1 "Barlow Condensed",Barlow,sans-serif}
 .ps-i{display:block;font:700 22px/1.05 "Barlow Condensed",Barlow,sans-serif}

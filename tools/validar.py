@@ -21,6 +21,7 @@ CONDICIONES = {"local", "visitante", "neutral", "a_definir"}
 ESTADOS = {"pendiente", "confirmado", "terminado"}
 TIPOS_RES = {"victoria", "derrota", "empate"}
 ESTADOS_POS = {"en_carrera", "eliminado", "campeon"}
+CORTE_PLAYOFFS = 16  # Liga Profesional 2027: los 16 primeros de la tabla de cada torneo van a playoffs
 TIPOS_TRAMO = {"oficial", "borrador", "pendiente", "condicional", "sin_fecha"}
 SIN_DEFINIR = re.compile(r"a sortear|a definir|por definir", re.I)
 
@@ -163,6 +164,31 @@ def validar_club(slug):
         lineas.add(clave)
         if "etiqueta" in x and not str(x["etiqueta"]).strip():
             err(f"{tag}: etiqueta vacía")
+        # detalle: tercer renglón de la línea, con formatos fijos (ver tools/actualizar.md)
+        det = x.get("detalle")
+        torneo = x.get("comp") == "liga" and x.get("etiqueta") in ("Apertura", "Clausura")
+        if det is None:
+            if x.get("comp") == "liga" and x.get("etiqueta") in ("Apertura", "Clausura", "Anual") and "pos" in x:
+                av(f"{tag}: falta 'detalle' (ej. \"Clasificando a los Playoffs\")")
+        else:
+            det = str(det)
+            m_pts = re.match(r"^A (\d+) (punto|puntos) de clasificar a (los Playoffs|Sudamericana)$", det)
+            m_copa = re.match(r"^Clasificando a (Libertadores|Sudamericana) (\d{4})$", det)
+            conocido = (det in ("Clasificando a los Playoffs", "Campeón") or m_pts or m_copa
+                        or re.match(r"^Igualado en puntos con el último clasificado a (los Playoffs|Sudamericana)$", det)
+                        or re.match(r"^(En|Eliminado en) \S", det))
+            if not conocido:
+                av(f"{tag}: detalle '{det}' no sigue ningún formato conocido")
+            if m_pts:
+                n = int(m_pts.group(1))
+                if n == 0:
+                    err(f"{tag}: con 0 puntos de distancia el detalle es 'Igualado en puntos con el último clasificado a …'")
+                elif (n == 1) != (m_pts.group(2) == "punto"):
+                    err(f"{tag}: '{det}': es 'A 1 punto' y 'A N puntos'")
+            if m_copa and isinstance(fx.get("anio"), int) and int(m_copa.group(2)) != fx["anio"] + 1:
+                err(f"{tag}: '{det}': la copa que se clasifica es la de {fx['anio'] + 1}")
+            if torneo and entero(x.get("pos")) and (x["pos"] <= CORTE_PLAYOFFS) != (det == "Clasificando a los Playoffs"):
+                err(f"{tag}: está {x['pos']}° y el detalle dice '{det}' (a playoffs van los {CORTE_PLAYOFFS} primeros)")
         tabla, inst = "pos" in x, "instancia" in x or "estado" in x
         if tabla and inst:
             err(f"{tag}: lleva 'pos' (tabla) o 'instancia'/'estado' (eliminación directa), no las dos")
