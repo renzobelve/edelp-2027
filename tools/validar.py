@@ -85,6 +85,12 @@ def validar_club(slug):
             err(f"{tag}: estado tiene que ser {sorted(ESTADOS)}")
         if "hora" in p and not HORA.match(str(p["hora"])):
             err(f"{tag}: hora tiene que ser HH:MM")
+        if "chance_victoria" in p:
+            cv = p["chance_victoria"]
+            if not (isinstance(cv, int) and not isinstance(cv, bool) and 0 <= cv <= 100):
+                err(f"{tag}: chance_victoria tiene que ser un entero de 0 a 100")
+            if p.get("resultado") is not None or sin_fecha:
+                av(f"{tag}: tiene chance_victoria pero ya se jugó o no tiene fecha (borrala)")
         if sin_fecha:
             return
         f1 = fecha(p.get("fecha"))

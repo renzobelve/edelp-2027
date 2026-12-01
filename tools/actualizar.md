@@ -13,6 +13,7 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
 3. Para cada club, armá la lista de cosas a revisar:
    - Partidos con fecha anterior a hoy sin resultado.
    - Partidos de los próximos 14 días (programación: día, hora, estadio).
+   - `chance_victoria` de los partidos sin resultado de los próximos 7 días (ver la regla de abajo).
    - Los disparadores de abajo cuya fecha ya llegó o está por llegar.
    - Sorteos pendientes de las competiciones que juega (entradas de `sin_fecha`, rivales "A sortear").
    - `posiciones` de las competiciones en curso (ver la regla de abajo). Cambian aunque el club no haya jugado: revisalas en cada corrida en la que se jugaron partidos de esa competición.
@@ -64,6 +65,13 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
 - `notas` (recuadros por mes): mantenelas al día. Borrá las que dejaron de ser ciertas, como las que dicen "puede cambiar" cuando ya se definió. Cada nota con su `mes` y `comp`.
 - `temporada` (mapa del año): cuando un tramo pasa de borrador a oficial, cambiá su `tipo` a `oficial`. Ajustá `desde`/`hasta` si cambian.
 - `competiciones[].resumen`: frase corta de cuándo se juega (ej. "desde el 22 de enero").
+- `chance_victoria` (card "Próximo partido"): chance de victoria del club, entero de 0 a 100.
+  - Sale de las cuotas 1-X-2 de "Pronósticos previos al partido", en la página del partido en Promiedos (`/game/...`).
+  - Cálculo: `100 × (1/cuota del club) ÷ (1/cuota 1 + 1/cuota X + 1/cuota 2)`, redondeado a entero. Ejemplo: 1.6 / 3.5 / 6.3 → el equipo "1" tiene 58.
+  - "1" es el equipo de la izquierda en el encabezado del partido (el primero del marcador) y "2" el de la derecha. El título de la página a veces los invierte: guiate por el encabezado. Si no está claro de qué lado está el club, no cargues el dato.
+  - Cargalo en los partidos sin resultado de los próximos 7 días que tengan cuotas, y actualizalo en cada corrida hasta el partido. Sin cuotas, no pongas el campo: la app muestra "Sin definir".
+  - Al cargar el resultado, borrá `chance_victoria`.
+  - Alcanza con Promiedos como única fuente: es una estimación, no un dato del partido. En la app solo se muestra el porcentaje, sin cuotas ni casas de apuestas.
 - `posiciones` (sección "Posiciones"): una línea por tabla o instancia en la que está el club, solo de competiciones de `competiciones`. Campos en el README.
   - Antes de que el club juegue su primer partido de una competición, su línea va sin `pos` ni `instancia` (la app muestra "Sin definir"), solo con `comp` y `etiqueta`. Hoy están así todas: no las borres; completalas cuando corresponda.
   - Liga: dos líneas, el torneo en curso (`etiqueta` "Apertura" o "Clausura") y "Anual", las dos con `de: 30`. Se completan después del primer partido jugado de la Liga. Cuando arranca el Clausura, la línea del Apertura pasa a ser la del Clausura.
@@ -71,7 +79,7 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
   - Grupos (Sudamericana, Libertadores) y triangulares (Recopa): línea de tabla con `etiqueta` "Grupo X" o "Triangular" y `de` igual a la cantidad de equipos del grupo. Hasta el sorteo, la etiqueta es "Fase de grupos"; con el sorteo pasa a "Grupo X", todavía sin `pos` hasta el primer partido. Al terminar esa fase, reemplazala por una línea de instancia sin `etiqueta`.
   - Eliminación directa (Copa Argentina y rondas de las copas): línea con `instancia` y `estado`, que se completa cuando el club juega su primer partido de esa competición. Si queda eliminado, `eliminado` con la instancia en la que perdió; si sale campeón, `campeon`. Las líneas de competiciones terminadas quedan hasta fin de año.
   - Cargá primero los resultados: `pj` tiene que cerrar con los partidos terminados del club en esa tabla (el validador avisa si hay más PJ que partidos terminados cargados).
-  - Fuente: la tabla de Promiedos (página de la competición) o la oficial de la organización alcanza sola, siempre que cierre con los resultados ya cargados. Es la única excepción a la regla de dos fuentes.
+  - Fuente: la tabla de Promiedos (página de la competición) o la oficial de la organización alcanza sola, siempre que cierre con los resultados ya cargados. Junto con `chance_victoria`, son las únicas excepciones a la regla de dos fuentes.
 - Liga: cuando se sortee el fixture 2027, cargá todas las fechas que tengan día o ventana publicada, con rival y condición.
   - Si se conoce el orden de rivales pero no las fechas, agregá una nota en el mes en que empieza cada torneo con la lista ("F4 Boca (L), F5 …").
   - El clásico Estudiantes–Gimnasia se juega una vez por semestre: cargalo en los dos clubes con la condición correcta para cada uno.

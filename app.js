@@ -155,7 +155,11 @@ function nextCard(){
  const hora=/^\d{1,2}:\d{2}$/.test(e.hora||'')?'<span class="nx-h">'+esc(e.hora)+' h</span>':'';
  const dd=Math.round((a-TODAY)/864e5);
  const cnt=dd>1?'<small>Faltan</small><b>'+dd+'</b><span>días</span>':dd===1?'<b>Mañana</b>':dd===0?'<b>Hoy</b>':'<b>En juego</b><span>esta fecha</span>';
- box.innerHTML='<a class="next" href="#'+e.id+'" data-go="'+e.id+'"><div><span class="lab">Próximo partido</span><span class="nx-r">'+esc(e.rival)+'</span><span class="nx-d">'+fecha.charAt(0).toUpperCase()+fecha.slice(1)+hora+'</span><span class="nx-m"><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+'</span><span class="nx-s est">'+esc(e.estadio)+'</span><span class="nx-p"><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span><span class="pill '+STC[stOf(e)]+'">'+EST[stOf(e)]+'</span>'+(e.condicional?'<span class="pill pend">Si avanza</span>':'')+'</span></div><div class="nx-c">'+cnt+'</div></a>';
+ // Chance de victoria: sale de las cuotas previas al partido (la carga la tarea diaria). Sin cuotas, "Sin definir".
+ const cv=e.chance_victoria,okCv=Number.isInteger(cv)&&cv>=0&&cv<=100;
+ const win=okCv?'<span class="nx-w"><span class="nx-wl">Chance de victoria</span><b>'+cv+'%</b><i class="nx-bar" aria-hidden="true"><i style="width:'+cv+'%"></i></i></span>'
+  :'<span class="nx-w nd"><span class="nx-wl">Chance de victoria</span><b>Sin definir</b></span>';
+ box.innerHTML='<a class="next" href="#'+e.id+'" data-go="'+e.id+'"><div><span class="lab">Próximo partido</span><span class="nx-r">'+esc(e.rival)+'</span><span class="nx-d">'+fecha.charAt(0).toUpperCase()+fecha.slice(1)+hora+'</span><span class="nx-m"><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+'</span><span class="nx-s est">'+esc(e.estadio)+'</span><span class="nx-p"><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span><span class="pill '+STC[stOf(e)]+'">'+EST[stOf(e)]+'</span>'+(e.condicional?'<span class="pill pend">Si avanza</span>':'')+'</span></div><div class="nx-c">'+cnt+'</div>'+win+'</a>';
  fit();
 }
 

@@ -61,6 +61,7 @@ Colores de condición: **Local** usa el color primario del club (o el secundario
 | `estado` | `pendiente` (falta confirmar), `confirmado` (día, rival y estadio oficiales), `terminado` (ya se jugó; va junto con `resultado`) |
 | `alternativo` | `true` si reemplaza a otro partido (no suma al conteo) |
 | `condicional` | `true` si depende de que el equipo avance |
+| `chance_victoria` | entero de 0 a 100: chance de victoria del club según las cuotas previas al partido. Solo en partidos sin resultado. Se ve en "Próximo partido"; sin el campo, ahí dice "Sin definir" |
 | `resultado` | solo en partidos terminados: `{"goles_favor": 2, "goles_contra": 1}`; opcional `"penales": "4-3"` (el club primero) y `"tipo"` (`victoria`, `derrota`, `empate`) si no se quiere calcular por los goles |
 
 `sin_fecha` lista las competiciones que todavía no tienen fecha definida (sección "Todavía sin fecha"), con los mismos campos que un partido más `fecha_texto` e `instancia`. Cada entrada se oculta sola cuando su competición (`comp`) tiene algún partido `confirmado` o `terminado` en `partidos`; cuando no queda ninguna, la sección desaparece.
