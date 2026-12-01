@@ -5,18 +5,15 @@
  "competiciones": [
   {
    "id": "liga",
-   "nombre": "Liga Profesional",
-   "resumen": "desde el 22 de enero"
+   "nombre": "Liga Profesional"
   },
   {
    "id": "sud",
-   "nombre": "Copa Sudamericana",
-   "resumen": "grupos desde el 6 de abril"
+   "nombre": "Copa Sudamericana"
   },
   {
    "id": "ca",
-   "nombre": "Copa Argentina",
-   "resumen": "sin fecha"
+   "nombre": "Copa Argentina"
   }
  ],
  "partidos": [

@@ -56,7 +56,7 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
 - Copas por eliminación:
   - Cada ronda futura va con `"condicional": true`.
   - Si el club avanza, a la ronda siguiente se le quita `condicional` cuando se conozca el cruce.
-  - Si queda eliminado, borrá las rondas que ya no juega y actualizá la nota del mes y el `resumen` de la competición.
+  - Si queda eliminado, borrá las rondas que ya no juega y actualizá la nota del mes.
 - No se cargan partidos alternativos (que dependen de un resultado todavía no jugado). Ejemplo: el 2º partido de la Recopa se carga recién con el resultado del 1º.
 - `sin_fecha`:
   - Cuando se sortea una competición, actualizá el rival y la instancia de su entrada.
@@ -64,7 +64,6 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
   - Si no queda ninguna, dejá `"sin_fecha": []`.
 - `notas` (recuadros por mes): mantenelas al día. Borrá las que dejaron de ser ciertas, como las que dicen "puede cambiar" cuando ya se definió. Cada nota con su `mes` y `comp`.
 - `temporada` (mapa del año): cuando un tramo pasa de borrador a oficial, cambiá su `tipo` a `oficial`. Ajustá `desde`/`hasta` si cambian.
-- `competiciones[].resumen`: frase corta de cuándo se juega (ej. "desde el 22 de enero").
 - `chance_victoria` (card "Próximo partido"): chance de victoria del club, entero de 0 a 100.
   - Sale de las cuotas 1-X-2 de "Pronósticos previos al partido", en la página del partido en Promiedos (`/game/...`).
   - Cálculo: `100 × (1/cuota del club) ÷ (1/cuota 1 + 1/cuota X + 1/cuota 2)`, redondeado a entero. Ejemplo: 1.6 / 3.5 / 6.3 → el equipo "1" tiene 58.

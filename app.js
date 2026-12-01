@@ -76,7 +76,6 @@ const shell=(C,D)=>'<div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0
  +'<div class="head"><div><h1>'+esc(C.titulo||C.app||C.nombre)+'</h1>'+(C.subtitulo?'<p class="sub">'+esc(C.subtitulo)+'</p>':'')+'</div><img class="crest" src="icons/escudo.png" alt="Escudo de '+esc(C.nombre)+'"></div>'
  +'<div id="next"></div>'
  +'<div id="pos"></div>'
- +'<div class="top"><div class="comps" id="comps" aria-label="Competiciones '+Y+'"></div></div>'
  +'<div class="season" role="img" aria-label="Mapa de la temporada '+Y+' por competición"><div id="lanes"></div>'
  +'<div class="months"><span class="sp"></span>'+MES.map(m=>'<span>'+m[0]+'</span>').join('')+'</div>'
  +'<p class="cap">Lleno: semanas oficiales. Semitransparente: fechas tentativas. Punteado: sin días fijados. Rayado: depende de que avance. El punto marca partidos con sede definida, en el color de su condición.</p></div>'
@@ -228,7 +227,6 @@ function start(C,D,offline){
  for(const c of D.competiciones||[])if(okHex(c.color))document.documentElement.style.setProperty('--c-'+String(c.id).replace(/[^a-z0-9_-]/gi,''),c.color);
  $('app').innerHTML=shell(C,D);
  CN={};(D.competiciones||[]).forEach(c=>CN[c.id]=c.nombre);
- $('comps').innerHTML=(D.competiciones||[]).map(c=>'<div class="comp"><i class="sq" style="background:'+col(c.id)+'"></i><b>'+esc(c.nombre)+'</b><span>'+esc(c.resumen)+'</span></div>').join('');
  EV=(D.partidos||[]).map(e=>Object.assign({},e,{k:KC[e.condicion]||'?'})).sort((a,b)=>a.fecha<b.fecha?-1:1);
  EV.forEach((e,i)=>e.id='p'+(i+1));
  NOTES={};(D.notas||[]).forEach(x=>(NOTES[x.mes-1]=NOTES[x.mes-1]||[]).push(x));
