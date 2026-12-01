@@ -92,7 +92,7 @@ h3{font-size:26px}
 .list>li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .list>li:first-child{border-top:0;padding-top:0}
 .dt{font:700 26px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
-.dt.rg{font-size:21px}
+.dt.rg{font-size:21px;white-space:normal}
 .dt small{display:block;font:500 13px Barlow,sans-serif;color:var(--mute);margin-top:4px;white-space:normal}
 .hr{display:block;font:700 18px/1 "Barlow Condensed",Barlow,sans-serif;margin-top:6px;white-space:nowrap}
 .lab{display:block;font-size:13px;color:var(--mute)}

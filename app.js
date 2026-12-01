@@ -34,6 +34,17 @@ const okHex=h=>!!rgb(h);
 const lum=c=>{const [r,g,b]=rgb(c).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
 const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 const onColor=c=>contrast(c,'#ffffff')>=contrast(c,'#111111')?'#ffffff':'#111111';
+// En modo oscuro, un color muy oscuro (ej. azul marino) se pierde contra el fondo: se aclara solo para ese modo, sin cambiarle el tono.
+const hex=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const forDark=c=>{
+ if(contrast(c,'#141312')>=1.5)return c;
+ let [r,g,b]=rgb(c).map(v=>v/255);const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0,l=(mx+mn)/2;const s=d?d/(1-Math.abs(2*l-1)):0;
+ if(d)h=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4;
+ const toHex=L=>{const C=(1-Math.abs(2*L-1))*s,X=C*(1-Math.abs(h%2-1)),m=L-C/2,k=[[C,X,0],[X,C,0],[0,C,X],[0,X,C],[X,0,C],[C,0,X]][Math.floor(h)%6];return hex(k.map(v=>(v+m)*255))};
+ let out=c;for(;l<.6;l+=.02){out=toHex(l);if(contrast(out,'#141312')>=1.8)break}
+ return out};
+const dual=c=>{const d=forDark(c);return d===c?c:'light-dark('+c+','+d+')'};
+const dualOn=c=>{const a=onColor(c),b=onColor(forDark(c));return a===b?a:'light-dark('+a+','+b+')'};
 // Distancia perceptual aproximada ("redmean"): por debajo de ~150 dos colores se confunden en una etiqueta.
 const dist=(a,b)=>{const p=rgb(a),q=rgb(b),rm=(p[0]+q[0])/2,dr=p[0]-q[0],dg=p[1]-q[1],db=p[2]-q[2];return Math.sqrt((2+rm/256)*dr*dr+4*dg*dg+(2+(255-rm)/256)*db*db)};
 const VIS=['#1c3d8c','#0f5e6b','#7a4a1f','#2b2b2b'];
@@ -50,9 +61,9 @@ function theme(C){
  const [a,b]=Array.isArray(cam.colores)&&cam.colores.every(okHex)?cam.colores:[pri,sec];
  const stripes={bastones:'repeating-linear-gradient(90deg,'+a+' 0 22px,'+b+' 22px 44px)','banda-horizontal':'linear-gradient(180deg,'+a+' 0 33%,'+b+' 33% 67%,'+a+' 67%)','banda-diagonal':'linear-gradient(100deg,'+b+' 0 46%,'+a+' 46% 54%,'+b+' 54%)',mitades:'linear-gradient(90deg,'+a+' 0 50%,'+b+' 50%)',liso:a}[cam.patron]||a;
  const r=document.documentElement.style;
- r.setProperty('--loc',loc);r.setProperty('--on-loc',onColor(loc));
- r.setProperty('--vis',vis);r.setProperty('--on-vis',onColor(vis));
- r.setProperty('--neu',neu);r.setProperty('--on-neu',onColor(neu));
+ r.setProperty('--loc',dual(loc));r.setProperty('--on-loc',dualOn(loc));
+ r.setProperty('--vis',dual(vis));r.setProperty('--on-vis',dualOn(vis));
+ r.setProperty('--neu',dual(neu));r.setProperty('--on-neu',dualOn(neu));
  r.setProperty('--stripes',stripes);
 }
 

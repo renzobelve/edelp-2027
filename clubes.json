@@ -3,5 +3,10 @@
   "slug": "edelp",
   "nombre": "Estudiantes de La Plata",
   "app": "EdeLP 2027"
+ },
+ {
+  "slug": "gelp",
+  "nombre": "Gimnasia",
+  "app": "GELP 2027"
  }
 ]
