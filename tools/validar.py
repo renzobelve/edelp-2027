@@ -174,7 +174,7 @@ def validar_club(slug):
             det = str(det)
             m_pts = re.match(r"^A (\d+) (punto|puntos) de clasificar a (los Playoffs|Sudamericana)$", det)
             m_copa = re.match(r"^Clasificando a (Libertadores|Sudamericana) (\d{4})$", det)
-            conocido = (det in ("Clasificando a los Playoffs", "Campeón") or m_pts or m_copa
+            conocido = (det in ("Clasificando a los Playoffs", "Campeón", "A la espera de inicio") or m_pts or m_copa
                         or det in ("Igualado con el 16°", "Igualado con el último de Sudamericana")
                         or re.match(r"^(En|Eliminado en) \S", det))
             if not conocido:

@@ -290,11 +290,13 @@
   },
   {
    "comp": "liga",
-   "etiqueta": "Torneo Apertura"
+   "etiqueta": "Torneo Apertura",
+   "detalle": "A la espera de inicio"
   },
   {
    "comp": "liga",
-   "etiqueta": "Tabla Anual"
+   "etiqueta": "Tabla Anual",
+   "detalle": "A la espera de inicio"
   },
   {
    "comp": "sud",
