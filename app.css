@@ -45,7 +45,8 @@ h3{font-size:26px}
 .ps-r small{display:block;font-size:13px;color:var(--mute);white-space:nowrap;margin-top:3px}
 .sub{font:600 clamp(17px,2.4vw,21px)/1.25 Barlow,sans-serif;color:var(--mute);margin:8px 0 0}
 .sq{width:12px;height:12px;border-radius:2px;display:inline-block;transform:translateY(1px)}
-.season{margin-top:12px;background:var(--card);border-radius:10px;padding:18px 18px 12px}
+.sep{border:0;border-top:2px solid var(--ink);margin:24px 0 0}
+.season{margin-top:24px;background:var(--card);border-radius:10px;padding:18px 18px 12px}
 .lane{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px}
 .lane>div:first-child{font-weight:600;font-size:15px}
 .track{position:relative;height:30px;border-radius:4px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px) calc(100%/12))}

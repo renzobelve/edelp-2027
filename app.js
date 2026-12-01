@@ -76,6 +76,7 @@ const shell=(C,D)=>'<div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0
  +'<div class="head"><div><h1>'+esc(C.titulo||C.app||C.nombre)+'</h1>'+(C.subtitulo?'<p class="sub">'+esc(C.subtitulo)+'</p>':'')+'</div><img class="crest" src="icons/escudo.png" alt="Escudo de '+esc(C.nombre)+'"></div>'
  +'<div id="next"></div>'
  +'<div id="pos"></div>'
+ +'<hr class="sep">'
  +'<div class="season" role="img" aria-label="Mapa de la temporada '+Y+' por competición"><div id="lanes"></div>'
  +'<div class="months"><span class="sp"></span>'+MES.map(m=>'<span>'+m[0]+'</span>').join('')+'</div>'
  +'<p class="cap">Lleno: semanas oficiales. Semitransparente: fechas tentativas. Punteado: sin días fijados. Rayado: depende de que avance. El punto marca partidos con sede definida, en el color de su condición.</p></div>'
