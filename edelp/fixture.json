@@ -6,144 +6,456 @@
   {
    "id": "rec",
    "nombre": "Recopa de Campeones",
-   "resumen": "10 al 16 de enero"
+   "resumen": "10 y 16 de enero"
   },
   {
    "id": "liga",
    "nombre": "Liga Profesional",
-   "resumen": "desde el 22 de enero"
+   "resumen": "desde el 23 de enero"
   },
   {
    "id": "sud",
    "nombre": "Copa Sudamericana",
-   "resumen": "grupos desde el 6 de abril"
+   "resumen": "grupos desde el 7 de abril"
   },
   {
    "id": "ca",
    "nombre": "Copa Argentina",
-   "resumen": "sin fecha"
+   "resumen": "octavos sin fecha"
   }
  ],
  "partidos": [
   {
-   "hasta": null,
-   "estado": "pendiente",
-   "alternativo": false,
-   "condicional": false,
-   "nota": "Partido 1 del triangular. Fecha y sede del borrador AFA. El segundo partido (13 o 16/1) depende de este resultado.",
    "fecha": "2027-01-10",
    "comp": "rec",
    "rival": "Rosario Central",
    "estadio": "Estadio Único, La Plata",
-   "condicion": "neutral"
+   "condicion": "neutral",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. Triangular, partido 1.",
+   "ejemplo": true,
+   "hora": "21:10",
+   "resultado": {
+    "goles_favor": 2,
+    "goles_contra": 1
+   }
   },
   {
-   "hasta": "2027-01-24",
-   "estado": "pendiente",
-   "alternativo": false,
+   "fecha": "2027-01-16",
+   "comp": "rec",
+   "rival": "Boca Juniors",
+   "estadio": "Estadio Único, La Plata",
+   "condicion": "neutral",
+   "estado": "terminado",
    "condicional": false,
-   "nota": "Fecha 1 del Apertura (viernes a domingo). Días del borrador AFA.",
-   "fecha": "2027-01-22",
+   "nota": "EJEMPLO. Triangular, partido 2.",
+   "ejemplo": true,
+   "hora": "21:10",
+   "resultado": {
+    "goles_favor": 1,
+    "goles_contra": 1,
+    "penales": "4-3"
+   }
+  },
+  {
+   "fecha": "2027-01-23",
    "comp": "liga",
-   "rival": "A sortear",
-   "estadio": "A definir",
-   "condicion": "a_definir"
+   "rival": "Banfield",
+   "estadio": "Estadio UNO, La Plata",
+   "condicion": "local",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. F1",
+   "ejemplo": true,
+   "hora": "19:00",
+   "resultado": {
+    "goles_favor": 2,
+    "goles_contra": 0
+   }
   },
   {
-   "hasta": "2027-01-28",
-   "estado": "pendiente",
-   "alternativo": false,
-   "condicional": false,
-   "nota": "Fecha 2 del Apertura (martes a jueves). Días del borrador AFA.",
-   "fecha": "2027-01-26",
+   "fecha": "2027-01-27",
    "comp": "liga",
-   "rival": "A sortear",
-   "estadio": "A definir",
-   "condicion": "a_definir"
+   "rival": "Talleres",
+   "estadio": "Kempes, Córdoba",
+   "condicion": "visitante",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. F2",
+   "ejemplo": true,
+   "hora": "21:15",
+   "resultado": {
+    "goles_favor": 1,
+    "goles_contra": 1
+   }
   },
   {
-   "hasta": "2027-01-31",
-   "estado": "pendiente",
-   "alternativo": false,
-   "condicional": false,
-   "nota": "Fecha 3 del Apertura (viernes a domingo). Días del borrador AFA.",
-   "fecha": "2027-01-29",
+   "fecha": "2027-01-30",
    "comp": "liga",
-   "rival": "A sortear",
-   "estadio": "A definir",
-   "condicion": "a_definir"
+   "rival": "Platense",
+   "estadio": "Estadio UNO, La Plata",
+   "condicion": "local",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. F3",
+   "ejemplo": true,
+   "hora": "17:00",
+   "resultado": {
+    "goles_favor": 3,
+    "goles_contra": 1
+   }
   },
   {
-   "hasta": "2027-04-08",
-   "estado": "pendiente",
-   "alternativo": false,
+   "fecha": "2027-02-06",
+   "comp": "liga",
+   "rival": "Boca Juniors",
+   "estadio": "La Bombonera, Buenos Aires",
+   "condicion": "visitante",
+   "estado": "terminado",
    "condicional": false,
-   "nota": "Grupos, fecha 1. Semana oficial CONMEBOL.",
-   "fecha": "2027-04-06",
+   "nota": "EJEMPLO. F4",
+   "ejemplo": true,
+   "hora": "21:30",
+   "resultado": {
+    "goles_favor": 0,
+    "goles_contra": 1
+   }
+  },
+  {
+   "fecha": "2027-02-13",
+   "comp": "liga",
+   "rival": "Lanús",
+   "estadio": "Estadio UNO, La Plata",
+   "condicion": "local",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. F5",
+   "ejemplo": true,
+   "hora": "19:15",
+   "resultado": {
+    "goles_favor": 1,
+    "goles_contra": 0
+   }
+  },
+  {
+   "fecha": "2027-02-20",
+   "comp": "liga",
+   "rival": "Huracán",
+   "estadio": "Ducó, Buenos Aires",
+   "condicion": "visitante",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. F6",
+   "ejemplo": true,
+   "hora": "17:00",
+   "resultado": {
+    "goles_favor": 2,
+    "goles_contra": 2
+   }
+  },
+  {
+   "fecha": "2027-02-27",
+   "comp": "liga",
+   "rival": "Gimnasia LP",
+   "estadio": "Estadio UNO, La Plata",
+   "condicion": "local",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. F7, clásico.",
+   "ejemplo": true,
+   "hora": "16:00",
+   "resultado": {
+    "goles_favor": 2,
+    "goles_contra": 1
+   }
+  },
+  {
+   "fecha": "2027-03-06",
+   "comp": "liga",
+   "rival": "Racing Club",
+   "estadio": "El Cilindro, Avellaneda",
+   "condicion": "visitante",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. F8",
+   "ejemplo": true,
+   "hora": "20:00",
+   "resultado": {
+    "goles_favor": 0,
+    "goles_contra": 2
+   }
+  },
+  {
+   "fecha": "2027-03-13",
+   "comp": "liga",
+   "rival": "Vélez Sarsfield",
+   "estadio": "Estadio UNO, La Plata",
+   "condicion": "local",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. F9",
+   "ejemplo": true,
+   "hora": "19:00",
+   "resultado": {
+    "goles_favor": 1,
+    "goles_contra": 0
+   }
+  },
+  {
+   "fecha": "2027-03-20",
+   "comp": "liga",
+   "rival": "Newell's",
+   "estadio": "Coloso del Parque, Rosario",
+   "condicion": "visitante",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. F10",
+   "ejemplo": true,
+   "hora": "21:30",
+   "resultado": {
+    "goles_favor": 1,
+    "goles_contra": 1
+   }
+  },
+  {
+   "fecha": "2027-04-03",
+   "comp": "liga",
+   "rival": "Independiente",
+   "estadio": "Estadio UNO, La Plata",
+   "condicion": "local",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. F11",
+   "ejemplo": true,
+   "hora": "17:00",
+   "resultado": {
+    "goles_favor": 2,
+    "goles_contra": 0
+   }
+  },
+  {
+   "fecha": "2027-04-10",
+   "comp": "liga",
+   "rival": "San Lorenzo",
+   "estadio": "Nuevo Gasómetro, Buenos Aires",
+   "condicion": "visitante",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. F12",
+   "ejemplo": true,
+   "hora": "19:00",
+   "resultado": {
+    "goles_favor": 0,
+    "goles_contra": 0
+   }
+  },
+  {
+   "fecha": "2027-04-17",
+   "comp": "liga",
+   "rival": "River Plate",
+   "estadio": "Estadio Único, La Plata",
+   "condicion": "neutral",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. F13, en el Único.",
+   "ejemplo": true,
+   "hora": "21:00",
+   "resultado": {
+    "goles_favor": 1,
+    "goles_contra": 2
+   }
+  },
+  {
+   "fecha": "2027-04-24",
+   "comp": "liga",
+   "rival": "Belgrano",
+   "estadio": "Gigante de Alberdi, Córdoba",
+   "condicion": "visitante",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. F14",
+   "ejemplo": true,
+   "hora": "19:15",
+   "resultado": {
+    "goles_favor": 2,
+    "goles_contra": 1
+   }
+  },
+  {
+   "fecha": "2027-05-01",
+   "comp": "liga",
+   "rival": "Argentinos Juniors",
+   "estadio": "Estadio UNO, La Plata",
+   "condicion": "local",
+   "estado": "confirmado",
+   "condicional": false,
+   "nota": "EJEMPLO. F15",
+   "ejemplo": true,
+   "hora": "17:00"
+  },
+  {
+   "fecha": "2027-05-15",
+   "comp": "liga",
+   "rival": "A definir",
+   "estadio": "A definir",
+   "condicion": "a_definir",
+   "estado": "pendiente",
+   "condicional": true,
+   "nota": "EJEMPLO. Playoffs, octavos.",
+   "ejemplo": true,
+   "hasta": "2027-05-16"
+  },
+  {
+   "fecha": "2027-05-22",
+   "comp": "liga",
+   "rival": "A definir",
+   "estadio": "A definir",
+   "condicion": "a_definir",
+   "estado": "pendiente",
+   "condicional": true,
+   "nota": "EJEMPLO. Playoffs, cuartos.",
+   "ejemplo": true,
+   "hasta": "2027-05-23"
+  },
+  {
+   "fecha": "2027-05-29",
+   "comp": "liga",
+   "rival": "A definir",
+   "estadio": "A definir",
+   "condicion": "neutral",
+   "estado": "pendiente",
+   "condicional": true,
+   "nota": "EJEMPLO. Playoffs, semifinal.",
+   "ejemplo": true,
+   "hasta": "2027-05-30"
+  },
+  {
+   "fecha": "2027-06-05",
+   "comp": "liga",
+   "rival": "A definir",
+   "estadio": "A definir",
+   "condicion": "neutral",
+   "estado": "pendiente",
+   "condicional": true,
+   "nota": "EJEMPLO. Playoffs, final.",
+   "ejemplo": true
+  },
+  {
+   "fecha": "2027-04-07",
    "comp": "sud",
-   "rival": "A sortear (17/3)",
-   "estadio": "A definir",
-   "condicion": "a_definir"
+   "rival": "Universidad Católica",
+   "estadio": "Estadio UNO, La Plata",
+   "condicion": "local",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. Grupo C, F1.",
+   "ejemplo": true,
+   "hora": "21:30",
+   "resultado": {
+    "goles_favor": 2,
+    "goles_contra": 0
+   }
   },
   {
-   "hasta": "2027-04-15",
-   "estado": "pendiente",
-   "alternativo": false,
-   "condicional": false,
-   "nota": "Grupos, fecha 2. Semana oficial CONMEBOL.",
-   "fecha": "2027-04-13",
+   "fecha": "2027-04-14",
    "comp": "sud",
-   "rival": "A sortear (17/3)",
-   "estadio": "A definir",
-   "condicion": "a_definir"
+   "rival": "Corinthians",
+   "estadio": "Neo Química Arena, San Pablo",
+   "condicion": "visitante",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. Grupo C, F2.",
+   "ejemplo": true,
+   "hora": "19:00",
+   "resultado": {
+    "goles_favor": 1,
+    "goles_contra": 1
+   }
   },
   {
-   "hasta": "2027-04-29",
-   "estado": "pendiente",
-   "alternativo": false,
-   "condicional": false,
-   "nota": "Grupos, fecha 3. Semana oficial CONMEBOL.",
    "fecha": "2027-04-27",
    "comp": "sud",
-   "rival": "A sortear (17/3)",
-   "estadio": "A definir",
-   "condicion": "a_definir"
+   "rival": "Always Ready",
+   "estadio": "Municipal de El Alto, El Alto",
+   "condicion": "visitante",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. Grupo C, F3.",
+   "ejemplo": true,
+   "hora": "17:00",
+   "resultado": {
+    "goles_favor": 0,
+    "goles_contra": 1
+   }
   },
   {
-   "hasta": "2027-05-06",
-   "estado": "pendiente",
-   "alternativo": false,
-   "condicional": false,
-   "nota": "Grupos, fecha 4. Semana oficial CONMEBOL.",
-   "fecha": "2027-05-04",
+   "fecha": "2027-05-05",
    "comp": "sud",
-   "rival": "A sortear (17/3)",
-   "estadio": "A definir",
-   "condicion": "a_definir"
+   "rival": "Always Ready",
+   "estadio": "Estadio UNO, La Plata",
+   "condicion": "local",
+   "estado": "confirmado",
+   "condicional": false,
+   "nota": "EJEMPLO. Grupo C, F4.",
+   "ejemplo": true,
+   "hora": "21:30"
   },
   {
-   "hasta": "2027-05-20",
-   "estado": "pendiente",
-   "alternativo": false,
-   "condicional": false,
-   "nota": "Grupos, fecha 5. Semana oficial CONMEBOL.",
-   "fecha": "2027-05-18",
+   "fecha": "2027-05-19",
    "comp": "sud",
-   "rival": "A sortear (17/3)",
-   "estadio": "A definir",
-   "condicion": "a_definir"
+   "rival": "Corinthians",
+   "estadio": "Estadio UNO, La Plata",
+   "condicion": "local",
+   "estado": "confirmado",
+   "condicional": false,
+   "nota": "EJEMPLO. Grupo C, F5.",
+   "ejemplo": true,
+   "hora": "19:00"
   },
   {
-   "hasta": "2027-05-27",
-   "estado": "pendiente",
-   "alternativo": false,
-   "condicional": false,
-   "nota": "Grupos, fecha 6. Semana oficial CONMEBOL. Tres de los seis partidos de grupo son de local.",
-   "fecha": "2027-05-25",
+   "fecha": "2027-05-26",
    "comp": "sud",
-   "rival": "A sortear (17/3)",
-   "estadio": "A definir",
-   "condicion": "a_definir"
+   "rival": "Universidad Católica",
+   "estadio": "Claro Arena, Santiago",
+   "condicion": "visitante",
+   "estado": "confirmado",
+   "condicional": false,
+   "nota": "EJEMPLO. Grupo C, F6.",
+   "ejemplo": true
+  },
+  {
+   "fecha": "2027-03-04",
+   "comp": "ca",
+   "rival": "Villa Dálmine",
+   "estadio": "Estadio Centenario, Quilmes",
+   "condicion": "neutral",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. 32avos.",
+   "ejemplo": true,
+   "hora": "21:10",
+   "resultado": {
+    "goles_favor": 3,
+    "goles_contra": 0
+   }
+  },
+  {
+   "fecha": "2027-04-22",
+   "comp": "ca",
+   "rival": "Defensa y Justicia",
+   "estadio": "Ciudad de Lanús, Lanús",
+   "condicion": "neutral",
+   "estado": "terminado",
+   "condicional": false,
+   "nota": "EJEMPLO. 16avos.",
+   "ejemplo": true,
+   "hora": "19:00",
+   "resultado": {
+    "goles_favor": 1,
+    "goles_contra": 1,
+    "penales": "5-4"
+   }
   },
   {
    "hasta": "2027-07-22",
@@ -286,77 +598,76 @@
    "nota": "El borrador de la AFA no le asigna fechas; podría jugarse en el receso de mitad de año (en evaluación)."
   }
  ],
- "posiciones": [],
+ "posiciones": [
+  {
+   "comp": "rec",
+   "estado": "campeon",
+   "ejemplo": true
+  },
+  {
+   "comp": "liga",
+   "etiqueta": "Apertura",
+   "pos": 3,
+   "de": 30,
+   "pts": 25,
+   "pj": 14,
+   "ejemplo": true
+  },
+  {
+   "comp": "liga",
+   "etiqueta": "Anual",
+   "pos": 3,
+   "de": 30,
+   "pts": 25,
+   "pj": 14,
+   "ejemplo": true
+  },
+  {
+   "comp": "sud",
+   "etiqueta": "Grupo C",
+   "pos": 2,
+   "de": 4,
+   "pts": 4,
+   "pj": 3,
+   "ejemplo": true
+  },
+  {
+   "comp": "ca",
+   "instancia": "Octavos",
+   "estado": "en_carrera",
+   "ejemplo": true
+  }
+ ],
  "notas": [
   {
-   "mes": 2,
-   "comp": "liga",
-   "texto": "Apertura, fechas 4 a 15: se reparten entre febrero y mediados de mayo. Días, rivales y estadios pendientes."
-  },
-  {
-   "mes": 3,
-   "comp": "sud",
-   "texto": "17/3: sorteo de grupos de la Sudamericana. Ahí se definen rivales, estadios y localías."
-  },
-  {
-   "mes": 3,
-   "comp": "liga",
-   "texto": "Apertura en curso: días, rivales y estadios pendientes."
-  },
-  {
-   "mes": 4,
-   "comp": "liga",
-   "texto": "Apertura en curso: días, rivales y estadios pendientes."
+   "mes": 1,
+   "comp": "rec",
+   "texto": "Estudiantes campeón de la Recopa de Campeones: le ganó a Boca por penales.",
+   "ejemplo": true
   },
   {
    "mes": 5,
    "comp": "liga",
-   "texto": "Cierre del Apertura y playoffs desde mediados de mayo (pasan los 16 primeros). Días pendientes."
-  },
-  {
-   "mes": 6,
-   "comp": "liga",
-   "texto": "Playoffs del Apertura hasta los primeros días de junio; el receso arranca la segunda semana."
+   "texto": "Playoffs del Apertura desde el 15/5: pasan los 16 primeros.",
+   "ejemplo": true
   },
   {
    "mes": 6,
    "comp": "sud",
-   "texto": "2/6: sorteo de los playoffs de octavos (solo si termina 2º del grupo)."
+   "texto": "2/6: sorteo de los playoffs de octavos (solo si termina 2º del grupo).",
+   "ejemplo": true
   },
   {
    "mes": 6,
    "comp": "ca",
-   "texto": "Copa Argentina: podría jugarse en el receso (en evaluación)."
+   "texto": "Copa Argentina, octavos: rival y fecha a definir.",
+   "ejemplo": true
   },
   {
    "mes": 7,
    "comp": "liga",
-   "texto": "Vuelta de la Liga con el Clausura: fecha de inicio pendiente."
-  },
-  {
-   "mes": 8,
-   "comp": "liga",
-   "texto": "Clausura, fechas 16 a 30: días, rivales y estadios pendientes."
-  },
-  {
-   "mes": 9,
-   "comp": "liga",
-   "texto": "Clausura en curso: días, rivales y estadios pendientes."
-  },
-  {
-   "mes": 10,
-   "comp": "liga",
-   "texto": "Clausura en curso: días, rivales y estadios pendientes."
-  },
-  {
-   "mes": 11,
-   "comp": "liga",
-   "texto": "Fin de la fase regular del Clausura y playoffs desde fines de noviembre."
-  },
-  {
-   "mes": 12,
-   "comp": "liga",
-   "texto": "Semifinales y final del Clausura en las primeras semanas de diciembre."
+   "texto": "Vuelta de la Liga con el Clausura: fecha de inicio pendiente.",
+   "ejemplo": true
   }
  ],
  "temporada": [
@@ -366,7 +677,7 @@
     {
      "desde": "01-10",
      "hasta": "01-16",
-     "tipo": "borrador",
+     "tipo": "oficial",
      "etiqueta": "Recopa",
      "cond": "neutral"
     }
@@ -376,20 +687,14 @@
    "comp": "liga",
    "tramos": [
     {
-     "desde": "01-22",
-     "hasta": "01-31",
-     "tipo": "borrador",
-     "etiqueta": "F1-3"
-    },
-    {
-     "desde": "02-01",
-     "hasta": "05-14",
-     "tipo": "pendiente",
-     "etiqueta": "Apertura F4-15"
+     "desde": "01-23",
+     "hasta": "05-01",
+     "tipo": "oficial",
+     "etiqueta": "Apertura"
     },
     {
      "desde": "05-15",
-     "hasta": "06-06",
+     "hasta": "06-05",
      "tipo": "condicional",
      "etiqueta": "Playoffs"
     },
@@ -397,7 +702,7 @@
      "desde": "07-01",
      "hasta": "11-25",
      "tipo": "pendiente",
-     "etiqueta": "Clausura F16-30"
+     "etiqueta": "Clausura"
     },
     {
      "desde": "11-26",
@@ -411,8 +716,8 @@
    "comp": "sud",
    "tramos": [
     {
-     "desde": "04-06",
-     "hasta": "05-27",
+     "desde": "04-07",
+     "hasta": "05-26",
      "tipo": "oficial",
      "etiqueta": "Grupos"
     },
@@ -428,10 +733,24 @@
    "comp": "ca",
    "tramos": [
     {
-     "desde": "01-01",
-     "hasta": "12-31",
-     "tipo": "sin_fecha",
-     "etiqueta": "Sin fecha: sorteo pendiente"
+     "desde": "03-04",
+     "hasta": "03-04",
+     "tipo": "oficial",
+     "etiqueta": "32avos",
+     "cond": "neutral"
+    },
+    {
+     "desde": "04-22",
+     "hasta": "04-22",
+     "tipo": "oficial",
+     "etiqueta": "16avos",
+     "cond": "neutral"
+    },
+    {
+     "desde": "06-07",
+     "hasta": "07-10",
+     "tipo": "pendiente",
+     "etiqueta": "Octavos"
     }
    ]
   }
