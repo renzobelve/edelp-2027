@@ -25,6 +25,9 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
    - `git -c push.negotiate=true push origin main`. Si el push falla por cambios remotos: `git pull --rebase` y reintentá una vez.
    - Verificá el deploy: `gh api "repos/renzobelve/mi-club/actions/runs?per_page=1"` (esperá a que termine; tiene que dar `success`). El proxy no deja usar curl contra github.io.
 8. Resumen final (en castellano rioplatense, con voseo): si hubo cambios, qué cambió por club y con qué fuente; si dudaste de algo y no lo cargaste, decilo; si no hubo novedades, una sola línea "Sin novedades".
+   - "Sin novedades" es solo para una corrida que revisó todo y no encontró nada para cambiar.
+   - Si algo impidió terminar la revisión o publicar, empezá el resumen con "Corrida incompleta:" y decí qué falló y qué quedó sin hacer (pedido de Renzo, 2/12/2026). Casos: `git pull` falló; no respondió ninguna fuente (ni Promiedos ni la búsqueda web); el validador te obligó a descartar cambios; el push o el deploy fallaron. Lo que sí se publicó también va en el resumen.
+   - Que Promiedos no muestre nada útil con WebFetch no cuenta como falla si seguiste con las demás fuentes.
 
 ## Fuentes
 - Oficiales: AFA (afa.com.ar), Liga Profesional (ligaprofesional.ar), CONMEBOL (conmebol.com), Copa Argentina (copaargentina.org), sitios y redes oficiales de los clubes.
