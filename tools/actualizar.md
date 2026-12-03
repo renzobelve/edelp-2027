@@ -97,7 +97,6 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
 ## Disparadores conocidos
 Mantené esta lista al día en cada corrida que cambie algo: sacá los cumplidos y agregá los nuevos que aparezcan. Fechas en hora argentina.
 
-- **2/12/2026** — Final de la Copa Argentina 2026 (Boca vs Platense). El ganador es el 3er equipo de la Recopa de Campeones de Estudiantes. Actualizá la nota de enero de `edelp` con el nombre. El 2º partido se carga recién después del 10/1.
 - **12/12/2026** — Final del Clausura 2026 (Estadio Único).
   - Si la gana Boca, Rosario Central, Argentinos Juniors o Independiente Rivadavia, Gimnasia pasa al repechaje de la Copa Libertadores 2027 en lugar de la Sudamericana. En ese caso:
     - Agregá la competición `lib` ("Copa Libertadores") en `gelp` con las fechas de la fase previa (calendario CONMEBOL 2027).
@@ -107,7 +106,7 @@ Mantené esta lista al día en cada corrida que cambie algo: sacá los cumplidos
 - **Sorteo del fixture de la LPF 2027** (fecha a anunciar, probablemente diciembre): rivales, orden y localías de los dos clubes. Ver la regla de Liga.
 - **Sede y horario de la Recopa** (Estudiantes vs Rosario Central, 10/1/2027; sede candidata: Estadio Único, sin oficializar).
 - **26/12/2026** — Final del Reducido de la Primera Nacional: el ganador es el equipo 30 de la Liga 2027 (solo sirve si ya está el fixture).
-- **10/1/2027** — Resultado de Estudiantes vs Rosario Central (Recopa). Si pierde, su 2º partido es el 13/1; si gana, el 16/1. El rival es el 3er equipo (ver 2/12).
+- **10/1/2027** — Resultado de Estudiantes vs Rosario Central (Recopa). Si pierde, su 2º partido es el 13/1; si gana, el 16/1. El rival es Boca (campeón de la Copa Argentina 2026). Cargalo recién con el resultado del 10/1 y actualizá la nota de enero de `edelp`.
 - **17/3/2027** — Sorteo de grupos de la Copa Sudamericana: rivales y localías de los 6 partidos de grupo.
 - **2/6/2027** — Sorteo de los playoffs de octavos de la Sudamericana.
 - **Sorteo de la Copa Argentina 2027** (fecha a anunciar).
