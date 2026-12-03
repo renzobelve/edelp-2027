@@ -55,7 +55,7 @@ Una tarea programada corre todos los días a la 01:13 (hora argentina) siguiendo
 
 Hay un experimento de uso en curso. Antes de sumar clubes o features grandes (como los avisos push), hay que medir si alguien vuelve a abrir la app por su cuenta.
 
-- **Contador de aperturas:** está en `tools/plantilla-club.html` (ver "Contador de aperturas" en el README). La meta es 5 teléfonos, sumando los visitantes de la marca semanal `/<club>/app/semana-2027-01-18` de los dos clubes y sin contar al autor: es la semana de la Fecha 1, que se juega del 22 al 24/1/2027. Las condiciones del KILL/CONTINUE del 28/2/2027 están en el memo. Hasta esa fecha no cambies las rutas, la versión de `count.v5.js`, el envío sin sesión (`ns=true`) ni el cálculo de la semana: los números dejarían de ser comparables. `validar.py` avisa si la plantilla pierde el contador.
+- **Contador de aperturas:** está en `tools/plantilla-club.html` (ver "Contador de aperturas" en el README). La meta es 5 teléfonos, sumando los visitantes de la marca semanal de los dos clubes (en el panel de GoatCounter, `edelp/app/semana-2027-01-18` y `gelp/app/semana-2027-01-18`, sin barra inicial porque son eventos) y sin contar al autor: es la semana de la Fecha 1, que se juega del 22 al 24/1/2027. Las condiciones del KILL/CONTINUE del 28/2/2027 están en el memo. Hasta esa fecha no cambies las rutas, la versión de `count.v5.js`, el envío sin sesión (`ns=true`) ni el cálculo de la semana: los números dejarían de ser comparables. `validar.py` avisa si la plantilla pierde el contador.
 - **Si te piden algo grande antes del 28/2/2027,** como un club nuevo, recordá el experimento antes de arrancar.
 
 El detalle está en `docs/memos/primer-hincha-que-vuelve.md`. Cuando se tome la decisión, borrá esta sección.
