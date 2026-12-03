@@ -10,13 +10,13 @@ Requiere Pillow (pip install pillow).
 """
 import html, json, sys
 from pathlib import Path
-from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent
 OBLIGATORIOS = ["nombre", "app", "titulo", "descripcion", "colores"]
 
 
 def iconos(fuente: Path, destino: Path) -> None:
+    from PIL import Image  # acá y no arriba: validar.py importa pagina() sin necesitar Pillow
     src = Image.open(fuente).convert("RGBA")
     crest = src.crop(src.getbbox() or (0, 0, src.width, src.height))
     destino.mkdir(exist_ok=True)
@@ -40,6 +40,13 @@ def iconos(fuente: Path, destino: Path) -> None:
     crest.resize((max(1, round(crest.width * alto / crest.height)), alto), Image.LANCZOS).save(destino / "escudo.png", optimize=True)
 
 
+def pagina(club: dict) -> str:
+    """index.html de un club a partir de la plantilla. validar.py la usa para avisar si una página quedó desfasada."""
+    plantilla = (RAIZ / "tools" / "plantilla-club.html").read_text(encoding="utf-8")
+    return (plantilla.replace("{{app}}", html.escape(club["app"]))
+                     .replace("{{descripcion}}", html.escape(club["descripcion"])))
+
+
 def generar(slug: str) -> None:
     carpeta = RAIZ / slug
     club = json.loads((carpeta / "club.json").read_text(encoding="utf-8"))
@@ -53,10 +60,7 @@ def generar(slug: str) -> None:
     elif not (carpeta / "icons" / "escudo.png").exists():
         sys.exit(f"Falta el escudo: {slug}/escudo-fuente.png")
 
-    plantilla = (RAIZ / "tools" / "plantilla-club.html").read_text(encoding="utf-8")
-    pagina = (plantilla.replace("{{app}}", html.escape(club["app"]))
-                       .replace("{{descripcion}}", html.escape(club["descripcion"])))
-    (carpeta / "index.html").write_text(pagina, encoding="utf-8")
+    (carpeta / "index.html").write_text(pagina(club), encoding="utf-8")
 
     manifest = {
         "name": club["app"], "short_name": club["app"], "description": club["descripcion"],

@@ -22,5 +22,54 @@
 <!-- Generado por tools/generar_club.py a partir de club.json: no editar a mano. -->
 <div id="app"><p class="band">Cargando…</p></div>
 <script src="../app.js"></script>
+<script>
+// Contador de aperturas (GoatCounter, sin cookies). Ver "Contador de aperturas" en el README. No cambiar las rutas antes del 28/2/2027.
+// - Cada carga, y cada vuelta a primer plano después de 30 minutos, se registra como /<club>/app (abierta desde la pantalla
+//   de inicio) o /<club>/web (en el navegador).
+// - Además, la app de la pantalla de inicio manda una sola marca por semana, /<club>/app/semana-<lunes AAAA-MM-DD>, al abrirse
+//   o al volver a primer plano. Va sin sesión (ns=true): GoatCounter la cuenta como un visitante aunque dos teléfonos iguales
+//   compartan red, así que los visitantes de esa ruta son la cantidad de teléfonos. Se da por mandada recién cuando llegó.
+// - 5 toques seguidos en "Datos al …" sacan (o vuelven a meter) esta app o este navegador del contador; afuera, el pie dice "· no suma".
+//   Usa la misma marca que el #toggle-goatcounter de GoatCounter (localStorage skipgc = "t").
+{
+const slug=location.pathname.replace(/[^/]*$/,'').split('/').filter(Boolean).pop()||'club';
+const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const leer=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const guardar=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch(e){return false}};
+const fuera=()=>leer('skipgc')==='t';
+const gc=window.goatcounter={path:()=>'/'+slug+(app?'/app':'/web')};
+if(fuera()){gc.no_onload=true;document.documentElement.classList.add('nogc')}
+const lunes=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let enviando=false;
+const marcar=()=>{
+ if(!app||enviando||fuera()||!navigator.onLine||!gc.url||gc.filter())return;
+ const k=lunes(),clave='mi-club-semana:'+slug,u=leer(clave)!==k&&gc.url({path:'/'+slug+'/app/semana-'+k,event:true});
+ if(!u)return;
+ enviando=true;
+ fetch(u+'&ns=true',{mode:'no-cors',keepalive:true,credentials:'omit'}).then(()=>guardar(clave,k),()=>{}).finally(()=>{enviando=false});
+};
+const contar=()=>{if(!fuera()&&gc.count)gc.count()};
+addEventListener('load',marcar);
+let oculta=0;
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden'){oculta=Date.now();return}
+ if(oculta&&Date.now()-oculta>=30*60e3)contar();
+ oculta=0;marcar();
+});
+addEventListener('pageshow',e=>{if(e.persisted){contar();marcar()}});
+let n=0,t=0;
+document.addEventListener('pointerup',e=>{
+ if(!e.target.closest('#upd'))return;
+ const now=Date.now();n=now-t<1500?n+1:1;t=now;
+ if(n<5)return;
+ n=0;
+ const off=fuera();
+ if(!guardar('skipgc',off?null:'t'))return;
+ document.documentElement.classList.toggle('nogc',!off);
+ alert(off?'Acá vuelven a sumar tus visitas al contador.':'Acá ya no suman tus visitas al contador. En el iPhone, repetilo en cada app de la pantalla de inicio y en Safari.');
+});
+}
+</script>
+<script data-goatcounter="https://miclub.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

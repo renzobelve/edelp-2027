@@ -20,6 +20,7 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
 4. Buscá novedades. Para competiciones argentinas y sudamericanas, mirá primero Promiedos (ver **Fuentes**). Después buscá en la web (búsquedas cortas, en castellano, con el año). Tope orientativo: 25 búsquedas por corrida. Si no encontrás nada nuevo, terminá sin commit.
 5. Editá los `fixture.json` según las reglas de abajo y poné `actualizado` con la fecha de hoy en cada club que cambió.
 6. `python3 tools/validar.py` tiene que terminar sin errores. Si no podés arreglar un error, descartá ese cambio (`git checkout -- <archivo>`) y avisalo en el resumen. Nunca publiques con errores.
+   - Si avisa algo de `tools/plantilla-club.html` o de un `index.html`, no lo arregles (no podés tocar esos archivos): copiá el aviso en el resumen, porque afecta el contador de aperturas.
 7. Commit y push:
    - `git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit` con título `Datos al AAAA-MM-DD: <resumen corto>` y, en el cuerpo, una línea por cambio con su fuente (URL). Terminá el mensaje con las líneas de atribución que indique la sesión.
    - `git -c push.negotiate=true push origin main`. Si el push falla por cambios remotos: `git pull --rebase` y reintentá una vez.

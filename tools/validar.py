@@ -12,6 +12,9 @@ import sys
 from datetime import date
 from pathlib import Path
 
+# validar.py importa generar_club: sin esto Python deja tools/__pycache__/, y GitHub Pages publica todo lo que se commitea.
+sys.dont_write_bytecode = True
+
 RAIZ = Path(__file__).resolve().parent.parent
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 HORA = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
@@ -246,6 +249,37 @@ def validar_club(slug):
     return errores, avisos
 
 
+# Contador de aperturas: experimento hasta el 28/2/2027 (ver "Contador de aperturas" en el README). Lo que no puede cambiar:
+# el sitio, la versión fija del script y su hash, las rutas, la clave y el cálculo de la marca semanal, y que vaya sin sesión.
+MARCAS_CONTADOR = (
+    'data-goatcounter="https://miclub.goatcounter.com/count"',
+    'src="https://gc.zgo.at/count.v5.js"',
+    'integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"',
+    "'/app'", "'/web'", "'/app/semana-'", "'mi-club-semana:'", "(d.getDay()+6)%7", "'&ns=true'",
+)
+
+
+def revisar_plantilla(slugs):
+    """Avisos, no errores: la tarea diaria corre este validador y no puede tocar la plantilla ni las páginas."""
+    try:
+        from generar_club import pagina
+        plantilla = (RAIZ / "tools" / "plantilla-club.html").read_text(encoding="utf-8")
+    except Exception as e:
+        return [f"no se pudo revisar tools/plantilla-club.html ({e})"]
+    avisos = [f"tools/plantilla-club.html: falta {m} del contador de aperturas (no cambiarlo antes del 28/2/2027)"
+              for m in MARCAS_CONTADOR if m not in plantilla]
+    if not -1 < plantilla.find("window.goatcounter=") < plantilla.find("data-goatcounter="):
+        avisos.append("tools/plantilla-club.html: la configuración del contador (window.goatcounter) tiene que ir antes del script de GoatCounter")
+    for s in slugs:
+        try:
+            club = json.loads((RAIZ / s / "club.json").read_text(encoding="utf-8"))
+            if (RAIZ / s / "index.html").read_text(encoding="utf-8") != pagina(club):
+                avisos.append(f"{s}/index.html no coincide con tools/plantilla-club.html (correr python3 tools/generar_club.py {s})")
+        except Exception as e:
+            avisos.append(f"{s}/index.html: no se pudo comparar con la plantilla ({e!r})")
+    return avisos
+
+
 def main(args):
     slugs = args or sorted(p.parent.name for p in RAIZ.glob("*/club.json"))
     errores, avisos = [], []
@@ -261,6 +295,7 @@ def main(args):
             errores.append(f"clubes.json no lista: {sorted(faltan)} (correr tools/generar_club.py)")
     except (OSError, json.JSONDecodeError, KeyError) as e:
         errores.append(f"clubes.json ilegible ({e})")
+    avisos += revisar_plantilla(slugs)
     for a in avisos:
         print("AVISO  ", a)
     for e in errores:

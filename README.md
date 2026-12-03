@@ -88,6 +88,20 @@ Cada competición en `competiciones` puede llevar `color` (`#RRGGBB`); si no, us
 
 Abrir el club en Safari, tocar Compartir y elegir "Agregar a pantalla de inicio". Se abre a pantalla completa con el escudo del club como ícono. Dentro de la app, deslizar hacia abajo desde arriba de todo recarga.
 
+## Contador de aperturas
+
+Las páginas de los clubes cuentan sus aperturas con GoatCounter (https://miclub.goatcounter.com), que no usa cookies. El código está en `tools/plantilla-club.html` y carga una versión fija del script de GoatCounter (`count.v5.js`, con hash de integridad), así que lo que se cuenta no cambia durante el experimento.
+
+- Cada carga de la página, y cada vuelta a primer plano después de 30 minutos, se registra como `/<club>/app` si se abrió desde la pantalla de inicio o como `/<club>/web` si se abrió en el navegador.
+- Además, la app de la pantalla de inicio manda una sola marca por semana, `/<club>/app/semana-<lunes>` (por ejemplo `/gelp/app/semana-2027-01-18`), al abrirse o al volver a primer plano. Si el envío falla, lo vuelve a intentar la próxima vez.
+- Sin conexión o desde `localhost` no se cuenta nada.
+
+**Cómo leer el número.** Los visitantes de `/<club>/app/semana-<lunes>` son la cantidad de teléfonos que abrieron esa app esa semana. La marca va sin sesión, así que GoatCounter no junta dos teléfonos iguales en la misma red. Un teléfono con las dos apps suma una vez en cada club, y reinstalar la app la vuelve a contar. En cambio, los visitantes de `/<club>/app` no sirven para contar personas: GoatCounter junta los teléfonos que comparten red y modelo, y cuenta como varias a una misma persona que la abre en días distintos. La semana se calcula con la hora del teléfono, así que la zona horaria del panel no la afecta.
+
+**Para que tus visitas no sumen,** tocá 5 veces seguidas "Datos al …", al pie de la página. Un aviso dice si tus visitas "ya no suman" o si "vuelven a sumar". Mientras están afuera, el pie dice "· no suma".
+
+En el iPhone, cada app de la pantalla de inicio guarda sus datos aparte de Safari: hacelo dentro de cada app instalada y también en Safari, y revisá que el pie diga "· no suma". La marca se pierde si reinstalás la app. En la computadora funciona igual, con clics.
+
 ## Actualización automática
 
 Una tarea programada corre todos los días a la 01:13 (hora argentina), busca novedades de cada club y publica directo en `main`. Sigue `tools/actualizar.md` (reglas, fuentes y disparadores) y antes de publicar corre `python3 tools/validar.py`, que frena cualquier dato inválido.
