@@ -17,7 +17,7 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
    - Los disparadores de abajo cuya fecha ya llegó o está por llegar.
    - Sorteos pendientes de las competiciones que juega (entradas de `sin_fecha`, rivales "A sortear").
    - `posiciones` de las competiciones en curso (ver la regla de abajo). Cambian aunque el club no haya jugado: revisalas en cada corrida en la que se jugaron partidos de esa competición.
-4. Buscá novedades. Para competiciones argentinas y sudamericanas, mirá primero Promiedos (ver **Fuentes**). Después buscá en la web (búsquedas cortas, en castellano, con el año). Tope orientativo: 25 búsquedas por corrida. Si no encontrás nada nuevo, terminá sin commit.
+4. Buscá novedades. Para competiciones argentinas y sudamericanas, mirá primero Promiedos (ver **Fuentes**). Para novedades de Estudiantes y Gimnasia, leé la sección de deportes de El Día (ver **Fuentes**), que suele publicarlas antes que el resto. Después buscá en la web (búsquedas cortas, en castellano, con el año). Tope orientativo: 25 búsquedas por corrida. Si no encontrás nada nuevo, terminá sin commit.
 5. Editá los `fixture.json` según las reglas de abajo y poné `actualizado` con la fecha de hoy en cada club que cambió.
 6. `python3 tools/validar.py` tiene que terminar sin errores. Si no podés arreglar un error, descartá ese cambio (`git checkout -- <archivo>`) y avisalo en el resumen. Nunca publiques con errores.
    - Si avisa algo de `tools/plantilla-club.html` o de un `index.html`, no lo arregles (no podés tocar esos archivos): copiá el aviso en el resumen, porque afecta el contador de aperturas.
@@ -27,7 +27,7 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
    - Verificá el deploy: `gh api "repos/renzobelve/mi-club/actions/runs?per_page=1"` (esperá a que termine; tiene que dar `success`). El proxy no deja usar curl contra github.io.
 8. Resumen final (en castellano rioplatense, con voseo): si hubo cambios, qué cambió por club y con qué fuente; si dudaste de algo y no lo cargaste, decilo; si no hubo novedades, una sola línea "Sin novedades".
    - "Sin novedades" es solo para una corrida que revisó todo y no encontró nada para cambiar.
-   - Si algo impidió terminar la revisión o publicar, empezá el resumen con "Corrida incompleta:" y decí qué falló y qué quedó sin hacer (pedido de Renzo, 2/12/2026). Casos: `git pull` falló; no respondió ninguna fuente (ni Promiedos ni la búsqueda web); el validador te obligó a descartar cambios; el push o el deploy fallaron. Lo que sí se publicó también va en el resumen.
+   - Si algo impidió terminar la revisión o publicar, empezá el resumen con "Corrida incompleta:" y decí qué falló y qué quedó sin hacer (pedido de Renzo, 2/12/2026). Casos: `git pull` falló; no respondió ninguna fuente (ni Promiedos, ni El Día, ni la búsqueda web); el validador te obligó a descartar cambios; el push o el deploy fallaron. Lo que sí se publicó también va en el resumen.
    - Que Promiedos no muestre nada útil con WebFetch no cuenta como falla si seguiste con las demás fuentes.
 
 ## Fuentes
@@ -41,6 +41,10 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
   - Homónimos: "Estudiantes" a secas es Estudiantes de Río Cuarto, y "Gimnasia y Esgrima" a secas es otro Gimnasia (Mendoza o Jujuy). Los nuestros figuran como "Estudiantes de La Plata" y "Gimnasia y Esgrima La Plata".
   - En la tabla "Resultados" de la página de un equipo, el marcador va local–visitante, no el club primero (el color indica victoria, empate o derrota). L/V es la localía nominal: la `condicion` sale de las reglas de abajo (por ejemplo, el Estadio Único y las finales en cancha neutral son `neutral` aunque Promiedos diga L o V).
   - Si una competición no aparece en Promiedos (por ejemplo, la Recopa de Campeones de AFA), usá las demás fuentes.
+- El Día (https://www.eldia.com/deportes), diario de La Plata (pedido de Renzo, 3/12/2026): suele ser el primero en publicar novedades de Estudiantes y Gimnasia (sedes, horarios, sorteos, fixture). Leé esa página en cada corrida, antes de buscar en la web.
+  - Con WebFetch funciona: trae los titulares con su link. Pedile los titulares de Estudiantes y Gimnasia; la página es larga, así que si no aparecen, leé la continuación (offset). En los titulares los clubes figuran también por su apodo: Estudiantes es el "Pincha" o el "León", y Gimnasia es el "Lobo" o el "Tripero".
+  - Los titulares de la portada no tienen fecha. Abrí la nota que te interese: la fecha y la hora aparecen arriba (por ejemplo, "Jueves, 03 de diciembre de 2026 a las 21:16"). Alcanza con las notas publicadas desde la corrida anterior (el día anterior a la 01:13): las más viejas ya se revisaron.
+  - Cuenta como un medio grande, no como fuente oficial: lo que publica solo El Día no se carga en `fixture.json`. Anotalo en el resumen como adelanto y, si está ligado a un partido o a un disparador, sumalo como dato a confirmar en **Disparadores conocidos**.
 - Un dato entra si lo publica una fuente oficial o dos medios grandes que coinciden. Promiedos cuenta como un medio grande, no como fuente oficial: para `confirmado` sigue haciendo falta la organización. Con una sola fuente no oficial, no lo cargues: anotalo en el resumen.
 - Con dudas, no toques nada. Un dato que falta es mejor que uno falso.
 
@@ -104,7 +108,7 @@ Mantené esta lista al día en cada corrida que cambie algo: sacá los cumplidos
   - Si la gana otro, Gimnasia sigue en la Sudamericana.
   - En los dos casos, borrá la nota de febrero de `gelp` que dice "Puede cambiar a Libertadores".
 - **Sorteo del fixture de la LPF 2027** (fecha a anunciar, probablemente diciembre): rivales, orden y localías de los dos clubes. Ver la regla de Liga.
-- **Sede y horario de la Recopa** (Estudiantes vs Rosario Central, 10/1/2027; sede candidata: Estadio Único, sin oficializar).
+- **Sede y horario de la Recopa** (Estudiantes vs Rosario Central, 10/1/2027; sede candidata: Estadio Único, sin oficializar). Según El Día (3/12/2026), Rosario Central y Seguridad se oponen a jugar el 10/1 en el Único, que podría pasar a Avellaneda u otra cancha; los partidos del 13/1 y el 16/1 se jugarían casi seguro en el Único. Hasta que lo oficialice AFA o lo confirme otro medio grande, no cambies el estadio cargado: https://www.eldia.com/deportes/como-se-jugara-la-recopa-de-campeones-entre-estudiantes-boca-y-rosario-central-deportes_1796343410
 - **26/12/2026** — Final del Reducido de la Primera Nacional: el ganador es el equipo 30 de la Liga 2027 (solo sirve si ya está el fixture).
 - **10/1/2027** — Resultado de Estudiantes vs Rosario Central (Recopa). Si pierde, su 2º partido es el 13/1; si gana, el 16/1. El rival es Boca (campeón de la Copa Argentina 2026). Cargalo recién con el resultado del 10/1 y actualizá la nota de enero de `edelp`.
 - **17/3/2027** — Sorteo de grupos de la Copa Sudamericana: rivales y localías de los 6 partidos de grupo.
