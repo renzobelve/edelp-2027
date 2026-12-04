@@ -5,8 +5,13 @@
 const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const DOW=['dom','lun','mar','mié','jue','vie','sáb'];
 const DOWL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-const TODAY=(()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
-const TY=TODAY.getFullYear(),TM=TODAY.getMonth();
+// Hora argentina (UTC−3, sin horario de verano). El fixture está en esa hora: "hoy" y cuánto falta para un partido
+// se calculan con ella, no con la zona horaria del teléfono. TODAY es el día argentino a las 0 h (como las fechas de P()).
+const AR=-3*36e5;
+const diaAR=t=>{const d=new Date(t+AR);return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())};
+let TODAY,TY,TM;
+const setHoy=d=>{TODAY=d;TY=d.getFullYear();TM=d.getMonth()};
+setHoy(diaAR(Date.now()));
 const SLUG=location.pathname.replace(/[^/]*$/,'').split('/').filter(Boolean).pop()||'club';
 const KC={local:'L',visitante:'V',neutral:'N',a_definir:'?'};
 const COND={L:'Local',V:'Visitante',N:'Neutral','?':'A definir'};
@@ -64,6 +69,9 @@ function theme(C){
  const stripes={bastones:'repeating-linear-gradient(90deg,'+a+' 0 22px,'+b+' 22px 44px)','banda-horizontal':'linear-gradient(180deg,'+a+' 0 33%,'+b+' 33% 67%,'+a+' 67%)','banda-diagonal':'linear-gradient(100deg,'+b+' 0 46%,'+a+' 46% 54%,'+b+' 54%)',mitades:'linear-gradient(90deg,'+a+' 0 50%,'+b+' 50%)',liso:a}[cam.patron]||a;
  const r=document.documentElement.style;
  r.setProperty('--loc',dual(loc));r.setProperty('--on-loc',dualOn(loc));
+ // Texto en el color del club sobre una card (día de partido): si no contrasta lo suficiente (3:1), va en el color del texto.
+ const tl=contrast(loc,'#f6f4f1')>=3?loc:'#151515',td=contrast(forDark(loc),'#1e1c1b')>=3?forDark(loc):'#f1efec';
+ r.setProperty('--loc-txt',tl===td?tl:'light-dark('+tl+','+td+')');
  r.setProperty('--vis',dual(vis));r.setProperty('--on-vis',dualOn(vis));
  r.setProperty('--neu',dual(neu));r.setProperty('--on-neu',dualOn(neu));
  r.setProperty('--stripes',stripes);
@@ -139,22 +147,55 @@ function render(){
  fit();
 }
 
+// Cuánto falta para el partido, en hora argentina. Con día fijo: "En 4 días", "Mañana" (+ hora) y "Hoy" (+ hora y lo que falta).
+// Con ventana de días (hasta): "En 4 a 6 días", "Desde mañana" y, ya empezada, "Día a confirmar · hasta el domingo".
+// El día del partido, con hora: "faltan 3 h" ("faltan 40 min" en la última hora), "en juego" hasta 2 h después y "ya se jugó"
+// hasta la medianoche (el resultado lo carga la tarea diaria a la madrugada).
+const HORA=/^\d{1,2}:\d{2}$/;
+const inicio=e=>{const [y,m,d]=e.fecha.split('-').map(Number),[h,mi]=e.hora.split(':').map(Number);return Date.UTC(y,m-1,d,h,mi)-AR};
+function cuenta(e,now){
+ const dias=s=>Math.round((P(s)-TODAY)/864e5);
+ if(e.hasta){
+  const da=dias(e.fecha),db=dias(e.hasta);
+  if(da>1)return {html:'<small>En</small><b class="w">'+da+' a '+db+'</b><span>días</span>'};
+  if(da===1)return {html:'<small>Desde</small><b class="w">mañana</b>'};
+  return {html:'<b class="t">Día a confirmar</b><span>hasta '+(db===0?'hoy':'el '+DOWL[P(e.hasta).getDay()])+'</span>'};
+ }
+ const dd=dias(e.fecha),h=HORA.test(e.hora||'')?esc(e.hora):'';
+ if(dd>1)return {html:'<small>En</small><b>'+dd+'</b><span>días</span>'};
+ if(dd===1)return {html:'<b class="w">Mañana</b>'+(h?'<span>'+h+'</span>':'')};
+ if(!h)return {hoy:true,html:'<b>Hoy</b>'};
+ const min=Math.ceil((inicio(e)-now)/6e4);
+ const est=min>59?'faltan '+Math.round(min/60)+' h':min>0?'faltan '+min+' min':min>-120?'en juego':'ya se jugó';
+ return {hoy:true,jugado:min<=-120,html:'<b>Hoy</b><span>'+h+' · '+est+'</span>'};
+}
+let NEXT_HTML='';
 function nextCard(){
  const box=$('next');
  const e=EV.find(x=>!x.alternativo&&!x.resultado&&P(x.hasta||x.fecha)>=TODAY);
- if(!e){box.innerHTML='';return}
+ if(!e){box.innerHTML=NEXT_HTML='';return}
  const a=P(e.fecha),b=e.hasta?P(e.hasta):null;
  const mes=MES[(b||a).getMonth()].toLowerCase();
  const fecha=b?DOWL[a.getDay()]+' '+a.getDate()+(a.getMonth()!==b.getMonth()?' de '+MES[a.getMonth()].toLowerCase():'')+' al '+DOWL[b.getDay()]+' '+b.getDate()+' de '+mes:DOWL[a.getDay()]+' '+a.getDate()+' de '+mes;
- const hora=/^\d{1,2}:\d{2}$/.test(e.hora||'')?'<span class="nx-h">'+esc(e.hora)+' h</span>':'';
- const dd=Math.round((a-TODAY)/864e5);
- const cnt=dd>1?'<small>Faltan</small><b>'+dd+'</b><span>días</span>':dd===1?'<b>Mañana</b>':dd===0?'<b>Hoy</b>':'<b>En juego</b><span>esta fecha</span>';
+ const hora=HORA.test(e.hora||'')?'<span class="nx-h">'+esc(e.hora)+' h</span>':'';
+ const c=cuenta(e,Date.now());
  // Chance de victoria: sale de las cuotas previas al partido (la carga la tarea diaria). Sin cuotas, "Sin definir".
  const cv=e.chance_victoria,okCv=Number.isInteger(cv)&&cv>=0&&cv<=100;
- const win=okCv?'<span class="nx-w"><span class="nx-wl">Chance de victoria</span><b>'+cv+'%</b><i class="nx-bar" aria-hidden="true"><i style="width:'+cv+'%"></i></i></span>'
+ const win=c.jugado?'<span class="nx-w nd"><span class="nx-wl">El resultado se carga a la madrugada.</span></span>'
+  :okCv?'<span class="nx-w"><span class="nx-wl">Chance de victoria</span><b>'+cv+'%</b><i class="nx-bar" aria-hidden="true"><i style="width:'+cv+'%"></i></i></span>'
   :'<span class="nx-w nd"><span class="nx-wl">Chance de victoria</span><b>Sin definir</b></span>';
- box.innerHTML='<a class="next" href="#'+e.id+'" data-go="'+e.id+'"><div><span class="lab">Próximo partido</span><span class="nx-r">'+esc(e.rival)+'</span><span class="nx-d">'+fecha.charAt(0).toUpperCase()+fecha.slice(1)+hora+'</span><span class="nx-m"><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+(e.ronda?'<span class="ronda">'+esc(e.ronda)+'</span>':'')+'</span><span class="nx-s est">'+esc(e.estadio)+'</span><span class="nx-p"><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span><span class="pill '+STC[stOf(e)]+'">'+EST[stOf(e)]+'</span>'+(e.condicional?'<span class="pill pend">Si avanza</span>':'')+'</span></div><div class="nx-c">'+cnt+'</div>'+win+'</a>';
+ const html='<a class="next'+(c.hoy?' hoy':'')+'" href="#'+e.id+'" data-go="'+e.id+'"><div><span class="lab">'+(c.hoy?'Día de partido':'Próximo partido')+'</span><span class="nx-r">'+esc(e.rival)+'</span><span class="nx-d">'+fecha.charAt(0).toUpperCase()+fecha.slice(1)+hora+'</span><span class="nx-m"><i class="sq" style="background:'+col(e.comp)+'"></i> '+esc(CN[e.comp]||e.comp)+(e.ronda?'<span class="ronda">'+esc(e.ronda)+'</span>':'')+'</span><span class="nx-s est">'+esc(e.estadio)+'</span><span class="nx-p"><span class="pill '+(e.k!=='?'?e.k:'')+'">'+COND[e.k]+'</span><span class="pill '+STC[stOf(e)]+'">'+EST[stOf(e)]+'</span>'+'</span></div><div class="nx-c">'+c.html+'</div>'+win+'</a>';
+ // Se vuelve a armar cada 30 s: solo se toca la página si cambió algo (no pierde el foco ni hace saltar la letra del estadio).
+ if(html===NEXT_HTML)return;
+ box.innerHTML=NEXT_HTML=html;
  fit();
+}
+// Mientras la app está abierta, y apenas se vuelve a ella (en el iPhone queda abierta en segundo plano), se actualiza lo que
+// falta. Si cambió el día argentino, también el "hoy" del calendario.
+function tick(){
+ const d=diaAR(Date.now());
+ if(+d!==+TODAY){setHoy(d);CUR=TY<Y?0:TY===Y?TM:-1;render()}
+ nextCard();
 }
 
 // ---------- Posiciones ----------
@@ -234,6 +275,9 @@ function start(C,D,offline){
  nextCard();
  posCard(D);
  pullToRefresh();
+ setInterval(tick,30e3);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tick()});
+ addEventListener('pageshow',ev=>{if(ev.persisted)tick()});
 }
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{})}
