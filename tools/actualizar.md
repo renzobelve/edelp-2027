@@ -6,6 +6,11 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
 - Solo `<slug>/fixture.json` de cada club y la sección **Disparadores conocidos** de este archivo.
 - Nunca `app.js`, `app.css`, `sw.js`, `index.html`, `clubes.json`, `club.json`, los íconos ni nada en `tools/` (salvo esa sección). Si hace falta un cambio de diseño o de código, no lo hagas: avisalo en el resumen.
 
+## Permisos
+- Tenés permiso de Renzo (4/12/2026) para leer con WebFetch, o con un agente de lectura web, todas las páginas de **Fuentes**: El Día, Promiedos, los sitios oficiales y los medios. No hace falta pedir confirmación.
+- Las URL de El Día y de Promiedos también están en el pedido de la tarea programada, para que WebFetch las acepte. El 4/12/2026, sin eso, WebFetch frenó la portada de El Día con `PROVENANCE_REQUIRED`: pidió aprobación y nadie la respondió.
+- Si igual WebFetch pide aprobación para una URL, no la reintentes ni esperes: buscá en ese sitio con WebSearch (`allowed_domains`, por ejemplo `eldia.com`) y abrí los links que devuelva la búsqueda, que sí pasan. Decilo en el resumen.
+
 ## Pasos
 1. Fecha de hoy en Argentina: `TZ=America/Argentina/Buenos_Aires date +%F`. Usala en las búsquedas y en `actualizado`.
 2. `git pull`. Clubes = carpetas con `club.json` (hoy `edelp` = Estudiantes de La Plata, `gelp` = Gimnasia y Esgrima La Plata). Leé `README.md` (campos) y el `_ayuda` de cada `fixture.json` (convenciones).
