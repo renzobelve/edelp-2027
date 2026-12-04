@@ -26,7 +26,7 @@ TIPOS_RES = {"victoria", "derrota", "empate"}
 ESTADOS_POS = {"en_carrera", "eliminado", "campeon"}
 RONDAS = {"64avos de final", "32avos de final", "16avos de final", "Playoff de octavos", "Octavos de final", "Cuartos de final", "Semifinal", "Final"}
 CORTE_PLAYOFFS = 16  # Liga Profesional 2027: los 16 primeros de la tabla de cada torneo van a playoffs
-TIPOS_TRAMO = {"oficial", "borrador", "pendiente", "condicional", "sin_fecha"}
+TIPOS_TRAMO = {"oficial", "borrador", "pendiente"}  # oficial y borrador: con fecha (relleno); pendiente: sin días fijados (punteado)
 SIN_DEFINIR = re.compile(r"a sortear|a definir|por definir", re.I)
 
 
@@ -234,10 +234,24 @@ def validar_club(slug):
             err(f"nota con competición desconocida: {n.get('comp')}")
         if not str(n.get("texto", "")).strip():
             err(f"nota sin texto (mes {n.get('mes')})")
+    # temporada (mapa del año): una línea por competición; "tramos": [] = competición sin fecha ("Copa Argentina · sin fecha")
     for l in fx.get("temporada") or []:
         if l.get("comp") not in ids:
             err(f"temporada: competición desconocida '{l.get('comp')}'")
-        for t in l.get("tramos") or []:
+        if not isinstance(l.get("tramos"), list):
+            err(f"temporada {l.get('comp')}: falta 'tramos' (una competición sin fecha va con \"tramos\": [])")
+            continue
+        for t in l["tramos"]:
+            if t.get("tipo") == "condicional":
+                err(f"temporada {l.get('comp')}: no se cargan fases que el club todavía no aseguró (tramo 'condicional'); se cargan cuando clasifica")
+                continue
+            if t.get("tipo") == "sin_fecha":
+                err(f"temporada {l.get('comp')}: una competición sin fecha va con \"tramos\": [] (el tipo 'sin_fecha' ya no se usa)")
+                continue
+            if "cond" in t:
+                av(f"temporada {l.get('comp')}: 'cond' ya no se usa en los tramos (borralo)")
+            if len(str(t.get("etiqueta", ""))) > 12:
+                av(f"temporada {l.get('comp')}: etiqueta '{t['etiqueta']}' larga: va un nombre corto (Apertura, Clausura, Grupos) o ninguna (se ven las fechas)")
             if not (MMDD.match(str(t.get("desde", ""))) and MMDD.match(str(t.get("hasta", "")))):
                 err(f"temporada {l.get('comp')}: tramo con desde/hasta que no es MM-DD: {t}")
             elif anio and (fecha(f"{anio}-{t['desde']}") is None or fecha(f"{anio}-{t['hasta']}") is None):

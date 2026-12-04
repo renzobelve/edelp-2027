@@ -69,7 +69,7 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
 - Ventanas: mientras no haya día, un partido de liga va con `fecha` y `hasta` (ventana de la fecha) y estado `pendiente`. Cuando se publique la programación, se deja un solo día.
 - Fases no aseguradas (pedido de Renzo): en el calendario solo van los partidos de fases que el club ya tiene aseguradas. En las copas, hoy, la fase de grupos de la Sudamericana; en la Liga, la fase regular.
   - Las rondas siguientes (playoffs de octavos, octavos, cuartos… y los playoffs de la Liga) no se cargan. Cuando el club clasifica, se carga esa ronda con lo que se sepa (ventana o día, rival, estadio).
-  - No uses `condicional`: el validador lo rechaza.
+  - No uses `condicional`, ni en los partidos ni en los tramos de `temporada`: el validador lo rechaza.
   - Si queda eliminado, actualizá la nota del mes y su línea de `posiciones`.
 - No se cargan partidos alternativos (que dependen de un resultado todavía no jugado). Ejemplo: el 2º partido de la Recopa se carga recién con el resultado del 1º.
 - `sin_fecha`:
@@ -77,7 +77,11 @@ Instrucciones para la tarea programada que corre todos los días a la 01:13 (hor
   - Cuando su primer partido queda `confirmado`, borrá la entrada. La app ya la oculta sola, pero así queda prolijo.
   - Si no queda ninguna, dejá `"sin_fecha": []`.
 - `notas` (recuadros por mes): mantenelas al día. Borrá las que dejaron de ser ciertas, como las que dicen "puede cambiar" cuando ya se definió. Cada nota con su `mes` y `comp`.
-- `temporada` (mapa del año): cuando un tramo pasa de borrador a oficial, cambiá su `tipo` a `oficial`. Ajustá `desde`/`hasta` si cambian.
+- `temporada` (mapa del año): una línea por competición con sus `tramos` (campos en el README).
+  - `tipo`: `oficial` o `borrador` si la fase tiene fechas (la app los dibuja igual, rellenos); `pendiente` si todavía no tiene días fijados (punteado). Cuando un tramo pasa de borrador a oficial, cambiá su `tipo` a `oficial`. Ajustá `desde`/`hasta` si cambian.
+  - Solo las fases que el club ya aseguró, igual que en el calendario. Cuando clasifica a la fase siguiente (playoffs, octavos…), agregá su tramo.
+  - `etiqueta`: nombre corto de la fase ("Apertura", "Clausura", "Grupos") o ninguna, y la app muestra las fechas. No la alargues: no se corta, y si no entra no se ve.
+  - Competición sin fecha (por ejemplo, la Copa Argentina antes del sorteo): `"tramos": []`. Cuando tenga fechas, cargale su tramo.
 - `chance_victoria` (card "Próximo partido"): chance de victoria del club, entero de 0 a 100.
   - Sale de las cuotas 1-X-2 de "Pronósticos previos al partido", en la página del partido en Promiedos (`/game/...`).
   - Cálculo: `100 × (1/cuota del club) ÷ (1/cuota 1 + 1/cuota X + 1/cuota 2)`, redondeado a entero. Ejemplo: 1.6 / 3.5 / 6.3 → el equipo "1" tiene 58.

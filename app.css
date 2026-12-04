@@ -57,18 +57,32 @@ h3{font-size:26px}
 .sq{width:12px;height:12px;border-radius:2px;display:inline-block;transform:translateY(1px)}
 .sep{border:0;border-top:2px solid var(--ink);margin:24px 0 0}
 .season{margin-top:24px;background:var(--card);border-radius:10px;padding:18px 18px 12px}
+.per+.per{margin-top:18px}
+.per-t{font:600 15px/1.2 Barlow,sans-serif;color:var(--mute);margin:0 0 8px}
 .lane{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px}
-.lane>div:first-child{font-weight:600;font-size:15px}
-.track{position:relative;height:30px;border-radius:4px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px) calc(100%/12))}
-.seg{position:absolute;top:5px;bottom:5px;border-radius:4px;font-size:13px;line-height:20px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:light-dark(#fff,#141312);font-weight:600}
-.seg.bor{opacity:.75}
-.seg.pend{background:transparent!important;border:2px dashed currentColor;line-height:16px}
-.seg.cond{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.35) 0 4px,transparent 4px 9px)!important}
-.seg.none{background:transparent!important;color:var(--mute);font-weight:500;border:1px dashed var(--line)}
-.pin{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;border:2px solid var(--bg);transform:translateX(-50%)}
-.months{display:grid;grid-template-columns:150px repeat(12,minmax(0,1fr));font-size:13px;color:var(--mute);margin-top:2px}
+.ln{font-weight:600;font-size:15px}
+/* --n: cantidad de meses del período (6 por semestre, 12 en el año en una fila) */
+.track{position:relative;height:30px;border-radius:4px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--n,12) - 1px),var(--line) calc(100%/var(--n,12) - 1px) calc(100%/var(--n,12)))}
+/* Relleno: con fecha. Contorno punteado: sin días fijados. --c: color de la competición */
+.seg{position:absolute;top:5px;bottom:5px;border-radius:4px;font-size:13px;line-height:20px;padding:0 6px;white-space:nowrap;font-weight:600}
+.seg.ofi{background:var(--c);color:light-dark(#fff,#141312)}
+.seg.pend{border:2px dashed var(--c);color:var(--c);line-height:16px;padding:0 4px}
+.sl.fuera{position:absolute;left:calc(100% + 6px);top:0;color:var(--ink)}
+.seg.pend .sl.fuera{top:-2px}
+.sl.no{display:none}
+.months{display:grid;grid-template-columns:150px repeat(var(--n,12),minmax(0,1fr));font-size:13px;color:var(--mute);margin-top:2px}
 .months span{text-align:center}
+.nofe{margin:14px 0 0;font-weight:600;font-size:15px}
+.nofe span{font-weight:500;color:var(--mute)}
 .cap{font-size:13px;color:var(--mute);margin:8px 0 0}
+.ley{display:flex;align-items:center;gap:7px;margin-top:12px}
+.ley span{margin:0 4px}
+.sw{display:inline-block;width:20px;height:12px;border-radius:3px;background:var(--mute)}
+.sw.p{background:transparent;border:2px dashed var(--mute)}
+/* Celular y tablet: dos semestres, uno debajo del otro (.m-sem). Web: el año entero en una fila (.m-anio) */
+.m-anio{display:none}
+@media(max-width:760px){.season .months{grid-template-columns:repeat(var(--n,12),minmax(0,1fr))}}
+@media(min-width:900px){.m-anio{display:block}.m-sem{display:none}}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
 .bar .in{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-block:10px;max-width:1240px;margin:0 auto}
 .chips{display:flex;flex-wrap:wrap;gap:6px}

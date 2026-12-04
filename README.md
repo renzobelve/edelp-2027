@@ -62,7 +62,7 @@ Colores de condición: **Local** usa el color primario del club (o el secundario
 | `estado` | `pendiente` (falta confirmar), `confirmado` (día, rival y estadio oficiales), `terminado` (ya se jugó; va junto con `resultado`) |
 | `alternativo` | `true` si reemplaza a otro partido (no suma al conteo) |
 | `ronda` | a qué fecha o instancia pertenece: `Fecha 3` (Liga y fases de grupos), `Octavos de final`, `Cuartos de final`, `Semifinal`, `Final`, `32avos de final`, `Playoff de octavos`… Se ve debajo de la competición, en la card del partido y en "Próximo partido" |
-| `condicional` | no se usa: las fases que el club todavía no aseguró no se cargan (se cargan cuando clasifica). El validador lo rechaza |
+| `condicional` | no se usa: las fases que el club todavía no aseguró no se cargan (se cargan cuando clasifica). El validador lo rechaza, también en los tramos de `temporada` |
 | `chance_victoria` | entero de 0 a 100: chance de victoria del club según las cuotas previas al partido. Solo en partidos sin resultado. Se ve en "Próximo partido"; sin el campo, ahí dice "Sin definir" |
 | `resultado` | solo en partidos terminados: `{"goles_favor": 2, "goles_contra": 1}`; opcional `"penales": "4-3"` (el club primero) y `"tipo"` (`victoria`, `derrota`, `empate`) si no se quiere calcular por los goles |
 
@@ -79,6 +79,15 @@ Colores de condición: **Local** usa el color primario del club (o el secundario
 | `instancia`, `estado` | eliminación directa: instancia en la que está (`32avos`, `Octavos`, `Final`…) y `en_carrera`, `eliminado` o `campeon` (con `campeon` no hace falta `instancia`) |
 
 Una línea lleva `pos` o `instancia`, no las dos. Sin ninguna de las dos (solo `comp` y, si hace falta, `etiqueta`) es una línea "Sin definir": la competición todavía no arrancó para el club.
+
+`temporada` arma el mapa del año, arriba de todo: una línea por competición con sus `tramos`. En el celular el año se ve en dos semestres ("Enero a junio" y "Julio a diciembre"); en la web, en una fila.
+
+| Campo | Valores |
+|---|---|
+| `comp` | id de una competición de `competiciones` |
+| `tramos` | lista de `{"desde": "MM-DD", "hasta": "MM-DD", "tipo": ..., "etiqueta": ...}`. Vacía (`[]`) si la competición todavía no tiene fecha: se ve como una línea de texto al final ("Copa Argentina · sin fecha") |
+| `tipo` | `oficial` o `borrador` (con fecha: tramo relleno) y `pendiente` (sin días fijados: contorno punteado). Solo fases que el club ya aseguró: no hay tramos condicionales |
+| `etiqueta` | opcional: nombre corto de la fase (`Apertura`, `Clausura`, `Grupos`). Sin etiqueta se ven las fechas ("10–16 ene"). Nunca se corta: si no entra en el tramo va a la derecha, o no va |
 
 Para probar el diseño con datos ficticios en la app publicada, cada partido, nota o línea de posiciones inventada lleva `"ejemplo": true`. El validador los acepta (aunque tengan resultados con fecha futura) y avisa cuántos hay; la actualización automática no toca un club que los tenga. Se borran revirtiendo el commit que los cargó.
 

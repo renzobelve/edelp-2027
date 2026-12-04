@@ -22,8 +22,6 @@ const STC={pendiente:'pend',confirmado:'conf',terminado:'term'};
 const stOf=e=>e.resultado||e.estado==='terminado'?'terminado':e.estado==='confirmado'?'confirmado':'pendiente';
 // "Todavía sin fecha": una entrada se oculta sola cuando su competición ya tiene algún partido confirmado o jugado; sin entradas, la sección desaparece.
 const sinFecha=D=>(D.sin_fecha||[]).filter(e=>!(D.partidos||[]).some(p=>p.comp===e.comp&&stOf(p)!=='pendiente'));
-const TT={oficial:'ofi',borrador:'bor',pendiente:'pend',condicional:'cond',sin_fecha:'none'};
-const PIN={local:'var(--loc)',visitante:'var(--vis)',neutral:'var(--neu)'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const col=c=>'var(--c-'+String(c).replace(/[^a-z0-9_-]/gi,'')+',var(--mute))';
@@ -33,7 +31,6 @@ let Y=2027,CUR=0,CN={},EV=[],NOTES={},F='all';
 const OPEN=new Set();
 const show=e=>F==='all'||e.k===F;
 const foldable=m=>m!==CUR;
-const doy=s=>(P(Y+'-'+s)-new Date(Y,0,1))/864e5;
 
 // ---------- Colores del club ----------
 const rgb=h=>{h=String(h||'').trim().replace('#','');if(h.length===3)h=h.replace(/./g,c=>c+c);return /^[0-9a-f]{6}$/i.test(h)?[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)):null};
@@ -84,9 +81,8 @@ const shell=(C,D)=>'<div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0
  +'<div class="head"><div><h1>'+esc(C.titulo||C.app||C.nombre)+'</h1>'+(C.subtitulo?'<p class="sub">'+esc(C.subtitulo)+'</p>':'')+'</div><img class="crest" src="icons/escudo.png" alt="Escudo de '+esc(C.nombre)+'"></div>'
  +'<div class="duo"><div id="next"></div><div id="pos"></div></div>'
  +'<hr class="sep">'
- +'<div class="season" role="img" aria-label="Mapa de la temporada '+Y+' por competición"><div id="lanes"></div>'
- +'<div class="months"><span class="sp"></span>'+MES.map(m=>'<span>'+m[0]+'</span>').join('')+'</div>'
- +'<p class="cap">Lleno: semanas oficiales. Semitransparente: fechas tentativas. Punteado: sin días fijados. Rayado: depende de que avance. El punto marca partidos con sede definida, en el color de su condición.</p></div>'
+ +'<div class="season" role="img" aria-label="Mapa de la temporada '+Y+' por competición"><div id="mapa"></div>'
+ +'<p class="cap ley"><i class="sw"></i>Con fecha<span>·</span><i class="sw p"></i>Sin días fijados</p></div>'
  +'</div></header>'
  +'<nav class="bar" aria-label="Filtros"><div class="in"><div class="chips" id="chips">'
  +'<button type="button" id="f-all" data-f="all" aria-pressed="true">Todo</button>'
@@ -97,6 +93,34 @@ const shell=(C,D)=>'<div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0
  +'<main class="band"><div class="wrap"><div class="grid" id="cal"></div></div></main>'
  +(sinFecha(D).length?'<section class="band" style="background:var(--card)"><div class="wrap nod"><h2>Todavía sin fecha</h2><ul class="list" id="nod"></ul></div></section>':'')
  +'<footer class="band"><div class="wrap" id="upd"></div></footer>';
+
+// ---------- Mapa de la temporada ----------
+// Relleno: tramo con fecha (oficial o borrador). Contorno punteado: tramo sin días fijados (pendiente). Solo van las fases que
+// el club ya aseguró (no hay tramos condicionales). Una competición con "tramos": [] va como texto al final ("Copa Argentina · sin fecha").
+// Celular: el año en dos semestres, uno debajo del otro. Cada uno muestra solo las competiciones que tienen algo en él, y un
+// tramo que cruza de junio a julio se parte en dos. Web (900 px o más): el año entero en una fila.
+const MESC=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+// "10–16 ene", "28 ene–3 feb": la etiqueta de un tramo que no tiene una propia.
+const rango=(a,b)=>+a===+b?a.getDate()+' '+MESC[a.getMonth()]:a.getMonth()===b.getMonth()?a.getDate()+'–'+b.getDate()+' '+MESC[a.getMonth()]:a.getDate()+' '+MESC[a.getMonth()]+'–'+b.getDate()+' '+MESC[b.getMonth()];
+function periodo(D,m0,m1,titulo){
+ const ini=new Date(Y,m0,1),fin=new Date(Y,m1+1,0),n=Math.round((fin-ini)/864e5)+1,dias=(x,y)=>Math.round((y-x)/864e5);
+ const lanes=(D.temporada||[]).filter(l=>CN[l.comp]).map(l=>{
+  const segs=(l.tramos||[]).map(t=>({t,a:P(Y+'-'+t.desde),b:P(Y+'-'+t.hasta)})).filter(x=>x.b>=ini&&x.a<=fin).sort((x,y)=>x.a-y.a).map(({t,a,b})=>{
+   const a2=a<ini?ini:a,b2=b>fin?fin:b,L=dias(ini,a2)/n*100,W=Math.max((dias(a2,b2)+1)/n*100,1.2);
+   return '<div class="seg '+(t.tipo==='pendiente'?'pend':'ofi')+'" style="left:'+L+'%;width:calc('+W+'% - 2px);--c:'+col(l.comp)+'" title="'+esc((t.etiqueta?t.etiqueta+': ':'')+rango(a,b))+'"><span class="sl">'+esc(t.etiqueta||rango(a2,b2))+'</span></div>'}).join('');
+  return segs?'<div class="lane"><div class="ln"><i class="sq" style="background:'+col(l.comp)+'"></i> '+esc(CN[l.comp])+'</div><div class="track" style="--n:'+(m1-m0+1)+'">'+segs+'</div></div>':''}).join('');
+ return lanes?'<div class="per">'+(titulo?'<h4 class="per-t">'+titulo+'</h4>':'')+lanes+'<div class="months" style="--n:'+(m1-m0+1)+'"><span class="sp"></span>'+MESC.slice(m0,m1+1).map(m=>'<span>'+m[0].toUpperCase()+m.slice(1)+'</span>').join('')+'</div></div>':'';
+}
+const mapa=D=>'<div class="m-sem">'+periodo(D,0,5,'Enero a junio')+periodo(D,6,11,'Julio a diciembre')+'</div>'
+ +'<div class="m-anio">'+periodo(D,0,11,'')+'</div>'
+ +(D.temporada||[]).filter(l=>CN[l.comp]&&!(l.tramos||[]).length).map(l=>'<p class="nofe"><i class="sq" style="background:'+col(l.comp)+'"></i> '+esc(CN[l.comp])+' <span>· sin fecha</span></p>').join('');
+// Las etiquetas nunca se cortan: si no entran en el tramo van a la derecha (si hay lugar hasta el tramo siguiente) o no van.
+const etiquetas=()=>{for(const tr of document.querySelectorAll('.track')){if(!tr.offsetParent)continue;const segs=[...tr.children];segs.forEach((s,i)=>{
+ const l=s.firstChild,cs=getComputedStyle(s);l.className='sl';
+ if(l.offsetWidth<=s.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))return;
+ const libre=(segs[i+1]?segs[i+1].offsetLeft:tr.clientWidth)-(s.offsetLeft+s.offsetWidth)-6;
+ l.classList.add(l.offsetWidth<=libre?'fuera':'no')})}};
+addEventListener('resize',etiquetas);
 
 // ---------- Partidos ----------
 const res=r=>{
@@ -268,7 +292,7 @@ function start(C,D,offline){
  EV=(D.partidos||[]).map(e=>Object.assign({},e,{k:KC[e.condicion]||'?'})).sort((a,b)=>a.fecha<b.fecha?-1:1);
  EV.forEach((e,i)=>e.id='p'+(i+1));
  NOTES={};(D.notas||[]).forEach(x=>(NOTES[x.mes-1]=NOTES[x.mes-1]||[]).push(x));
- $('lanes').innerHTML=(D.temporada||[]).map(l=>'<div class="lane"><div><i class="sq" style="background:'+col(l.comp)+'"></i> '+esc(CN[l.comp]||l.comp)+'</div><div class="track">'+l.tramos.map(t=>{const k=TT[t.tipo]||'pend',L=doy(t.desde)/365*100,W=Math.max((doy(t.hasta)-doy(t.desde)+1)/365*100,1.6);return '<div class="seg '+k+'" style="left:'+L+'%;width:'+W+'%;background:'+col(l.comp)+';color:'+(k==='pend'?col(l.comp):'')+'" title="'+esc(t.etiqueta)+'">'+(W>6?esc(t.etiqueta):'')+'</div>'+(PIN[t.cond]?'<span class="pin" style="left:'+(L+W/2)+'%;background:'+PIN[t.cond]+'"></span>':'')}).join('')+'</div></div>').join('');
+ $('mapa').innerHTML=mapa(D);etiquetas();if(document.fonts)document.fonts.ready.then(etiquetas);
  if($('nod'))$('nod').innerHTML=sinFecha(D).map(e=>row(Object.assign({},e,{k:KC[e.condicion]||'?'}),e.fecha_texto||'Sin fecha',e.instancia||'',true)).join('');
  $('upd').textContent='Datos al '+(D.actualizado?fmt(D.actualizado):'—')+'.'+(offline?' Sin conexión: se muestran los últimos datos guardados.':'');
  render();
