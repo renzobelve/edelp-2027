@@ -9,6 +9,8 @@ Sale con código 1 si hay errores. Las advertencias no bloquean.
 import json
 import re
 import sys
+import unicodedata
+from difflib import SequenceMatcher
 from datetime import date
 from pathlib import Path
 
@@ -23,6 +25,8 @@ MMDD = re.compile(r"^\d{2}-\d{2}$")
 CONDICIONES = {"local", "visitante", "neutral", "a_definir"}
 ESTADOS = {"pendiente", "confirmado", "terminado"}
 TIPOS_RES = {"victoria", "derrota", "empate"}
+EN_CONTRA = "En contra"  # en resultado.goleadores: gol en contra del rival (no suma a ningún jugador del club)
+TORNEOS = {"Torneo Apertura", "Torneo Clausura"}
 ESTADOS_POS = {"en_carrera", "eliminado", "campeon"}
 RONDAS = {"64avos de final", "32avos de final", "16avos de final", "Playoff de octavos", "Octavos de final", "Cuartos de final", "Semifinal", "Final"}
 CORTE_PLAYOFFS = 16  # Liga Profesional 2027: los 16 primeros de la tabla de cada torneo van a playoffs
@@ -125,6 +129,19 @@ def validar_club(slug):
                 err(f"{tag}: penales tiene que ser 'N-N'")
             if "tipo" in res and res["tipo"] not in TIPOS_RES:
                 err(f"{tag}: resultado.tipo tiene que ser {sorted(TIPOS_RES)}")
+            # goleadores: un nombre por gol del club ("En contra" para los goles en contra del rival); tienen que cerrar con goles_favor
+            gol = res.get("goleadores")
+            if gol is not None:
+                if not (isinstance(gol, list) and all(isinstance(n, str) and n.strip() for n in gol)):
+                    err(f"{tag}: resultado.goleadores tiene que ser una lista de nombres (\"{EN_CONTRA}\" para los goles en contra)")
+                elif isinstance(gf, int) and len(gol) != gf:
+                    err(f"{tag}: resultado.goleadores tiene {len(gol)} nombre(s) y goles_favor es {gf}: tiene que haber uno por gol")
+                else:
+                    for n in gol:
+                        if re.match(r"^[A-ZÁÉÍÓÚÑ]\. ", n):
+                            av(f"{tag}: goleador '{n}' abreviado: va nombre y apellido completos")
+            elif p.get("comp") == "liga" and re.match(r"^Fecha \d+$", str(ronda or "")) and isinstance(gf, int) and gf > 0:
+                av(f"{tag}: falta resultado.goleadores (card Goleador)")
             if est != "terminado":
                 err(f"{tag}: tiene resultado pero estado no es 'terminado'")
             if f1 > date.today() and not p.get("ejemplo"):
@@ -227,6 +244,52 @@ def validar_club(slug):
                 err(f"{tag}: estado tiene que ser {sorted(ESTADOS_POS)}")
             if x.get("estado") != "campeon" and not str(x.get("instancia", "")).strip():
                 err(f"{tag}: falta 'instancia'")
+    # goleador_torneo (card Goleador): torneo de Liga en curso y goles del goleador del torneo. Los del club salen de
+    # resultado.goleadores de los partidos de Liga "Fecha N" (fase regular) desde 'desde'.
+    gt = fx.get("goleador_torneo")
+    if gt is None:
+        if "liga" in ids:
+            av("falta 'goleador_torneo' (card Goleador)")
+    elif not isinstance(gt, dict):
+        err("goleador_torneo tiene que ser un objeto")
+    else:
+        if gt.get("etiqueta") not in TORNEOS:
+            err(f"goleador_torneo: etiqueta tiene que ser {sorted(TORNEOS)}")
+        desde = fecha(gt.get("desde"))
+        if not desde or (anio and desde.year != anio):
+            err(f"goleador_torneo: 'desde' tiene que ser AAAA-MM-DD del año {anio} (primer día del torneo)")
+        if "goles" in gt and not entero(gt["goles"]):
+            err("goleador_torneo: 'goles' tiene que ser un entero (goles del goleador del torneo)")
+        if "empatados" in gt and not (entero(gt["empatados"]) and gt["empatados"] >= 1 and "goles" in gt):
+            err("goleador_torneo: 'empatados' (jugadores con esos goles) va con 'goles' y es un entero desde 1")
+        if "terminado" in gt and gt["terminado"] is not True:
+            err("goleador_torneo: 'terminado' va solo como true (terminó la fase regular)")
+        if desde:
+            cuenta = {}
+            for p in fx.get("partidos") or []:
+                if (p.get("comp") == "liga" and re.match(r"^Fecha \d+$", str(p.get("ronda") or "")) and p.get("resultado")
+                        and str(p.get("fecha", "")) >= str(gt.get("desde")) and isinstance(p["resultado"].get("goleadores"), list)):
+                    for n in p["resultado"]["goleadores"]:
+                        if isinstance(n, str) and n != EN_CONTRA:
+                            cuenta[n] = cuenta.get(n, 0) + 1
+            top = max(cuenta.values(), default=0)
+            if entero(gt.get("goles")) and top > gt["goles"]:
+                err(f"goleador_torneo: el club tiene un jugador con {top} goles y 'goles' (el goleador del torneo) dice {gt['goles']}")
+            elif entero(gt.get("goles")) and top == gt["goles"] > 0:
+                del_club = sum(1 for v in cuenta.values() if v == top)
+                if del_club > gt.get("empatados", 1):
+                    err(f"goleador_torneo: hay {del_club} jugadores del club con {top} goles y 'empatados' dice {gt.get('empatados', 1)}")
+    # El mismo jugador escrito de dos formas ("Edwin Cetre" y "Edwuin Cetré") partiría sus goles en dos. Se comparan los nombres
+    # con el mismo apellido: casi iguales es una sola persona; "Tomás Palacios" y "Tiago Palacios" son dos.
+    plano = lambda n: "".join(c for c in unicodedata.normalize("NFD", n.lower().strip()) if unicodedata.category(c) != "Mn")
+    nombres = sorted({n for p in fx.get("partidos") or [] for n in ((p.get("resultado") or {}).get("goleadores") or [])
+                      if isinstance(n, str) and n != EN_CONTRA})
+    for i, a in enumerate(nombres):
+        for b in nombres[i + 1:]:
+            pa, pb = plano(a), plano(b)
+            if pa.split()[-1:] == pb.split()[-1:] and SequenceMatcher(None, pa, pb).ratio() >= 0.85:
+                av(f"goleadores: '{a}' y '{b}' parecen el mismo jugador escrito de dos formas: usá siempre la misma")
+
     for n in fx.get("notas") or []:
         if not (isinstance(n.get("mes"), int) and 1 <= n["mes"] <= 12):
             err(f"nota con mes inválido: {n}")

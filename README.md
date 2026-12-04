@@ -64,7 +64,7 @@ Colores de condición: **Local** usa el color primario del club (o el secundario
 | `ronda` | a qué fecha o instancia pertenece: `Fecha 3` (Liga y fases de grupos), `Octavos de final`, `Cuartos de final`, `Semifinal`, `Final`, `32avos de final`, `Playoff de octavos`… Se ve debajo de la competición, en la card del partido y en "Próximo partido" |
 | `condicional` | no se usa: las fases que el club todavía no aseguró no se cargan (se cargan cuando clasifica). El validador lo rechaza, también en los tramos de `temporada` |
 | `chance_victoria` | entero de 0 a 100: chance de victoria del club según las cuotas previas al partido. Solo en partidos sin resultado. Se ve en "Próximo partido"; sin el campo, ahí dice "Sin definir" |
-| `resultado` | solo en partidos terminados: `{"goles_favor": 2, "goles_contra": 1}`; opcional `"penales": "4-3"` (el club primero) y `"tipo"` (`victoria`, `derrota`, `empate`) si no se quiere calcular por los goles |
+| `resultado` | solo en partidos terminados: `{"goles_favor": 2, "goles_contra": 1}`; opcional `"goleadores"` (ver "Goleador"), `"penales": "4-3"` (el club primero) y `"tipo"` (`victoria`, `derrota`, `empate`) si no se quiere calcular por los goles |
 
 `sin_fecha` lista las competiciones que todavía no tienen fecha definida (sección "Todavía sin fecha"), con los mismos campos que un partido más `fecha_texto` e `instancia`. Cada entrada se oculta sola cuando su competición (`comp`) tiene algún partido `confirmado` o `terminado` en `partidos`; cuando no queda ninguna, la sección desaparece.
 
@@ -92,6 +92,17 @@ Una línea lleva `pos` o `instancia`, no las dos. Sin ninguna de las dos (solo `
 Para probar el diseño con datos ficticios en la app publicada, cada partido, nota o línea de posiciones inventada lleva `"ejemplo": true`. El validador los acepta (aunque tengan resultados con fecha futura) y avisa cuántos hay; la actualización automática no toca un club que los tenga. Se borran revirtiendo el commit que los cargó.
 
 Cada competición en `competiciones` puede llevar `color` (`#RRGGBB`); si no, usa el color por defecto de su id. Al actualizar, cambiar también `actualizado` (fecha de los datos).
+
+`goleador_torneo` arma la card "Goleador" (debajo de Posiciones): el goleador del club en el torneo de Liga en curso, solo fase regular. Los goles de cada jugador los suma la app con los `resultado.goleadores` de los partidos de Liga "Fecha N" desde `desde`.
+
+| Campo | Valores |
+|---|---|
+| `resultado.goleadores` | en cada partido terminado: un nombre por gol del club (`"En contra"` para un gol en contra del rival). Tantos como `goles_favor`; nombre y apellido completos, siempre escritos igual |
+| `goleador_torneo.etiqueta`, `.desde` | torneo en curso (`Torneo Apertura` o `Torneo Clausura`) y su primer día (`AAAA-MM-DD`) |
+| `goleador_torneo.goles`, `.empatados` | goles del goleador del torneo (todos los clubes) y cuántos jugadores los tienen. Sin `goles`, la card no compara |
+| `goleador_torneo.terminado` | `true` cuando terminó la fase regular del torneo: el detalle va en pasado |
+
+Textos: "A 3 del goleador del torneo", "Goleador del torneo" (o ", compartido" si lo empata un jugador de otro club), "Sin goles todavía" y, antes de la primera fecha, "Sin definir". Con empate en el club van todos los nombres en la misma card.
 
 ## En el iPhone
 

@@ -79,7 +79,7 @@ const shell=(C,D)=>'<div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0
  +'<div class="stripes" aria-hidden="true"></div>'
  +'<header class="band"><div class="wrap">'
  +'<div class="head"><div><h1>'+esc(C.titulo||C.app||C.nombre)+'</h1>'+(C.subtitulo?'<p class="sub">'+esc(C.subtitulo)+'</p>':'')+'</div><img class="crest" src="icons/escudo.png" alt="Escudo de '+esc(C.nombre)+'"></div>'
- +'<div class="duo"><div id="next"></div><div id="pos"></div></div>'
+ +'<div class="duo"><div id="next"></div><div id="pos"></div><div id="gol"></div></div>'
  +'<hr class="sep">'
  +'<div class="season" role="img" aria-label="Mapa de la temporada '+Y+' por competición"><div id="mapa"></div>'
  +'<p class="cap ley"><i class="sw"></i>Con fecha<span>·</span><i class="sw p"></i>Sin días fijados</p></div>'
@@ -250,6 +250,31 @@ function posCard(D){
   return '<li><div>'+name+'</div><div class="ps-r">'+r+'</div>'+det+'</li>'}).join('')+'</ul></section>';
 }
 
+// ---------- Goleador ----------
+// El goleador del club en el torneo de Liga en curso (Apertura y después Clausura), solo fase regular: se suman los goleadores
+// (resultado.goleadores, un nombre por gol; "En contra" no cuenta) de los partidos de Liga "Fecha N" jugados desde
+// goleador_torneo.desde. goleador_torneo.goles y .empatados son los del goleador del torneo (todos los clubes); los carga la
+// tarea diaria. Con empate en el club van todos en la misma card. Antes de la primera fecha, "Sin definir".
+const EN_CONTRA='En contra';
+function golCard(D){
+ const box=$('gol'),G=D.goleador_torneo;
+ if(!CN.liga||!G||!/^Torneo (Apertura|Clausura)$/.test(G.etiqueta||'')){box.innerHTML='';return}
+ const PJ=EV.filter(e=>e.comp==='liga'&&/^Fecha \d+$/.test(e.ronda||'')&&e.resultado&&e.fecha>=(G.desde||''));
+ const T={};for(const e of PJ)for(const n of e.resultado.goleadores||[])if(n&&n!==EN_CONTRA)T[n]=(T[n]||0)+1;
+ const top=Math.max(0,...Object.values(T)),L=Object.keys(T).filter(n=>T[n]===top).sort((a,b)=>a.localeCompare(b,'es'));
+ const max=Number.isInteger(G.goles)?G.goles:null,emp=Number.isInteger(G.empatados)&&G.empatados>0?G.empatados:1,fin=G.terminado===true;
+ let quien,num,det='',ok=false;
+ if(!PJ.length){quien='';num='<b class="ps-i out">Sin definir</b>';det='A la espera de inicio'}
+ else if(!top){quien='<span class="gl-j">'+(fin?'Sin goles':'Sin goles todavía')+'</span>';num='';det=max?'El goleador del torneo '+(fin?'hizo ':'tiene ')+max:''}
+ else{
+  quien=L.map(n=>'<span class="gl-j">'+esc(n)+'</span>').join('');
+  num='<b class="ps-p">'+top+'</b><small>'+(top===1?'gol':'goles')+(L.length>1?' cada uno':'')+'</small>';
+  if(max!==null&&top<max)det=(fin?'Terminó a ':'A ')+(max-top)+' del goleador del torneo';
+  else if(max===top){ok=true;det=(fin?(L.length>1?'Fueron los goleadores':'Fue el goleador'):(L.length>1?'Goleadores':'Goleador'))+' del torneo'+(emp>L.length?', compartido':'')}
+ }
+ box.innerHTML='<section class="pos gol" aria-label="Goleador"><span class="lab">Goleador</span><ul><li><div>'+(quien?'<span class="ps-n">'+quien+'</span>':'')+'<span class="ps-e">'+esc(G.etiqueta)+(fin?' · terminado':'')+'</span></div><div class="ps-r">'+num+'</div>'+(det?'<span class="ps-x'+(ok?' ok':'')+'">'+det+'</span>':'')+'</li></ul></section>';
+}
+
 function goTo(id){
  const e=EV.find(x=>x.id===id);if(!e)return;
  if(!show(e)){F='all';for(const x of document.querySelectorAll('#chips button'))x.setAttribute('aria-pressed',x.dataset.f==='all')}
@@ -297,6 +322,7 @@ function start(C,D,offline){
  $('upd').textContent='Datos al '+(D.actualizado?fmt(D.actualizado):'—')+'.'+(offline?' Sin conexión: se muestran los últimos datos guardados.':'');
  render();
  nextCard();
+ golCard(D);
  posCard(D);
  pullToRefresh();
  setInterval(tick,30e3);

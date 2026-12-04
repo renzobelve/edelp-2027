@@ -180,6 +180,11 @@
    "detalle": "En 32avos de final"
   }
  ],
+ "goleador_torneo": {
+  "_ayuda": "Card \"Goleador\": el goleador de Gimnasia en el torneo de Liga en curso, solo fase regular. Los goles de cada jugador salen de resultado.goleadores (en cada partido: un nombre por gol de Gimnasia, \"En contra\" para los goles en contra; tantos como goles_favor, siempre escritos igual). etiqueta: \"Torneo Apertura\" | \"Torneo Clausura\". desde: primer día del torneo. goles y empatados: los del goleador del torneo (todos los clubes) y cuántos jugadores los tienen. terminado: true al terminar la fase regular. Reglas en tools/actualizar.md.",
+  "etiqueta": "Torneo Apertura",
+  "desde": "2027-01-01"
+ },
  "notas": [
   {
    "mes": 2,
